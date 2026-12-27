@@ -1,8 +1,8 @@
-# Raw and cleaned downloads, data cards, audit plots: large or rebuildable (CLAUDE.md rule 4)
+# Raw and cleaned downloads, data cards, audit plots: large or rebuildable
 # Leading slash matters: plain "data/" would also hide site/data/, the exports the live site needs.
 /data/
 
-# Secrets: Earthdata login lives in ~/.netrc, keys live in .env (CLAUDE.md rule 2)
+# Secrets: Earthdata login lives in ~/.netrc, keys live in .env
 .env
 .env.*
 .netrc
@@ -10,7 +10,7 @@
 *.key
 credentials*.json
 
-# Firmware and Firebase secrets (REVIEW_2 H7; owner's answer 14, 2026-11-13): the probe's key, Wi-Fi
+# Firmware and Firebase secrets (owner's answer 14, 2026-11-13): the probe's key, Wi-Fi
 # passwords and any service-account file stay out of the public repository
 secrets.h
 google-services.json
@@ -35,18 +35,20 @@ __pycache__/
 /review_pack/
 /review_pack.zip
 
-# Team notes about project selection (a different project); kept off GitHub by the owner's choice
-/Space Apps 2026 Jury-Grade Project Selection.docx
+# Local notes: only README.md and HOW_WE_KNOW.md are published
+/*.md
+!/README.md
+!/HOW_WE_KNOW.md
+/*.docx
+local_notes/
 
 # OS
 .DS_Store
 
-# editor settings (personal; VS Code created this when .env appeared, 2026-11-12)
+# Editor and tool settings (personal)
 .vscode/
-.gstack/
+/.*/
+!/.github/
 
-# installers downloaded into the project folder (never committed)
+# Installers downloaded into the project folder
 *.dmg
-
-# local notes (owner, 2026-11-15): kept on this laptop, never published
-local_notes/
