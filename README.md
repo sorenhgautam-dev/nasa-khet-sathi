@@ -1,27 +1,29 @@
 # Khet Sathi
 
-**Khet Sathi** means "field friend" in Nepali. It is a phone website that helps small farmers choose
-what to grow, and when, in each part of their field. It starts in Nepal and is built to work anywhere.
+**Khet Sathi** means "field friend" in Nepali. It is a phone website that helps small farmers choose what to grow, and
+when, in each part of their field, from free NASA satellite and weather records. It starts in Nepal and can be set up
+for a field anywhere.
+
+**Live site: https://nasa-khet-sathi-site.vercel.app** (best on a phone; Nepali first, tap **EN** for English)
+
+<p>
+  <img src="docs/images/home.webp" width="230" alt="Home screen: Know your land. Plan your season.">
+  <img src="docs/images/parts.webp" width="230" alt="The farm in 9 parts, drawn on a drone photo">
+  <img src="docs/images/next-3-months.webp" width="230" alt="Next 3 months: the suggestion is to keep growing wheat">
+</p>
 
 Made for NASA Space Apps 2026, challenge "Field Shift: Adapting Farms with NASA Data".
 
-> **Work in progress (15 November 2026).** The app shows one field: **Kharipati**, a real farm in Kharipati,
-> Bhaktapur, Nepal. Its outline and 9 parts come from an open drone map (OpenAerialMap, 5 May 2026). Its crops
-> (rice, then potato; our guess from space: rice, then wheat), dates and water source are placeholders until its
-> farmer answers; no farmer has checked any number yet. In `site/data/fields/kharipati.json` the replay, the three
-> plans, the diary, the parts, the 2040 outlook and the method page are real (its `mock` list is empty). The earlier
-> Bhaktapur demo square and four sample fields are hidden from the app; their files are kept. How we know each
-> number: [HOW_WE_KNOW.md](HOW_WE_KNOW.md).
+## Where it stands (15 November 2026)
 
-## For judges: start here
-
-- **Live site:** LIVE_ADDRESS_PENDING (a phone works best). Nepali first; tap **EN** for
-  English, or the globe for all seven languages (Nepali, English, and computer drafts in Hindi, Bengali, Spanish,
-  French and Swahili, each marked with whether a local reader has checked it).
-- **Our data, explained:** at the bottom of Home, tap **"For judges: how we know"**, then **"Our numbers, explained"**:
-  how to read our numbers, every source, and links to the raw files every screen reads. The same page as a file:
-  [HOW_WE_KNOW.md](HOW_WE_KNOW.md).
-- **How we checked it:** [records/checks.txt](records/checks.txt).
+- The app shows one field: **Kharipati**, a real farm in Bhaktapur, Nepal. Its outline and 9 parts come from an open
+  drone map (OpenAerialMap, 5 May 2026).
+- Its crops, dates and water source are placeholders until its farmer answers. **No farmer has checked any number yet.**
+- Harvest is a percentage of what the field could grow, never tonnes. Every plan is marked for local review: the farmer
+  knows their land best.
+- Hindi, Bengali, Spanish, French and Swahili are computer drafts, and the app marks them so.
+- How we know each number: [HOW_WE_KNOW.md](HOW_WE_KNOW.md), or in the app "For judges: how we know" at the bottom of
+  Home. Every check with its result, also those that failed: [records/checks.txt](records/checks.txt).
 
 ## Our promise (हाम्रो वाचा)
 
@@ -36,15 +38,21 @@ Nepali first; the Nepali awaits a native speaker's review.
 ## What it does
 
 1. It reads more than 20 years of free satellite and weather data for one field.
-2. It runs a small model of the field (a "twin"). The twin tracks water in the soil and the crops, day by
-   day, from 2001 to 2025. It uses the methods of FAO papers 56 and 33.
-3. It tries many crop plans in the twin. It scores each plan on harvest, water, ground cover and soil.
-4. It keeps three plans to show: what the farmer grows now, and two others. Each plan says why it was chosen,
-   what the evidence is, what we don't know, and what to check locally.
+2. It runs a small model of the field (a "twin") that follows the water in the soil and the crops, day by day, from 2001
+   to 2025, with the methods of FAO papers 56 and 33.
+3. It tries many crop plans in the twin and scores each one on harvest, water, ground cover and soil.
+4. It keeps three plans to show: what the farmer grows now, and two others. Each says why it was chosen, what the
+   evidence is, what we don't know, and what to check locally.
 5. It writes small JSON files. The website reads only these files.
 
-Harvest is a percentage of what the field could grow, never tonnes. Every number says where it comes from.
-Every plan is marked for local review: the farmer knows their land best.
+| Folder | What is in it |
+| --- | --- |
+| `site/` | The website, exactly as it is served |
+| `pipeline/` | Downloads, the twin, the plans, the export to JSON |
+| `config/` | The fields, the countries, and every rule and threshold with its source (`rules.yaml`) |
+| `scripts/` | One script per step, and the checks |
+| `robot/` | The soil probe: firmware, USB bridge, bench test |
+| `records/` | Our checks and the credits |
 
 ## The NASA data it uses
 
@@ -57,68 +65,33 @@ Every plan is marked for local review: the farmer knows their land best.
 | NASADEM (30 m) | The field's height (for evaporation) |
 | GRACE / GRACE-FO | Whether stored water in the wider region is falling (not the field's own well) |
 | SMAP L4 (soil moisture, model-assisted) | A check on the twin's soil water. SMAP's direct readings (L3) are not good enough over this valley |
-| ECOSTRESS | Downloaded, not used yet (build step 8) |
+| ECOSTRESS | Downloaded, not used in any number yet |
 | NEX-GDDP-CMIP6 | Climate change to 2040: 23 climate models, two futures, at the field's 0.25° cell (shared with the valley) |
 
-It also uses data from outside NASA: ISRIC SoilGrids (how much water the soil holds; Kharipati's 250 m cell holds
-156 mm for plants in the top metre), ESA WorldCover (cropland for the area map), NOAA GHCN-Daily
-(the Kathmandu Airport weather station: it corrects the temperatures and checks the rain), and, for checking
-only, CHIRPS rain, GPCC rain-gauge counts, Nepal's DHM climate normals and monthly bulletins, and FAOSTAT
-national harvests. The full list, with versions and citations, is in [records/credits.txt](records/credits.txt).
+From outside NASA: ISRIC SoilGrids (how much water the soil holds), ESA WorldCover (cropland), NOAA GHCN-Daily (the
+Kathmandu Airport station corrects the temperatures and checks the rain) and, for checking only, CHIRPS rain, GPCC
+gauge counts, the normals and bulletins of Nepal's weather office (DHM), and FAOSTAT harvests. Versions and citations:
+[records/credits.txt](records/credits.txt).
 
-## Which checks are about Kharipati itself, and which are for the valley
-
-Kharipati sits in the same NASA rain square as the earlier Bhaktapur demo square: one IMERG 0.1° cell (27.6-27.7 N,
-85.4-85.5 E) and one NASA POWER cell. We checked: NASA's rain as published and POWER's temperatures are the same for
-both, day for day, 2001-2025.
-
-- **For the valley, so they apply to Kharipati:** the rain-record check and its 2017 correction; the checks against
-  DHM's rain gauges; the monsoon onset (DHM's record); the month words for rain, heat and frost; Weather ahead; the
-  flood and dry years; the 2040 outlook's climate cell; groundwater (GRACE, regional, about 300 km). The area map's
-  numbers come from the same 5 km box.
-- **About Kharipati itself:** its outline and 9 parts from the drone photo; the drone photo's ripe crop on 5 May 2026
-  (a check on our crop guess and bare months); its HLS greenness and seasons (about one 30 m square); its soil cell;
-  the replay and the plans, run on its own seasons and soil; and the soil stick's parts.
-- **One difference:** the demo square's rain was also tuned to four of Nepal's gauges; Kharipati's is not
-  (`config/rules.yaml` `gpm_series.gauge_calibration.fields`).
+The checks on rain, monsoon, flood and dry years, groundwater and the 2040 outlook were made for the valley. They apply
+to Kharipati because it lies in the same NASA rain and weather cells as the earlier Bhaktapur demo square. The outline,
+the greenness, the soil cell, the replay and the plans are the field's own.
 
 ## Why there is no backend
 
-The judges open the site on their own phones, months after the event, while our laptops are off. So
-everything heavy runs here, on our laptops, before we publish:
+People open the site on their own phones while our laptops are off. So everything heavy (the downloads, the twin, the
+scoring) runs on a laptop before we publish, and `site/` is plain files: HTML, CSS, JavaScript and JSON. It needs no
+server, no login and no key. To look at it on your computer:
 
-- the downloads, the twin and the scoring run once per field, ahead of time;
-- the website (`site/`) is plain files: HTML, CSS, JavaScript (the screens, built from our teammate's design) and the
-  JSON this pipeline writes;
-- the site needs no server, no login and no key, and it never calls an AI service;
-- it is hosted on Vercel as plain files: the project's root directory is `site/`, served as it is, with no build step,
-  no server functions and no environment variables. Every path in the site is relative, so it works at any address.
-  `scripts/check_site.py` checks this.
+```sh
+python3 -m http.server 8000 --directory site       # then open http://localhost:8000
+```
 
-Live site: **LIVE_ADDRESS_PENDING**
-
-Fields are prepared ahead of time, and `site/data/index.json` lists them: Kharipati for farmers, and the field in
-Madagascar on the world page. The earlier demo square and four sample fields are hidden (`config/rules.yaml`
-`site_hidden_fields`); their files are kept. A field drawn outside every
-prepared area gets a friendly message instead of an error.
-
-### Works offline after one visit
-
-- **The first opening needs internet.** On that visit the phone saves the whole web app: every field, How we know,
-  Behind the scenes and the world page (about 110 files, 7 MB; `site/sw.js`, a service worker; its list and version are
-  written by `scripts/build_offline.py` from the final files, and `scripts/check_site.py` checks they are current).
-- **After that it opens with no internet**, on that phone and browser, and says "Offline: showing your saved field."
-  When the phone is online again and we have published new data, it fetches the new files once and uses them.
-- **Live probe readings always need the laptop** (and its hotspot) nearby: `data/live.json` and the probe log are never
-  saved for offline use, and on the laptop or its hotspot the service worker is not used at all.
-- It works at any address: the worker covers only the folder it is served from (the root of the host, or a
-  sub-folder), and every path is relative.
-
-Test on a real phone (about 5 minutes): (1) on mobile data, open the live address and wait until the home screen
-shows; (2) open "From the sky", "Your field in small parts" and "What should I grow"; (3) turn on aeroplane mode and
-close the browser; (4) open the address again: the home screen and those screens show, with the offline line; (5) turn
-aeroplane mode off and reload: the offline line goes. Do it once on an iPhone (Safari) and once on Android (Chrome). On an
-iPhone, "Add to Home Screen" keeps its own saved copy, so do the test from the home-screen icon too.
+- **Hosting:** Vercel serves the folder `site/` as it is: no build step, no server functions, no environment variables.
+  Every path is relative, so it works at any address; `scripts/check_site.py` checks this.
+- **Offline:** after one visit with internet the app opens without it on that phone. `site/sw.js` keeps the copy;
+  `scripts/build_offline.py` writes its file list and version, so run it after every change in `site/`.
+- **Live probe readings** need the laptop nearby and are never saved for offline use.
 
 ## How to run it for a new field
 
@@ -131,7 +104,7 @@ python3.12 -m venv .venv
   jsonschema==4.26.0 requests==2.34.2 matplotlib==3.11.2 pytest==9.2.0 pyet==1.5.0 earthaccess==0.19.0 \
   python-dateutil==2.9.0.post0 h5py==3.16.0 rasterio==1.5.2 scikit-learn==1.9.1 ruptures==1.1.10 \
   pymannkendall==1.4.3 flask==3.1.3 pyserial==3.5
-.venv/bin/python -m pytest tests                # everything should pass
+.venv/bin/python -m pytest tests       # tests that need downloaded data are skipped until it is there
 ```
 
 1. **Describe the field.** Copy `config/fields/demo.yaml` to `config/fields/<id>.yaml`. Set `id`, `name`,
@@ -151,110 +124,74 @@ python3.12 -m venv .venv
    .venv/bin/python -m pipeline.fetch.ghcn --field <id>                # only if a station is named
    ```
 
-   `scripts/fetch_field.py --field <id>` runs the downloads a field abroad needs in one go, resumably (no MODIS, SMAP
-   or ECOSTRESS: nothing shown abroad uses them).
+   For a field outside Nepal, `scripts/fetch_field.py --field <id>` runs the downloads it needs in one go; run it again
+   after a failure and it goes on where it stopped.
 
-3. **Build everything else with one command**, from the downloaded files only: the daily weather, the rain check,
-   the diary, the replay, the plans (on each rain version), the 2040 outlook, the checks, then the website's files
-   and their checks (`validate --final`, `check_site.py --final`):
+3. **Build everything else** from the downloaded files: the weather, the checks, the plans, the 2040 outlook and the
+   website's files.
 
    ```sh
    .venv/bin/python scripts/run_field.py --field <id>                  # about 20 minutes for the demo
    .venv/bin/python scripts/run_field.py --field <id> --list           # the steps; --from <step> resumes, --only <step> picks
    ```
 
-   It stops at the first step that fails. Each step is one script in `scripts/` (or module), which can also run alone.
+   It stops at the first step that fails.
 
-Every download writes a "data card" in `data/cards/<id>/`: the product, version, units, fill values removed
-and pixels over the field. Every export must match `pipeline/export/schema.json`.
-
-*Today the export fills in everything for Kharipati: the replay, the diary, the plans, its 9 parts, the 2040 outlook,
-the sources and the method page. A brand-new field now builds from its config
-alone (REVIEW_2 H6), and `scripts/make_site.py` runs every step for it (see "Global, usable everywhere" below).*
-
-Optional checks, each with its own data card: `pipeline.fetch.chirps` and `pipeline.fetch.gpm_late` (a second and
-third look at the rain), `pipeline.fetch.gauge_evidence` (how many rain gauges stand behind GPM's rain),
-`pipeline.fetch.smap` (soil moisture, compared by the runner's `smap_check` step), `scripts/run_dhm_bulletin_check.py`
-(Nepal's own gauges, if you have their monthly bulletins; run alone), and the runner's `memory` step,
-`scripts/run_memory.py` (does a small learned correction beat the physics twin on years it has not seen? On Kharipati
-it does not, and we say so).
+Every download writes a "data card" in `data/cards/<id>/` (product, version, units, fill values removed, pixels over
+the field), and every export must match `pipeline/export/schema.json`.
 
 ## Global, usable everywhere
 
-**Built and verified in Nepal; any organisation can set it up for any field on Earth with one command; better wherever
-a country adds its profile. Next step: a hosted service for instant check-ups.**
+The twin, the plans and the site are the same everywhere. What depends on the country (rain classes, dry spells, rain
+gauges, crop calendar, months, language, area units, fertiliser notes) is in one file per country, each setting with its
+source: `config/countries/NP.yaml` for Nepal, `config/countries/default.yaml` where a country has no file yet.
 
-**Works today: the same pipeline already runs a field in Madagascar**, and it is on the site. **Next steps:** the hosted
-service; the Nepal-only parts for other countries (below); and a NASA season outlook, once its skill here is shown: NASA's GEOS-S2S gives only raw monthly numbers, with no ready probabilities, and the published skill of seasonal forecasts at the field (IRI's NMME-based ones) is about zero for December-May.
+One command makes a site for one field:
 
-- **Global core, local plug-ins.** The twin, the plans and the site are the same everywhere. What is country-specific
-  (rain classes, dry day and dry spell, drought seasons, rain gauges, crop-calendar zone, calendar, language, area units,
-  fertiliser notes) lives in one profile file per country, each setting with its value and its source:
-  `config/countries/NP.yaml` for Nepal. A field in a country with no profile takes the sourced global defaults,
-  `config/countries/default.yaml`: ETCCDI's dry day (under 1 mm) and rain indices, NOAA GHCN-Daily and GPCC rain gauges,
-  the FAO Crop Calendar for the field's country and zone, Gregorian months and hectares.
-- **One command** (`scripts/make_site.py`):
+```sh
+.venv/bin/python scripts/make_site.py --lat -18.834 --lon 47.437 --size-m 60 --name "A field" \
+    --country Madagascar --country-code MG --aez 004 --rotation rice,potato --out ../my-site --dry-run
+```
 
-  ```sh
-  .venv/bin/python scripts/make_site.py --lat -18.834 --lon 47.437 --size-m 60 --name "A field" \
-      --country Madagascar --country-code MG --aez 004 --rotation rice,potato --out ../my-site --dry-run
-  ```
+It writes the field's settings (anything unknown is left as a TODO, never guessed), downloads the public data, runs
+every step, and writes a folder of plain files to host on GitHub Pages, Vercel or Netlify. `--dry-run` only prints the
+plan. A new field takes about 3 to 4 hours, nearly all of it downloads.
 
-  It writes the field's settings (anything unknown is left as a TODO, never guessed), downloads the public data, runs
-  every step, and writes a folder of plain files to host free on GitHub Pages, Vercel or Netlify. It needs a free NASA
-  Earthdata login and the GES DISC data agreement. A new field takes about 3 to 4 hours, nearly all of it downloads.
-  **Status: built, and used for the Madagascar field.** Partly done: on the global defaults it leaves out the Nepal-only
-  steps (the DHM-scaled and gauge-tuned rain, rain at harvest, the fertiliser saver, the heat clock, the Replay window
-  and the farmer answers for the coming months), so those say "not ready yet"; and `--short-record` is not ready.
-- **A field on another continent.** `config/fields/ambohidratrimo.yaml`, a PLACEHOLDER square in Madagascar's central
-  highlands, was built with the kit on the global defaults: its own rain check (no step in its rain record, so NASA's rain is used as
-  published), its own FAO crop calendar, and labels that say NOT YET VERIFIABLE where no local check exists. **It is on
-  the site:** open it from "Fields we have looked at" on Home (its farmer steps) or on How we know (its own evidence and
-  labels), where it reads "A field on another continent, run by the same pipeline." Not made for it yet: the answers
-  for the coming months (Next 3 and 6 months, Weather ahead) and the Nepal-only checks; those screens say "Not ready yet".
-- **"Could Khet Sathi work here?"** On the site's "Fields around the world" page (`#/world`, from Home's field list and
-  How we know), a tap anywhere on the map answers from fixed rules (`config/rules.yaml` `global_use`, each NASA
-  dataset's coverage taken from its own documentation, page cited): which NASA records cover the spot, the crops in our
-  library (which of them fit needs the field's own data), what we cannot do yet (snowy winters, orchards and vineyards,
-  crops outside our library such as soybean), the nearest prepared field and its distance, and "Not prepared yet: one
-  command on a laptop prepares a field here". It never shows a number from a field file for a spot that is not prepared.
-  The map is Natural Earth's 1:110m land outline (public domain), fetched once at build time
-  (`pipeline/fetch/world_outline.py`, `pipeline/export/build_world.py` -> `site/data/world.json`): the site makes no
-  outside request. Outside Nepal the app uses Gregorian months and English first; Nepal keeps Bikram Sambat and Nepali.
+It was used for a placeholder field in Madagascar (`config/fields/ambohidratrimo.yaml`), which is on the site under
+"See every field on a world map". Screens that need Nepal's own records say "Not ready yet" there, and the
+`--short-record` option is not ready.
 
-**What works anywhere, what is Nepal-only**
-
-| Works anywhere | Nepal-only |
+| Works anywhere | Nepal only |
 | --- | --- |
-| The NASA datasets (GPM IMERG rain, NASA POWER weather, HLS greenness, NASADEM height, NEX-GDDP-CMIP6 outlook; coverage limits in `rules.yaml` `global_use.coverage`) | DHM's records and checks (Nepal's Department of Hydrology and Meteorology: normals, onset dates, bulletins) |
-| The Field Twin (soil water, crops, harvest as a share of the field's best) | Bikram Sambat months |
-| The rain-record check (each field's own test for a step in NASA's rain record when fewer gauges feed it) | The reviewed Nepali texts (every Nepali line still needs a native speaker's review) |
-| The 24-year replay (the years differ per field: its complete years) | Ropani, Nepal's land unit |
-| The labels (VERIFIED, ESTIMATE, NOT YET VERIFIABLE on every answer) | |
+| The NASA datasets (their coverage limits are in `rules.yaml` `global_use.coverage`) | The records and checks of Nepal's weather office (DHM) |
+| The twin: soil water, crops, harvest as a share of the field's best | Bikram Sambat months |
+| The test for a step in NASA's rain record when fewer gauges feed it | The Nepali texts |
+| The replay of past years, and a label on every answer (VERIFIED, ESTIMATE, NOT YET VERIFIABLE) | Ropani, Nepal's land unit |
 
-## Next steps (after the deadline)
+## What isn't done yet
 
-**Our roadmap, plans and not results, in order** (and a plan to test the advice with 10 to 20 farmers through a
-cooperative for one season): (1) a field's own local rain readings,
-a measured soil value and the farmer's real crop calendar; (2) a whole valley prepared in advance, so a tap gives the
-nearest prepared plan at once; (3) a one-page printable view for agriculture advisers that works offline; (4) fewer but
-stronger outputs; (5) a "what really happened" checker for the season's results; (6) the 2040 outlook rebuilt after
-the rain correction; (7) reaching farmers through cooperatives and women's groups, since many farms are run by women.
-
-Also: a NASA season outlook, once its skill here is shown: NASA's GEOS-S2S gives only raw monthly numbers, with no ready probabilities, and the published skill of seasonal forecasts at the field (IRI's NMME-based ones) is about zero for December-May.
-Two that came up on the last evening: **pea and cabbage after rice** are named on the plan screens as "not tested yet"
-(their numbers are checked, but our model has not run them), and the **"Fertilizer and sprays"** card shows no amounts (ask your agriculture office), because the government paper
-we wanted to quote could not be opened, and the government replaced the old one-size rice rate in 2022.
-First on it: **the rice pond**. Today rain-fed rice runs as a free-draining soil bucket, so water a bunded paddy holds above field capacity is not kept.
+- **The farmer's own answers:** real crops and dates, local rain readings, a measured soil value. After that we plan to
+  test the advice with 10 to 20 farmers through a cooperative for one season.
+- **The rice pond:** rain-fed rice runs as a free-draining soil bucket, so the water a bunded paddy holds above field
+  capacity is not kept.
+- **A season outlook:** NASA's GEOS-S2S gives only raw monthly numbers, and the published skill of seasonal forecasts at
+  this field (IRI's NMME-based ones) is about zero for December to May. We leave it out until its skill here is shown.
+- **Pea and cabbage after rice** are named on the plan screens as "not tested yet": the model has not run them.
+- **Fertiliser amounts:** the app says to ask your agriculture office. The government paper we wanted to quote could not
+  be opened, and the government replaced the old one-size rice rate in 2022.
+- **A learned correction** (`scripts/run_memory.py`) did not beat the plain model on Kharipati for years it had not seen,
+  so it is not used.
+- **Later:** a whole valley prepared in advance, a printable page for agriculture advisers, the 2040 outlook rebuilt
+  after the rain correction, and a hosted service for new fields.
 
 ## Credits
 
-- **Data and methods:** NASA (POWER, GPM, HLS, MODIS, SMAP, NASADEM, ECOSTRESS, GRACE-FO, NEX-GDDP-CMIP6),
-  ISRIC, ESA, NOAA NCEI and FAO. Exact products, versions and citations are in [records/credits.txt](records/credits.txt).
-- **Libraries:** listed in [records/credits.txt](records/credits.txt) and pinned in the install line above.
-- **AI (SI) use:** every use is logged in [records/credits.txt](records/credits.txt) and, with what a person reviewed, in
-  [records/ai_log.txt](records/ai_log.txt). AI runs only at build time, never from the public site.
-- **How we checked our work:** [records/checks.txt](records/checks.txt) and [HOW_WE_KNOW.md](HOW_WE_KNOW.md).
+- **Data and methods:** NASA (POWER, GPM, HLS, MODIS, SMAP, NASADEM, ECOSTRESS, GRACE-FO, NEX-GDDP-CMIP6), ISRIC, ESA,
+  NOAA NCEI and FAO. Exact products, versions and citations are in [records/credits.txt](records/credits.txt).
+- **Design:** the screens follow our UI teammate's design (`design/`).
+- **Drone photo of Kharipati** (also in the screenshots above): Rabi Shrestha, OpenAerialMap, CC BY 4.0.
+- **Libraries, fonts and images:** listed in [records/credits.txt](records/credits.txt); the Python versions are pinned
+  in the install line above.
 
 ## Licence
 
