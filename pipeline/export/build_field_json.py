@@ -171,20 +171,21 @@ def score_block(scores):
 
 def stated_choices(rules):
     """The method page's list (owner, 2026-11-13: keep the stated choices listed there): every rules.yaml entry whose
-    source says it is Claude's choice, reading, rule, mapping or proposal, with its approval as written there."""
+    source says it is a project choice, reading, rule, mapping or proposal, with its approval as written there."""
     import re
+    own = re.compile(r"(?i)\bproject (choice|reading|rule|mapping)|^proposal,|\(proposed:|\bis the project's|\bby the project\b")
     out = []
 
     def walk(node, path):
         if isinstance(node, dict) and "value" in node and "source" in node:
             src = str(node["source"])
-            # REVIEW_2 M7: also "is Claude's" and "by Claude" (a rule Claude added or proposed), and the approval
-            # however it is capitalised ("Owner-approved 2026-11-13 ..." was exported as plain "Claude's choice")
-            if re.search(r"Claude's (choice|choices|reading|rule|mapping|proposal)|\bis Claude's|\bby Claude\b", src):
+            # Review 2 M7: also "is the project's ..." and "(proposed: ...)", and the approval however it is
+            # capitalised ("Owner-approved 2026-11-13 ..." was exported as plain "Project choice")
+            if own.search(src):
                 m = re.search(r"(?i)owner-approved (\d{4}-\d{2}-\d{2})", src)
-                status = (f"Claude's choice, owner-approved {m.group(1)}" if m else
-                          "Claude's choice, put to the owner" if re.search(r"(?i)put (back )?to the owner", src)
-                          else "Claude's choice")
+                status = (f"Project choice, owner-approved {m.group(1)}" if m else
+                          "Project choice, put to the owner" if re.search(r"(?i)put (back )?to the owner", src)
+                          else "Project choice")
                 out.append({"id": path, "choice": src, "value": str(node["value"]), "status": status})
             return
         if isinstance(node, dict):
@@ -208,7 +209,7 @@ def choices_note(profile_id):
 
 
 def skeleton(field):
-    """REVIEW_2 H6: a field file's frame from config/fields/<id>.yaml alone (no site file needed): its identity, and
+    """Review 2 H6: a field file's frame from config/fields/<id>.yaml alone (no site file needed): its identity, and
     every block empty until the export's steps fill it. A sample's or placeholder's label is in its configured name."""
     return {"field": {"name": field["name"], "lat": field["lat"], "lon": field["lon"],
                       "water_source": field.get("water_source") or "unknown", "sections": []},
@@ -250,11 +251,11 @@ def _late_note(gpm_card):
 def sources_block(soil_distance_m=None, soil_around=None, field=None, cards=None):
     """Every dataset behind a number on the site (golden rule 8: model-based data labelled model).
 
-    REVIEW_2 M5, M6 (2026-11-13): the soil row names what the twin reads (the two water contents) and, when the
+    review 2 M5, M6 (2026-11-13): the soil row names what the twin reads (the two water contents) and, when the
     cell used is not the field's own, how far away it is (soil_distance_m, from the soil data card); the MODIS row
     says that no number shown uses it (bare days, cover months, the guess and the method page are HLS years only).
 
-    REVIEW_2 H6: with `field` (its config) and `cards` ({power, gpm, grace, ghcn, modis, weather}: its data cards) the
+    review 2 H6: with `field` (its config) and `cards` ({power, gpm, grace, ghcn, modis, weather}: its data cards) the
     rows come from them: the rain correction and the temperature correction only where the weather card applied them,
     a station row only for the station the field names (measured from the field), MODIS only where the field has its
     card. Without them, the demo's rows as they were (identical for the demo's own config and cards)."""
@@ -316,7 +317,7 @@ def sources_block(soil_distance_m=None, soil_around=None, field=None, cards=None
     return rows
 
 
-# The demo's rows as they were written before REVIEW_2 H6 (sources_block() with no field): its config and cards
+# The demo's rows as they were written before review 2 H6 (sources_block() with no field): its config and cards
 DEMO_FIELD = {"id": "demo", "lat": 27.690767, "lon": 85.441792, "validation_station": "NP000444540"}
 DEMO_CARDS = {"power": {"version": "v2.10.3"}, "modis": {},
               "gpm": {"segments": [{"product": "late", "from": "2025-10-01", "to": "2025-12-31"}]},
@@ -333,7 +334,7 @@ def load_cards(field):
 
 
 def rain_context(rain_check, twin_mm, rules):
-    """The words' rain context (REVIEW_2 H6: only what the field has). rain_reads_high and rain_level need a normal
+    """The words' rain context (review 2 H6: only what the field has). rain_reads_high and rain_level need a normal
     named by the field's rain check (the first one: the demo's Bhaktapur); station_rain_lower needs the station
     comparison of a corrected field (the demo's band, 25 to 40 percent less rain at the station than in the twin)."""
     normals = rain_check.get("normals_mm") or {}
@@ -358,7 +359,7 @@ GREENER_WORD = {"greener": "more", "less green": "less", "same": "same", "can't 
 
 
 def not_ready_blocks(doc, field, sections=None, twin_state=None):
-    """Owner's answer 2 to REVIEW_2 (2026-11-13): no made-up number is exported. A block not computed yet holds no
+    """Owner's answer 2 to review 2 (2026-11-13): no made-up number is exported. A block not computed yet holds no
     numbers and is named in `mock` so the site can say 'not ready yet'. The field's name, lat and lon come from its
     config (no '(MOCK data)').
 
@@ -454,7 +455,7 @@ PLAN_SOURCES = ("GPM IMERG", "NASA POWER", "ISRIC SoilGrids", "GRACE and GRACE-F
 
 def field_memory_block(memory, words_tabs):
     """The method page's field-memory block from data/checks/<field>/field_memory.json (build step 7b): the test's
-    numbers and plain words, whichever way it went (CLAUDE.md: 'report the result either way')."""
+    numbers and plain words, whichever way it went (project notes: 'report the result either way')."""
     from pipeline.words.texts import render_tab
     r = memory["result"]
     held = {"memory_kept" if r["kept"] else "memory_not_kept"}
@@ -560,7 +561,7 @@ def apply_plans(doc, plans, plans_unc, lib, words, ctx, extra=None):
         w = ex.render(info[p["id"]], info["current"], c, lib, words)
         p.update(tabs=w["tabs"], tips=w["tips"], tabs_ne=w["tabs_ne"], tips_ne=w["tips_ne"])
     out["plans"], out["replay"] = contract, replay
-    # owner's answer 6 to REVIEW_2 (2026-11-13): the current plan once for each rotation the farmer may confirm
+    # owner's answer 6 to review 2 (2026-11-13): the current plan once for each rotation the farmer may confirm
     if len(options) > 1:
         alt_by_id = {name: {o["id"]: o for o in (a.get("current_options") or [])} for name, a in alts}
         blocks = []
@@ -615,7 +616,7 @@ def main(argv=None):
     seasons_path = REPO / "data" / "checks" / a.field / "diary_seasons.json"
     plans_path = REPO / "data" / "checks" / a.field / "plans.json"
     try:
-        if plans_path.exists():          # REVIEW_2 H6: every block is rebuilt, so the frame comes from the config alone
+        if plans_path.exists():          # Review 2 H6: every block is rebuilt, so the frame comes from the config alone
             from pipeline.fetch.fields import load_field
             doc = skeleton(load_field(a.field))
         elif dest.exists():              # the early steps (5, 6) fill one block of a file that already exists

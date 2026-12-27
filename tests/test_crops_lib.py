@@ -1,5 +1,5 @@
 """config/crops.json: every parameter carries a source; anything not published is null and TODO-VERIFY
-(CLAUDE.md: never invent numbers). FAO-56 values as printed (Tables 11, 12, 22, 24; read 2026-11-12)."""
+(project rule: never invent numbers). FAO-56 values as printed (Tables 11, 12, 22, 24; read 2026-11-12)."""
 import pytest
 
 from pipeline.fetch.cropslib import PARAMS, load_crops
@@ -13,7 +13,7 @@ def lib():
     return load_crops()
 
 
-def test_all_eight_crops_from_claude_md_are_listed(lib):
+def test_all_eight_crops_are_listed(lib):
     assert sorted(lib) == sorted(CROPS)
 
 
@@ -68,7 +68,7 @@ def test_season_crops_give_a_full_kc_curve(lib, crop):
     assert len(kc_curve(c["stages_days"], c["kc"])) == season_length(c["stages_days"])
 
 
-# --- REVIEW_NOTES H4: which crops the twin can run, and stage lengths that fit the calendar ---
+# --- Review notes H4: which crops the twin can run, and stage lengths that fit the calendar ---
 
 def test_simulatable_crops_leave_out_buckwheat_and_mustard(lib):
     assert sorted(simulatable_crops(lib)) == sorted(SIMULATABLE)

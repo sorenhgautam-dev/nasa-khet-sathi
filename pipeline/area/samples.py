@@ -38,7 +38,7 @@ def sample_config(n, cand, demo, why):
             "current_rotation_source": ("PLACEHOLDER (sample field, as the demo's, owner 2026-11-12 and 2026-11-13): rice in the "
                                         "monsoon, then potato in winter, or rice then wheat; nobody has asked this field's farmer"),
             "validation_station": demo["validation_station"], "correction_label": demo["correction_label"],
-            # REVIEW_2 H6: the demo's DHM normals for the sample's rain check (scripts/run_rain_check.py DEMO_RAIN_CHECK)
+            # Review 2 H6: the demo's DHM normals for the sample's rain check (scripts/run_rain_check.py DEMO_RAIN_CHECK)
             "rain_check": {"normals": ["Bhaktapur", "Kathmandu Airport"], "station_key": "airport",
                            "station_name": "Kathmandu Airport"}}
 

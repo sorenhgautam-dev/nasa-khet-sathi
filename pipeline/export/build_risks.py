@@ -7,7 +7,7 @@
 Rules: config/rules.yaml rain_risk, fertiliser_saver, heat_clock (committed before the first run). Arithmetic:
 pipeline/plans/risk.py. Reads the exported field file (plans, current_options, replay years, sources),
 data/clean/<field>/weather.parquet and nexgddp_daily.parquet. Each file carries its labels (refreshed later by
-build_labels), a `why` text in English and Nepali (the screen's Why? button; Nepali drafted by SI, needs review) and
+build_labels), a `why` text in English and Nepali (the screen's Why? button; the Nepali is a computer draft, needs review) and
 its sources, without web addresses (scripts/check_site.py).
 """
 import argparse
@@ -92,7 +92,7 @@ def _base(kind, fid, field, why, sources, labels):
     return {"field": fid, "placeholder": bool(field.get("placeholder")),
             "made_by": f"pipeline/export/build_risks.py --kind {kind} (rules.yaml {RULE[kind]})",
             "labels": labels, "why": {**why, "ne_review": NE_REVIEW,
-                                      "drafted_by": "SI (Claude Opus 5.5 via Claude Code), 2026-11-14"},
+                                      "drafted_by": "computer draft, 2026-11-14"},
             "sources": sources}
 
 

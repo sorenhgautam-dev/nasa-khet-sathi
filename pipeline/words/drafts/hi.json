@@ -1,11 +1,11 @@
 {
- "_about": "Draft Hindi words for the site, machine-translated by SI (Claude Opus 5.5 via Claude Code) from the English in pipeline/words/ on 2026-11-13 (night). Not reviewed: every text needs a native speaker's review. Keys name the English text node (pipeline/export/build_words.py iter_texts); 'en' is the English it translates (a test fails when the English changes, and the site then shows the English until the draft is updated). Screen rules kept: sentences of eight words or fewer, plain words, no science words on screens, placeholders unchanged, numbers as digits, Gregorian months (Bikram Sambat is Nepali only). 'quote' holds a verbatim source quotation: it stays in its original English and is never translated, so no adaptation of a licensed text (e.g. CC BY-NC-SA 3.0 IGO) is published; the glossary's 'basis' is not translated either. Hindi: international digits (0-9), as in official Hindi. 'Finger millet' is रागी, 'rice' धान (the crop). Formal आप.",
+ "_about": "Draft Hindi words for the site, machine-translated from the English in pipeline/words/ on 2026-11-13 (night). Not reviewed: every text needs a native speaker's review. Keys name the English text node (pipeline/export/build_words.py iter_texts); 'en' is the English it translates (a test fails when the English changes, and the site then shows the English until the draft is updated). Screen rules kept: sentences of eight words or fewer, plain words, no science words on screens, placeholders unchanged, numbers as digits, Gregorian months (Bikram Sambat is Nepali only). 'quote' holds a verbatim source quotation: it stays in its original English and is never translated, so no adaptation of a licensed text (e.g. CC BY-NC-SA 3.0 IGO) is published; the glossary's 'basis' is not translated either. Hindi: international digits (0-9), as in official Hindi. 'Finger millet' is रागी, 'rice' धान (the crop). Formal आप.",
  "language": {
   "code": "hi",
   "name": "हिन्दी",
   "name_en": "Hindi",
   "draft": true,
-  "status": "machine-translated (SI), needs native-speaker review",
+  "status": "machine-translated, needs native-speaker review",
   "label": {
    "hi": "मसौदा अनुवाद",
    "en": "Draft translation"
@@ -15,7 +15,7 @@
    "en": "Quotation in the original English"
   },
   "translated_from": "en",
-  "translated_by": "SI: Claude Opus 5.5 via Claude Code, 2026-11-13 (night); not reviewed"
+  "translated_by": "machine translation, 2026-11-13 (night); not reviewed"
  },
  "texts": {
   "screens.home.title": {

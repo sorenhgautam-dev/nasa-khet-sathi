@@ -1,4 +1,4 @@
-"""Field outline over each gridded dataset's pixels (DATA_AUDIT section 2): which pixel centres fall in the
+"""Field outline over each gridded dataset's pixels (data audit, section 2): which pixel centres fall in the
 field, in the dataset's own coordinate system."""
 import numpy as np
 import pytest

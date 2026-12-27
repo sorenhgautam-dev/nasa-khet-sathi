@@ -1,6 +1,6 @@
 """One weather event per calendar year for the field (contract: none, drought, flood). Pure.
 
-Owner's answer 9 to REVIEW_2 (2026-11-13; rules.yaml `events`, committed before its first run): the event is about
+Owner's answer 9 to review 2 (2026-11-13; rules.yaml `events`, committed before its first run): the event is about
 the field's weather, so it is the same on every plan. Until then it was computed from each plan's own crop seasons,
 and the same year could differ between plans (7 of 24 years in the demo export).
 
@@ -15,7 +15,7 @@ no profile (config/countries/default.yaml) there is one season, the calendar yea
 A year takes the first of its events in `precedence` order, else 'none'. Both rules are relative: about one season
 and one year in five is flagged whatever the amounts.
 
-Frost is not a replay event (owner, 2026-11-12, REVIEW_NOTES M1): it is shown only as a risk band in the monthly
+Frost is not a replay event (owner, 2026-11-12, review notes M1): it is shown only as a risk band in the monthly
 calendar (diary.months[].frost), never per year.
 """
 import math
@@ -53,7 +53,7 @@ def field_year_events(rain, rules):
     unknown = [e for e in rules["precedence"] if e not in EVENTS]
     if unknown:
         raise ValueError(f"events.precedence lists {unknown}: replay events are only {list(EVENTS)} "
-                         "(frost is a monthly risk band, not a replay event; REVIEW_NOTES M1)")
+                         "(frost is a monthly risk band, not a replay event; review notes M1)")
     rain = pd.Series(rain).astype(float)
     if rain.isna().any():
         raise ValueError(f"missing rain on {int(rain.isna().sum())} day(s): events are never computed over gaps")

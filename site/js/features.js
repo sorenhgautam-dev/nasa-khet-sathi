@@ -431,7 +431,7 @@
           h('p', { style: 'margin:0;font-weight:700' }, svg(I(c.good_news ? 'tick' : 'rain', 16, 2.4)), ' ', T('last_years.rr_count', { risk_years: c.count, year_count: RR.year_count })),
           c.count_low != null && c.count_low !== c.count_high ? h('p', { class: 'small', style: 'margin:0' }, T('last_years.rr_range', { risk_low: c.count_low, risk_high: c.count_high })) : null,
           c.good_news ? h('p', { class: 'small', style: 'margin:0' }, T('last_years.risk_none')) : null, strip,
-          // the longest run of dry days after sowing (DHM's measure; notes/ui_note.md 6j): the usual year, then the worst years
+          // the longest run of dry days after sowing (DHM's measure): the usual year, then the worst years
           dr ? h('p', { style: 'margin:0;font-weight:600' }, svg(I('sun', 16, 2.4)), ' ', T('last_years.rr_dry_usual', { dry_run_days: dr.typical })) : null,
           dr && (dr.worst || []).length ? h('p', { class: 'small', style: 'margin:0' }, T('last_years.rr_dry_worst') + ' ' +
             dr.worst.map(function (x) { return digits(x.year) + ': ' + T('last_years.rr_dry_run', { dry_run_days: x.days }); }).join(' · ')) : null);

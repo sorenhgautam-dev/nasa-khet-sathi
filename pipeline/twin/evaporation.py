@@ -1,7 +1,7 @@
 """Bare-soil evaporation from the surface layer only, FAO-56 Chapter 7 (Allen et al. 1998; eqs. 71-79,
 https://www.fao.org/4/x0490e/x0490e0c.htm, read 2026-11-14). Pure functions.
 
-Build step 2a (2026-11-13, night; REVIEW_NOTES M7, METHOD_NOTES 18): replaces the constant bare-soil Kc 0.3, which
+Build step 2a (2026-11-13, night; review notes M7, method note 18): replaces the constant bare-soil Kc 0.3, which
 drew water from the next crop's whole root zone, once rules.yaml bare_soil.apply is switched on. On a bare day
 (Kcb = 0, few = 1, fw = 1 for rain, no irrigation, no transpiration; FAO-56 Example 31):
   Kc max = 1.20 (eq. 72 with h = 0 and Kcb = 0),  Kr = 1 while De <= REW, else (TEW - De) / (TEW - REW)  (eq. 74),

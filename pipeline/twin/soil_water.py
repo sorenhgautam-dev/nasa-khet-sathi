@@ -3,11 +3,11 @@ Ks (eq. 84), the daily depletion balance (eq. 85, limits eq. 86, deep percolatio
 adjusted for ETc (Table 22 note, limited to 0.1..0.8). Ks uses the depletion at the start of the day,
 as in FAO-56 Example 37. Pure functions.
 
-Irrigation (CLAUDE.md "refill when Dr > RAW"): when `irrigate` is on and yesterday's depletion is past
+Irrigation (project notes, "refill when Dr > RAW"): when `irrigate` is on and yesterday's depletion is past
 RAW, the root zone is refilled to field capacity at the start of the day, so the crop is never stressed.
 Water is assumed to be there whenever it is needed: an upper bound on what irrigation changes.
 
-Ponded paddy (REVIEW_NOTES H1 and L1, 2026-11-12): only an IRRIGATED paddy is ponded (the caller,
+Ponded paddy (review notes H1 and L1, 2026-11-12): only an IRRIGATED paddy is ponded (the caller,
 twin/season.py, flags its days). On a ponded day the root zone is refilled to field capacity at the start
 of the day, exactly like the irrigation refill but every day whatever the depletion, so Ks is taken after
 the refill and is honestly 1. That refill is irrigation water: it is booked in `irrigation_mm`, and

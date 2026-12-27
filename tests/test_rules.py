@@ -1,4 +1,4 @@
-"""config/rules.yaml: every threshold carries its value and its source (CLAUDE.md: never invent numbers)."""
+"""config/rules.yaml: every threshold carries its value and its source (project rule: never invent numbers)."""
 import pytest
 import yaml
 

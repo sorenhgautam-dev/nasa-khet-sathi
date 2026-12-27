@@ -38,7 +38,7 @@ def _dupes(values):
 
 
 def _final_errors(doc):
-    """What a file ready to freeze must also meet (REVIEW_2 M13; --final). Not part of the everyday check, because
+    """What a file ready to freeze must also meet (review 2 M13; --final). Not part of the everyday check, because
     the mock that the site was built with does not meet it: no made-up (MOCK) numbers left, three different
     rotations, each plan's harvest score the mean of its replay (within 1 point of rounding). Blocks named in `mock`
     are allowed: they hold no numbers and the site says 'not ready yet' (owner's answer 2, 2026-11-13)."""
@@ -78,7 +78,7 @@ def validate_field(doc, final=False):
         if len(p["tips_ne"]) != len(p["tips"]):
             errors.append(f"plans/{p['id']}: tips_ne needs one Nepali tip per English tip "
                           f"({len(p['tips_ne'])} vs {len(p['tips'])})")
-    for pid in plan_ids:                    # REVIEW_2 M13: a plan card with no years behind it
+    for pid in plan_ids:                    # Review 2 M13: a plan card with no years behind it
         if pid not in doc["replay"]:
             errors.append(f"plans/{pid}: no replay for this plan")
     for key, years in doc["replay"].items():
@@ -93,7 +93,7 @@ def validate_field(doc, final=False):
                 u = y.get(alt)
                 if u and all(u.get(k) == y.get(k) for k in ("harvest", "dry_days", "event", "irrigated")):
                     errors.append(f"replay/{key}/{y['year']}: {alt} is given but changes nothing")
-    # owner's answer 9 to REVIEW_2 (2026-11-13): one weather event per year for the field, the same on every plan
+    # owner's answer 9 to review 2 (2026-11-13): one weather event per year for the field, the same on every plan
     by_year = {}
     for key, years in doc["replay"].items():
         for y in years:
@@ -109,7 +109,7 @@ def validate_field(doc, final=False):
             u = p.get(f"score_{alt}")
             if u and u == p["score"]:
                 errors.append(f"plans/{p['id']}: score_{alt} is given but changes nothing")
-    # owner's answer 2 to REVIEW_2 (2026-11-13): a block that is not computed yet is named in `mock` and holds no numbers
+    # owner's answer 2 to review 2 (2026-11-13): a block that is not computed yet is named in `mock` and holds no numbers
     not_ready = doc.get("mock", [])
     empty_sections = [s["id"] for s in doc["field"]["sections"]
                       if s["wetness"] is None and s["temp"] is None and s["status"] == "grey" and s["sure"] == 0]
@@ -155,7 +155,7 @@ def validate_field(doc, final=False):
         if ch != want:
             errors.append(f"method/season_detection/chosen: the rule fixed in advance picks '{want}', not '{ch}'")
         if by_id["detective"]["si"] is not True or by_id["threshold"]["si"] or by_id["changepoint"]["si"]:
-            errors.append("method/season_detection: only the detective is the SI method")
+            errors.append("method/season_detection: only the detective is the machine-learning method")
     dy = doc["diary"]          # owner, 2026-11-14: the shift sits inside its own range
     if dy.get("shift_days") is not None and dy.get("shift_days_low") is not None and dy.get("shift_days_high") is not None:
         if not dy["shift_days_low"] <= dy["shift_days"] <= dy["shift_days_high"]:
@@ -172,7 +172,7 @@ def validate_field(doc, final=False):
 
 
 def _current_options_errors(doc):
-    """Owner's answer 6 to REVIEW_2 (2026-11-13): the current plan once for each rotation the farmer may confirm."""
+    """Owner's answer 6 to review 2 (2026-11-13): the current plan once for each rotation the farmer may confirm."""
     co = doc.get("current_options")
     if not co:
         return []
@@ -452,7 +452,7 @@ def validate_index(doc):
             errors.append(f"fields/{f['id']}/bbox: min must be below max")
         elif not _inside(b, f["lon"], f["lat"]):
             errors.append(f"fields/{f['id']}: lat/lon outside its bbox")
-    areas = {a["id"]: a for a in doc.get("areas", [])}           # REVIEW_2 H6: areas from build_index.py
+    areas = {a["id"]: a for a in doc.get("areas", [])}           # Review 2 H6: areas from build_index.py
     if d := _dupes([a["id"] for a in doc.get("areas", [])]):
         errors.append(f"areas: duplicate ids {d}")
     listed = {f["id"]: f for f in doc["fields"]}
@@ -471,7 +471,7 @@ def validate_index(doc):
 
 
 def probe_log_problems(doc, index=None, field_doc=None):
-    """site/data/probe_log.json (CLAUDE.md "How judges will see it" 4): real sessions only (the schema), a listed field,
+    """site/data/probe_log.json (project notes, "How judges will see it" 4): real sessions only (the schema), a listed field,
     its own parts, the dates it says, and each reading's own lines (owner's launch brief, 2026-11-14)."""
     errors = _schema_errors(doc, "probe_log_schema.json")
     if errors:

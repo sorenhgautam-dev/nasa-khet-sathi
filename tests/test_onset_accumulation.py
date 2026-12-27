@@ -1,7 +1,7 @@
 """Second monsoon-onset measure: the anomalous accumulation (rules.yaml onset_accumulation; Noska & Misra 2016, GRL 43,
 p. 4548, eqs. 1-2). C(i) = sum_{n=1..i} (D(n) - Dbar) from 1 January; onset = the day after C's absolute minimum,
 searched from 1 January to 30 September. Dbar = the record's mean daily rain (climatological, the paper) or the year's
-own mean (own_year, Claude's variant). No printed per-year example exists, so each series below is built so that its
+own mean (own_year, our variant). No printed per-year example exists, so each series below is built so that its
 answer follows from the definition by hand."""
 import numpy as np
 import pandas as pd

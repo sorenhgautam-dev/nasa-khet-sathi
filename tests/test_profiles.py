@@ -64,7 +64,7 @@ def test_the_field_abroad_has_no_profile_and_takes_every_default():
     assert p["calendar_system"]["first"] == "gregorian" and p["area_units"]["unit"] == "hectare"
 
 
-# --- the sourced values (notes/SOURCES_CHECK.md and the pages opened 2026-11-14) ---
+# --- the sourced values (the source check and the pages opened 2026-11-14) ---
 
 def test_nepals_rain_classes_are_dhms_five_with_inclusive_lower_bounds():
     rc = pr.load_profiles()["NP"]["rain_classes"]["classes"]

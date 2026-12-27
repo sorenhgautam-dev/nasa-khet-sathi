@@ -50,7 +50,7 @@ def test_step_ratio_compares_the_years_after_a_break_with_the_years_before():
 
 
 def test_rain_against_gauges_sums_the_months_before_dividing():
-    """REVIEW_2 Phase 3: a rain series against the mean of nearby gauges, month by month (DHM's 2025 bulletins)."""
+    """Review 2 Phase 3: a rain series against the mean of nearby gauges, month by month (DHM's 2025 bulletins)."""
     from pipeline.checks.rain_check import ratio_to_gauges
     gauges = {"2025-08": [400.0, 500.0, 300.0], "2025-09": [200.0, 300.0, 100.0], "2025-12": [0.0, 0.0, 0.0]}
     rain = {"2025-08": 500.0, "2025-09": 100.0, "2025-12": 12.0, "2025-07": 999.0}       # July has no gauge value

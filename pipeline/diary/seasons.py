@@ -1,4 +1,4 @@
-"""Season detection from the field's daily NDVI (CLAUDE.md "Field diary", build step 6b). Pure functions; the
+"""Season detection from the field's daily NDVI (project notes, "Field diary", build step 6b). Pure functions; the
 runner is scripts/run_diary.py, the rules are rules.yaml season_detection.
 
 Every method labels each day **growing** (a crop season, green-up to end), **harvested** (between seasons but

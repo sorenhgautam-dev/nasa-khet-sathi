@@ -10,12 +10,12 @@ in failures.json and retried on the next run. Login: GDAL follows LP DAAC's redi
 Login with ~/.netrc and keeps the session cookie in a file outside the repository (deleted at the end).
 ECOSTRESS (D4): V003 first; V002 only for overpasses V003 lacks.
 
-Outside the granule (REVIEW_NOTES L6): pixels of the window that fall outside the source granule are
+Outside the granule (review notes L6): pixels of the window that fall outside the source granule are
 filled with the source's nodata, or with NaN when the source declares none (ECOSTRESS QC and cloud): a 0
 there would read as "best quality" or "clear". Each asset's tags record that fill, the outside-pixel count
 and the source extent.
 
-Cards (REVIEW_NOTES L7): `--card` writes data/cards/<field>/<set>.json from the cached files alone (no
+Cards (review notes L7): `--card` writes data/cards/<field>/<set>.json from the cached files alone (no
 network) and prints each asset's raw attributes. Quality flags (Fmask, QC, cloud) are applied later, by the
 diary step; the card says so.
 """

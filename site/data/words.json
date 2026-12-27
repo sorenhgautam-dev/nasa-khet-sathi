@@ -3,7 +3,7 @@
   "what": "Every word on the screens, in English (en) and Nepali (ne), with draft machine translations beside them (see 'languages'). Built from pipeline/words/ by pipeline/export/build_words.py; do not edit by hand.",
   "nepali_review": "needs native-speaker review",
   "placeholders": "Texts may hold {names} in braces: fill them from the field file (the same names in both languages; Nepali digits are Devanagari).",
-  "drafts": "hi, bn, es, fr and sw are machine-translated (SI) from the English and need native-speaker review: show each language's 'label' beside its name whenever it is chosen. A node without a text in that language (listed in 'missing') shows the English. Numbers are ASCII digits; fill placeholders as they are, names from shared.crop_names and shared.months in the same language. Months are Gregorian (Bikram Sambat is Nepali only). The crop explainers' source quotes and the glossary's basis stay in the original English: show them with 'quote_label', never translated."
+  "drafts": "hi, bn, es, fr and sw are machine-translated from the English and need native-speaker review: show each language's 'label' beside its name whenever it is chosen. A node without a text in that language (listed in 'missing') shows the English. Numbers are ASCII digits; fill placeholders as they are, names from shared.crop_names and shared.months in the same language. Months are Gregorian (Bikram Sambat is Nepali only). The crop explainers' source quotes and the glossary's basis stay in the original English: show them with 'quote_label', never translated."
  },
  "screens": [
   {
@@ -755,7 +755,7 @@
     },
     "shape": {
      "about": "Answers to the field-shape question",
-     "maps_to": "not stored yet; terraces would change rules.yaml curve_numbers (METHOD_NOTES.md item 8)",
+     "maps_to": "not stored yet; terraces would change rules.yaml curve_numbers (method note 8)",
      "items": {
       "flat": {
        "en": "Flat",
@@ -4687,7 +4687,7 @@
    "labels": {
     "plan": {
      "about": "Plan names",
-     "maps_to": "plans[].name for ids current, cover_gap, safest. The third plan is called 'Feed your soil' (owner, 2026-11-13, answer 3 to REVIEW_2; its id stays 'safest'); follow_shift is kept for a possible revisit after step 9's 2040 projections",
+     "maps_to": "plans[].name for ids current, cover_gap, safest. The third plan is called 'Feed your soil' (owner, 2026-11-13, answer 3 to review 2; its id stays 'safest'); follow_shift is kept for a possible revisit after step 9's 2040 projections",
      "items": {
       "current": {
        "en": "What you do now",
@@ -4845,7 +4845,7 @@
     },
     "priority": {
      "about": "Answers to 'what matters most to you?'",
-     "maps_to": "the farmer's priority weights (CLAUDE.md 'Plans' step 4)",
+     "maps_to": "the farmer's priority weights (project notes, 'Plans' step 4)",
      "items": {
       "harvest": {
        "en": "More harvest",
@@ -9606,7 +9606,7 @@
    "ne_block": [
     "असामान्यता"
    ],
-   "basis": "Standard meaning: the difference from the usual (long-term average) value for the same time of year; the diary's soil words are terciles of 2001-2025 (CLAUDE.md 'Monthly calendar')"
+   "basis": "Standard meaning: the difference from the usual (long-term average) value for the same time of year; the diary's soil words are terciles of 2001-2025 (project notes, 'Monthly calendar')"
   },
   {
    "id": "ndvi",
@@ -9666,7 +9666,7 @@
    },
    "aliases_en": [],
    "ne_block": [],
-   "basis": "CLAUDE.md 'Frost': a frost night is Tmin below 0 C, risk band 0 to 2 C. Shown as bands, never as a count (rules.yaml cold_nights.frost_display_note)"
+   "basis": "Project notes, 'Frost': a frost night is Tmin below 0 C, risk band 0 to 2 C. Shown as bands, never as a count (rules.yaml cold_nights.frost_display_note)"
   },
   {
    "id": "water_balance",
@@ -9698,7 +9698,7 @@
    "ne_block": [
     "जल सन्तुलन"
    ],
-   "basis": "FAO-56 Chapter 8 root-zone water balance (CLAUDE.md 'Soil-water bucket')"
+   "basis": "FAO-56 Chapter 8 root-zone water balance (project notes, 'Soil-water bucket')"
   },
   {
    "id": "monsoon_onset",
@@ -9728,7 +9728,7 @@
    "ne_block": [
     "सुरुवात"
    ],
-   "basis": "CLAUDE.md 'Monsoon onset': from 15 May, the first run of at least 2 wet days totalling 10 mm within 5 days, not followed by a 10-day dry spell in the next 20 days"
+   "basis": "Project notes, 'Monsoon onset': from 15 May, the first run of at least 2 wet days totalling 10 mm within 5 days, not followed by a 10-day dry spell in the next 20 days"
   },
   {
    "id": "bare_days",
@@ -9756,7 +9756,7 @@
     "fallow"
    ],
    "ne_block": [],
-   "basis": "CLAUDE.md 'Bare days': interpolated NDVI below the rules.yaml threshold (start 0.25, to be tuned)"
+   "basis": "Project notes, 'Bare days': interpolated NDVI below the rules.yaml threshold (start 0.25, to be tuned)"
   },
   {
    "id": "crop_rotation",
@@ -9911,7 +9911,7 @@
    "ne_block": [
     "फ्युजन"
    ],
-   "basis": "CLAUDE.md 'Probe fusion' (scalar Kalman update) and decision A (station correction of POWER temperature)"
+   "basis": "Project notes, 'Probe fusion' (scalar Kalman update) and decision A (station correction of POWER temperature)"
   },
   {
    "id": "model_based",
@@ -9978,7 +9978,7 @@
    "ne_block": [
     "ट्विन"
    ],
-   "basis": "CLAUDE.md 'What this repo is'"
+   "basis": "Project notes, 'What this repo is'"
   },
   {
    "id": "relative_harvest",
@@ -10015,7 +10015,7 @@
    "ne_block": [
     "प्रतिशत"
    ],
-   "basis": "CLAUDE.md 'Yield as a percentage of potential' (FAO-33) and golden rule 11"
+   "basis": "Project notes, 'Yield as a percentage of potential' (FAO-33) and golden rule 11"
   },
   {
    "id": "water_stress",
@@ -10048,7 +10048,7 @@
    "ne_block": [
     "तनाव"
    ],
-   "basis": "CLAUDE.md: a dry day is a day with Ks < 1 during a crop season (FAO-56 eq. 84)"
+   "basis": "Project notes: a dry day is a day with Ks < 1 during a crop season (FAO-56 eq. 84)"
   },
   {
    "id": "irrigation",
@@ -10171,7 +10171,7 @@
     "प्रोब",
     "सेन्सर"
    ],
-   "basis": "CLAUDE.md 'Probe bridge'"
+   "basis": "Project notes, 'Probe bridge'"
   },
   {
    "id": "uncertainty",
@@ -10205,7 +10205,7 @@
    "ne_block": [
     "अनिश्चित"
    ],
-   "basis": "CLAUDE.md: 'sure' (0 to 1) from the probe fusion; projections are ranges (golden rule 11)"
+   "basis": "Project notes: 'sure' (0 to 1) from the probe fusion; projections are ranges (golden rule 11)"
   },
   {
    "id": "regional_water_storage",
@@ -10274,7 +10274,7 @@
     "भू-क्षय",
     "कटान"
    ],
-   "basis": "CLAUDE.md 'Erosion (RUSLE)'"
+   "basis": "Project notes, 'Erosion (RUSLE)'"
   },
   {
    "id": "runoff",
@@ -10306,7 +10306,7 @@
    "ne_block": [
     "सतही बहाव"
    ],
-   "basis": "CLAUDE.md 'Runoff (SCS curve number)'"
+   "basis": "Project notes, 'Runoff (SCS curve number)'"
   },
   {
    "id": "nitrogen_fixing_crop",
@@ -10435,7 +10435,7 @@
     "pathogen"
    ],
    "ne_block": [],
-   "basis": "CLAUDE.md 'Score': pest-cycle breaks (no same crop family back to back); FAO Conservation Agriculture, 'Species diversification' (crop rotation prevents carry-over of crop-specific pests and diseases)"
+   "basis": "Project notes, 'Score': pest-cycle breaks (no same crop family back to back); FAO Conservation Agriculture, 'Species diversification' (crop rotation prevents carry-over of crop-specific pests and diseases)"
   },
   {
    "id": "organic_matter",
@@ -10497,7 +10497,7 @@
     "heat wave"
    ],
    "ne_block": [],
-   "basis": "CLAUDE.md 'Trends': hot days are above the local 90th percentile of Tmax"
+   "basis": "Project notes, 'Trends': hot days are above the local 90th percentile of Tmax"
   },
   {
    "id": "resolution",
@@ -10565,7 +10565,7 @@
     "प्रक्षेपण",
     "जलवायु"
    ],
-   "basis": "CLAUDE.md 'Future': NEX-GDDP-CMIP6 delta change, SSP2-4.5 and SSP5-8.5, reported as a range"
+   "basis": "Project notes, 'Future': NEX-GDDP-CMIP6 delta change, SSP2-4.5 and SSP5-8.5, reported as a range"
   },
   {
    "id": "kalman_update",
@@ -10593,7 +10593,7 @@
    "ne_block": [
     "कालमान"
    ],
-   "basis": "CLAUDE.md 'Probe fusion' (scalar Kalman update; pipeline/twin/kalman.py, rules.yaml probe.kalman): before = the twin alone, after = the twin with the soil stick's reading; sure = 1 - sqrt(P / P0)"
+   "basis": "Project notes, 'Probe fusion' (scalar Kalman update; pipeline/twin/kalman.py, rules.yaml probe.kalman): before = the twin alone, after = the twin with the soil stick's reading; sure = 1 - sqrt(P / P0)"
   }
  ],
  "crop_explainers": {
@@ -11101,7 +11101,7 @@
    "name": "हिन्दी",
    "name_en": "Hindi",
    "draft": true,
-   "status": "machine-translated (SI), needs native-speaker review",
+   "status": "machine-translated, needs native-speaker review",
    "label": {
     "hi": "मसौदा अनुवाद",
     "en": "Draft translation"
@@ -11117,7 +11117,7 @@
    "name": "বাংলা",
    "name_en": "Bengali",
    "draft": true,
-   "status": "machine-translated (SI), needs native-speaker review",
+   "status": "machine-translated, needs native-speaker review",
    "label": {
     "bn": "খসড়া অনুবাদ",
     "en": "Draft translation"
@@ -11133,7 +11133,7 @@
    "name": "Español",
    "name_en": "Spanish",
    "draft": true,
-   "status": "machine-translated (SI), needs native-speaker review",
+   "status": "machine-translated, needs native-speaker review",
    "label": {
     "es": "Traducción provisional",
     "en": "Draft translation"
@@ -11149,7 +11149,7 @@
    "name": "Français",
    "name_en": "French",
    "draft": true,
-   "status": "machine-translated (SI), needs native-speaker review",
+   "status": "machine-translated, needs native-speaker review",
    "label": {
     "fr": "Traduction provisoire",
     "en": "Draft translation"
@@ -11165,7 +11165,7 @@
    "name": "Kiswahili",
    "name_en": "Swahili",
    "draft": true,
-   "status": "machine-translated (SI), needs native-speaker review",
+   "status": "machine-translated, needs native-speaker review",
    "label": {
     "sw": "Rasimu ya tafsiri",
     "en": "Draft translation"

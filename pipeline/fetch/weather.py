@@ -10,17 +10,17 @@
    twin's temperatures and ET0 (`tmin_c`); quantile-mapped Tmin serves frost only (`tmin_frost_c`), shown
    as risk bands, never as a count.
    A month with no fitted offset (or no quantile-mapping model) passes through uncorrected: a warning names
-   it and the card records `months_uncorrected` (REVIEW_NOTES M8). Every day must have tmin_c and
-   tmin_frost_c at or below tmax_c, or the build fails (golden rule 12c, REVIEW_NOTES M9).
+   it and the card records `months_uncorrected` (review notes M8). Every day must have tmin_c and
+   tmin_frost_c at or below tmax_c, or the build fails (golden rule 12c, review notes M9).
 2. Rain (D6, D): GPM IMERG (data/clean/<field>/gpm.parquet) with POWER as fill-in only; until GPM is
    fetched, rain is missing. POWER may fill at most rules.yaml power_rain.max_filled_fraction_per_year of
-   any year's days inside GPM's own record, or the build fails (REVIEW_NOTES M2); counts per year in the card.
+   any year's days inside GPM's own record, or the build fails (review notes M2); counts per year in the card.
    GPM break (owner's decision 1, 2026-11-13; rules.yaml gpm_series.correction): IMERG Final days from
    2017-01-01 are scaled month by month back to GPM's own 2001-2016 level (rain_mm, the twin's rain;
    rain_break_corrected flags the days); the rain as published is kept as rain_uncorrected_mm for the second run.
 3. Spikes (B): flags from every rain source pair, written to this card and to each source's card.
 4. ET0 (step 3): FAO-56 Penman-Monteith from the corrected temperatures. Humidity (owner decision,
-   2026-11-12, REVIEW_NOTES M6): the actual vapour pressure is held from POWER (RH2M with POWER's own
+   2026-11-12, review notes M6): the actual vapour pressure is held from POWER (RH2M with POWER's own
    temperatures), capped at e0 of the corrected Tmin (`ea_kpa`, `ea_capped`), for `et0_mm`; the RH-held
    alternative is kept as `et0_rh_held_mm` and both are compared in the card.
 The card names each column's source and resolution (golden rule 12e).
@@ -49,7 +49,7 @@ POWER_SOLAR_RES = "1 x 1 deg (POWER solar cell)"
 
 
 def station_corrects(field):
-    """Decision A (CLAUDE.md): POWER temperature is corrected from the station only when the config names the station
+    """Decision A (project notes): POWER temperature is corrected from the station only when the config names the station
     AND a correction_label; a station without a label is for validation only (build step 11, the field abroad)."""
     return bool(field.get("validation_station") and field.get("correction_label"))
 
@@ -75,7 +75,7 @@ def check_tmin_not_above_tmax(df, tmin_col, tmax_col="tmax_c"):
 
 def check_gpm_cell(card_path, lat, lon):
     """gpm.parquet holds the rain of the 0.1 deg cell the field was in when GPM was fetched (gpm.py). Stop
-    loudly if the card is missing or the field now lies in another cell (REVIEW_NOTES H3: a moved field)."""
+    loudly if the card is missing or the field now lies in another cell (review notes H3: a moved field)."""
     from pipeline.fetch.gpm import cell_index
     if not Path(card_path).exists():
         raise ValueError(f"GPM rain exists but its card {card_path} does not, so its cell is unknown; refetch GPM")
@@ -92,7 +92,7 @@ def _read_card(path):
 
 
 def column_sources(df, station_id, corrections, frost_method, gpm_card, n_filled, elev_m, break_info=None):
-    """Golden rule 12e (REVIEW_NOTES M9): {column: source} and {column: resolution} for every column but date."""
+    """Golden rule 12e (review notes M9): {column: source} and {column: resolution} for every column but date."""
     st = f"NOAA GHCN-Daily {station_id} (ground station)" if station_id else None
 
     def temp(col, param):
@@ -153,7 +153,7 @@ def correct_gpm_break(rain, gpm, rule, field_id, field=None, break_test=None):
     """Owner's decision 1, 2026-11-13 (rules.yaml gpm_series.correction): the merged rain table gets
     rain_uncorrected_mm (as published) and rain_break_corrected; rain_mm becomes the corrected rain. GPM days of the
     products in correction_products are scaled; only days of the products in correction_factor_products set the
-    factors (owner's answer 7 to REVIEW_2, 2026-11-13: the Late days take the Final factors). Returns (table, info)."""
+    factors (owner's answer 7 to review 2, 2026-11-13: the Late days take the Final factors). Returns (table, info)."""
     rain = rain.copy()
     rain["rain_uncorrected_mm"] = rain["rain_mm"]
     rain["rain_break_corrected"] = False
@@ -230,7 +230,7 @@ def build(field, data_dir=REPO / "data", rules=None):
             has = df["date"].dt.month.map(lambda m: c["offsets"][m]["offset"] is not None)
             df[col.replace("_c", "_corrected")] = has.to_numpy()
             uncorrected = bias.months_without_offset(c["offsets"])
-            if uncorrected:                         # REVIEW_NOTES M8: never silent
+            if uncorrected:                         # Review notes M8: never silent
                 warn(f"{col}: no fitted offset for {month_names(uncorrected)} (under {tc['min_shared_days_per_month']} "
                      f"shared station days); those months stay uncorrected POWER ({col.replace('_c', '_corrected')} False)")
         corrections[col] = {"label": label if c["apply"] else f"not applied: did not help on held-out years ({label})",
@@ -288,7 +288,7 @@ def build(field, data_dir=REPO / "data", rules=None):
     max_fill = rules["power_rain"]["max_filled_fraction_per_year"]
     fills = inputs.fill_by_year(rain)
     breaches = inputs.fill_cap_breaches(fills["by_year"], max_fill)
-    if breaches:                                    # REVIEW_NOTES M2: a partly failed GPM fetch must not pass
+    if breaches:                                    # Review notes M2: a partly failed GPM fetch must not pass
         raise g.DataGuardError(
             f"POWER would fill more than {max_fill:.0%} of a year's days inside the GPM record ("
             + "; ".join(f"{b['year']}: {b['filled']} of {b['days']} days, {b['fraction_filled']:.1%}" for b in breaches)
@@ -300,7 +300,7 @@ def build(field, data_dir=REPO / "data", rules=None):
                   "GPM not fetched yet: rain is missing on every day and nothing is filled (decision D)",
         "gpm_record": fills["primary_record"], "by_year": fills["by_year"],
         "filled_outside_gpm_record": fills["filled_outside_primary_record"]}
-    bt_path = data_dir / "checks" / fid / "break_test.json"         # the field's own break test (REVIEW_2 H6)
+    bt_path = data_dir / "checks" / fid / "break_test.json"         # the field's own break test (review 2 H6)
     rain, break_info = correct_gpm_break(rain, gpm, rules["gpm_series"], fid, field=field,
                                          break_test=json.loads(bt_path.read_text()) if bt_path.exists() else None)
     corrections["rain_break"] = break_info or {"applied": False, "status": "no GPM record: nothing to correct"}
@@ -318,7 +318,7 @@ def build(field, data_dir=REPO / "data", rules=None):
     elev, elev_src = field.get("elevation_m"), "field config"
     if elev is None:
         elev, elev_src = power_card["location"]["elevation_m"], "POWER cell elevation (field elevation unknown until NASADEM)"
-    # Humidity (owner decision, 2026-11-12, REVIEW_NOTES M6): hold ea from POWER, capped at e0(corrected Tmin)
+    # Humidity (owner decision, 2026-11-12, review notes M6): hold ea from POWER, capped at e0(corrected Tmin)
     ea, ea_capped = inputs.ea_held_from_power_kpa(power["rh_pct"], power["tmax_c"], power["tmin_c"], df["tmin_c"])
     df["ea_kpa"], df["ea_capped"] = ea, ea_capped
     args = (df["tmax_c"], df["tmin_c"], df["ws2m_ms"], df["rs_mj_m2_day"], elev, field["lat"], df["date"].dt.day_of_year)
@@ -333,7 +333,7 @@ def build(field, data_dir=REPO / "data", rules=None):
                    "own temperatures (FAO-56 eq. 19), capped at e0(tmin_c), the corrected Tmin; et0_mm uses it with "
                    "the corrected temperatures. et0_rh_held_mm holds RH instead (eq. 19 with the corrected "
                    "temperatures), kept for comparison only"),
-        "decision": "Owner, 2026-11-12 (REVIEW_NOTES M6)",
+        "decision": "Owner, 2026-11-12 (review notes M6)",
         "cap_days": cmp_.pop("cap_days"), "cap_days_by_month": cmp_.pop("cap_days_by_month"),
         "cap_days_with_uncorrected_tmin": int(cap_if_uncorrected.sum()),
         "et0_compare": cmp_}
@@ -349,7 +349,7 @@ def build(field, data_dir=REPO / "data", rules=None):
         variable=list(df.columns), units_in="see source cards", units_out="unit in each column name",
         scale_factor=None, fill_values_removed="none here; see source cards", quality_flags_used="see source cards",
         records_dropped=0, date_range=[str(df["date"].min().date()), str(df["date"].max().date())],
-        time_zone="POWER days: local solar time; IMERG days: UTC; station days: unknown (see VALIDATION.md)",
+        time_zone="POWER days: local solar time; IMERG days: UTC; station days: unknown (see records/checks.txt)",
         pixel_count=1, source=source, resolution=resolution,
         raw_attrs="see source cards", range_warnings=warned, corrections=corrections, cross_source_flags=flags,
         location={"lat": field["lat"], "lon": field["lon"], "elevation_m": elev, "elevation_source": elev_src},
@@ -359,7 +359,7 @@ def build(field, data_dir=REPO / "data", rules=None):
                "vapour pressure held from POWER and capped at e0(tmin_c) (corrections.ea_kpa)."))
     card_path = g.write_card(card, cards)
     for name, path in (("power", cards / "power.json"), ("station", cards / f"ghcn_{station_id}.json"),
-                       ("gpm", cards / "gpm.json")):       # decision B: into EACH source's card (REVIEW_2 M9)
+                       ("gpm", cards / "gpm.json")):       # decision B: into EACH source's card (review 2 M9)
         if path.exists():
             g.annotate_card(path, "cross_source_flags", [f for f in flags if name in (f["high_source"], f["low_source"])])
     return {"table": out, "card": card_path, "card_data": card}

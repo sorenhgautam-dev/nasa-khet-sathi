@@ -1,8 +1,8 @@
-"""Plain words for each plan (CLAUDE.md "Plans" steps 5-6, build step 7): the five tabs and the tips, in English and
+"""Plain words for each plan (project notes, "Plans" steps 5-6, build step 7): the five tabs and the tips, in English and
 Nepali, filled from the numbers with the templates in pipeline/words (tabs.json, registry fill_registry.json).
 Pure functions: the caller passes the word files, config/crops.json and the numbers.
 
-Every template is an SI draft (SI_LOG.md); each Nepali text carries "needs native-speaker review" until a reviewer
+Every template is a computer draft; each Nepali text carries "needs native-speaker review" until a reviewer
 signs it (pipeline/words/texts.py). Which lines appear is decided only by the conditions below, each defined in the
 registry; nothing here writes free text.
 """
@@ -96,7 +96,7 @@ def conditions(plan, current, ctx, lib):
         held.add("bad_years_better")
     if plan["id"] == "cover_gap" and "has_legume" not in held and ctx.get("legume_option"):
         held.add("legume_option")
-    # owner's answer 4 to REVIEW_2 (2026-11-13): the harvest gain as a range over FAO's root-depth ranges
+    # owner's answer 4 to review 2 (2026-11-13): the harvest gain as a range over FAO's root-depth ranges
     lo, hi = gain_bounds(plan)
     if plan["id"] != "current" and lo is not None:
         held.add("has_gain_range")
@@ -185,7 +185,7 @@ def values(plan, current, ctx, lib, names):
 
 
 def straw_month(plan, diary):
-    """The month for the straw tip, or None (rules.yaml tips.straw_months; owner's answer 5 to REVIEW_2, 2026-11-13):
+    """The month for the straw tip, or None (rules.yaml tips.straw_months; owner's answer 5 to review 2, 2026-11-13):
     the satellite's bare months (diary.months[].cover == 'bare'), the first of them for the current plan; for a
     suggested plan the first of them in which the plan's own calendar is bare too."""
     sat = [i + 1 for i, m in enumerate(diary.get("months", [])) if m.get("cover") == "bare"]

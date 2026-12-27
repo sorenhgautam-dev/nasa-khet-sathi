@@ -1,4 +1,4 @@
-"""FAO-56 climate adjustment of Kc mid (eq. 62) and Kc end (eq. 65), REVIEW_NOTES M7 (owner review of d34fa93,
+"""FAO-56 climate adjustment of Kc mid (eq. 62) and Kc end (eq. 65), review notes M7 (owner review of d34fa93,
 item 6). Table 12 values are for a sub-humid climate (RHmin about 45%, u2 about 2 m/s); the Kathmandu valley
 monsoon is humid and calm, so Kc mid and Kc end are adjusted per season from the season's own weather.
 
@@ -52,7 +52,7 @@ def test_inputs_are_held_to_the_fao56_limits():
 
 
 def test_rhmin_is_ea_over_saturation_at_tmax_eq_63():
-    """Eq. 63 uses e°(Tdew) = ea (eq. 14); our ea is POWER's, capped at e°(corrected Tmin) (REVIEW_NOTES M6)."""
+    """Eq. 63 uses e°(Tdew) = ea (eq. 14); our ea is POWER's, capped at e°(corrected Tmin) (review notes M6)."""
     assert rhmin_pct(e0_kpa(30.0), 30.0) == pytest.approx(100.0)
     assert rhmin_pct(e0_kpa(20.0), 30.0) == pytest.approx(100 * 2.338 / 4.243, abs=0.05)   # eq. 11 at 20 and 30 C
     assert rhmin_pct(5.0, 20.0) == 100.0                                                  # never above saturation

@@ -1,6 +1,6 @@
 """SoilGrids 2.0 for the whole fetch box through ISRIC's WCS (the REST point service was down,
 2026-11-12), and the field's profile from the cell holding it, or the nearest cell where EVERY map has a
-prediction (REVIEW_NOTES M5: nodata read per map, never '0 = no prediction' taken as a value; bounds
+prediction (review notes M5: nodata read per map, never '0 = no prediction' taken as a value; bounds
 checked; units checked against ISRIC's own unit blocks)."""
 import json
 
@@ -123,7 +123,7 @@ def test_offline_refuses_to_download_a_missing_map(tmp_path):
 
 
 def test_the_neighbourhood_range_is_the_water_held_in_the_cells_around_the_field():
-    """Owner's answer 10 to REVIEW_2 (2026-11-13): show how the soil cell used compares with the cells near the field.
+    """Owner's answer 10 to review 2 (2026-11-13): show how the soil cell used compares with the cells near the field.
     3 x 3 cells of about 250 m; field capacity 0.30 everywhere, wilting point 0.10 except 0.20 in the centre cell;
     all depths alike, so the water held in the top metre is 200 mm, and 100 mm in the centre."""
     fc = {d: np.full((3, 3), 0.30) for d in sw.DEPTHS}

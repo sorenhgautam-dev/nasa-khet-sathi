@@ -1,4 +1,4 @@
-"""REVIEW_2 H6, stage A: the exporter builds any field from its config and its own cards, and the index is built from
+"""Review 2 H6, stage A: the exporter builds any field from its config and its own cards, and the index is built from
 every config. The demo's content must not change. Every test has a worked number."""
 import json
 

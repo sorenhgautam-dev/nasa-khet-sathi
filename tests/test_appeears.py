@@ -40,7 +40,7 @@ def test_dates_must_be_in_order():
         ap.area_task("x", BOX, "2025-12-31", "2001-01-01", [("MOD13Q1.061", "_250m_16_days_NDVI")])
 
 
-# --- L7 (REVIEW_NOTES): a data card per downloaded task from the cached bundle only --------------------------
+# --- L7 (review notes): a data card per downloaded task from the cached bundle only --------------------------
 import json
 
 import numpy as np

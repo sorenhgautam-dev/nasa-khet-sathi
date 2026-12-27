@@ -1,4 +1,4 @@
-"""Publish the site's words: site/data/words.json (owner's answer 16 to REVIEW_2, 2026-11-13).
+"""Publish the site's words: site/data/words.json (owner's answer 16 to review 2, 2026-11-13).
 
     .venv/bin/python -m pipeline.export.build_words
 
@@ -10,7 +10,7 @@ Every Nepali text keeps its `ne_review` mark until a person has reviewed it (gol
 text; owner's answer 15).
 
 Draft languages (2026-11-13, night): Hindi (hi), Bengali (bn), Spanish (es), French (fr) and Swahili (sw), machine-
-translated by SI from the English, in pipeline/words/drafts/<lang>.json. Each draft text is added beside "en" and "ne"
+translated from the English, in pipeline/words/drafts/<lang>.json. Each draft text is added beside "en" and "ne"
 in its node; English and Nepali are unchanged. A draft entry is used only while the English it was translated from is
 still the English of that node; otherwise the node gets no text in that language (the site shows the English) and the
 key is listed in the language's "missing". `languages` lists every language, Nepali first, with the draft flag, the
@@ -94,7 +94,7 @@ def build_words():
                   "nepali_review": NE_PENDING if pending else "reviewed",
                   "placeholders": "Texts may hold {names} in braces: fill them from the field file (the same names in "
                                   "both languages; Nepali digits are Devanagari).",
-                  "drafts": "hi, bn, es, fr and sw are machine-translated (SI) from the English and need native-speaker "
+                  "drafts": "hi, bn, es, fr and sw are machine-translated from the English and need native-speaker "
                             "review: show each language's 'label' beside its name whenever it is chosen. A node without "
                             "a text in that language (listed in 'missing') shows the English. Numbers are ASCII digits; "
                             "fill placeholders as they are, names from shared.crop_names and shared.months in the same "

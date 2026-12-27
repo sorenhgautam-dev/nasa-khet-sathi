@@ -8,7 +8,7 @@ Version 3.35 (PRCP tenths of mm; TMAX, TMIN tenths of degrees C; missing = -9999
 readme-by_station.txt (ID, YYYYMMDD, ELEMENT, VALUE, M-FLAG, Q-FLAG, S-FLAG, OBS-TIME).
 A value with any Q-FLAG (failed a quality check) is dropped and counted.
 
-S-FLAG (REVIEW_NOTES H2): kept per value (columns sflag_rain_mm, sflag_tmax_c, sflag_tmin_c) and counted per
+S-FLAG (review notes H2): kept per value (columns sflag_rain_mm, sflag_tmax_c, sflag_tmin_c) and counted per
 element in the card. For Kathmandu Airport every 2001-2025 record is "S" (Global Summary of the Day), which
 the readme describes as SFLAG_S_CAVEAT below: label station rain "synoptic-derived, use with caution"
 wherever it is used as truth. Day boundary: S values are GSOD summaries "based on Greenwich Mean Time (GMT,

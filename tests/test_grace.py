@@ -34,7 +34,7 @@ def test_values_outside_the_products_valid_range_fail_loudly():
 
 
 def test_the_cri_scale_factor_is_recorded_with_its_reason_and_never_applied():
-    """REVIEW_NOTES M4, owner 2026-11-12: the unscaled trend is the main number."""
+    """Review notes M4, owner 2026-11-12: the unscaled trend is the main number."""
     rec = gr.scale_factor_record(1.4945, trend_cm_per_year=-1.0)
     assert rec["value"] == pytest.approx(1.4945) and rec["applied"] is False
     assert "CLM" in rec["reason"] and "glaciers" in rec["reason"] and "no source" in rec["reason"]

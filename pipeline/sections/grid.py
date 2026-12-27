@@ -1,11 +1,11 @@
-"""Split a field's outline into sections (CLAUDE.md "Sections"; build step 8). Pure functions.
+"""Split a field's outline into sections (project notes, "Sections"; build step 8). Pure functions.
 
 - A field drawn by its four corners (config/fields/<id>.yaml `polygon`: SW, SE, NE, NW as [lon, lat]) is split by its
   own corners: n_u x n_v four-sided sections from bilinear interpolation of the corners, n = round(side / cell_m) and at
   least 1, a side being the mean of two opposite edges. The sections tile the field exactly, whatever its orientation.
 - Any other outline (or four corners that are not convex) is covered by square cells of its bounding box, each clipped
   to the outline (Sutherland-Hodgman), so the pieces tile it too; crumbs under min_piece_m2 are dropped.
-- When a field would have more than max_sections, the cell side grows by coarsen_factor until it fits (CLAUDE.md:
+- When a field would have more than max_sections, the cell side grows by coarsen_factor until it fits (project notes:
   coarser for big fields, at most 40).
 Ids s1..sN run row by row from the first corner (the south-west one). Polygons are [lon, lat] rings, not closed.
 

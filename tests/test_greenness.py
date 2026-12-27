@@ -1,4 +1,4 @@
-"""Field greenness and bare days (CLAUDE.md "Field diary", build step 6a). Worked examples for the pure
+"""Field greenness and bare days (project notes, "Field diary", build step 6a). Worked examples for the pure
 functions in pipeline/diary/greenness.py; rules in rules.yaml greenness and bare_days."""
 import numpy as np
 import pandas as pd
@@ -11,7 +11,7 @@ R = load_rules()
 
 
 def test_the_rules():
-    assert R["bare_days"]["ndvi_max"] == 0.25                      # CLAUDE.md: start at 0.25
+    assert R["bare_days"]["ndvi_max"] == 0.25                      # Project notes: start at 0.25
     assert 0 < R["greenness"]["min_clear_fraction"] <= 1
     assert R["greenness"]["modis_reliability_ok"] == [0]
 

@@ -8,7 +8,7 @@ the WCS returns each property and depth for the whole box in one call (6 propert
 maps are requested in EPSG:4326 (the server resamples from its native Homolosine grid; about 250 m
 cells).
 
-No prediction (REVIEW_NOTES M5): each map's own nodata value is read. The WCS maps cached on 2026-11-12
+No prediction (review notes M5): each map's own nodata value is read. The WCS maps cached on 2026-11-12
 declare none, and cells outside SoilGrids' prediction mask come back as 0; without a declared nodata a 0
 is ambiguous, so it is never taken as a value (a real 0 g/kg would be lost as "unknown", never invented).
 A cell has a prediction only where EVERY map used here (sand, clay, soc, bdod, wv0033, wv1500, all six
@@ -123,7 +123,7 @@ def nearest_with_values(valid, transform, lat, lon):
 
 
 def neighbourhood_taw(valid, transform, fc, wp, lat, lon, used, radius_m, depth_m):
-    """How the cell used compares with the cells around the field (owner's answer 10 to REVIEW_2, 2026-11-13): the
+    """How the cell used compares with the cells around the field (owner's answer 10 to review 2, 2026-11-13): the
     water the soil holds for plants (field capacity minus wilting point, mm) over 0..depth_m, at the cell `used`
     (row, col) and over every cell with values within radius_m of the field. fc, wp: {depth label: grid, m3/m3}.
     A description only: the twin still uses the nearest cell."""

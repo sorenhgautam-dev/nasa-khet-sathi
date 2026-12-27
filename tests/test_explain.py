@@ -55,7 +55,7 @@ def test_safest_plan_says_why_and_has_no_lentil_option_line_of_its_own():
     held = ex.conditions(SAFE, CUR, CTX, LIB)
     assert "plan_is_safest" in held and "legume_option" not in held and "has_legume" in held
     out = ex.render(SAFE, CUR, CTX, LIB, WORDS)
-    # owner's answer 3 to REVIEW_2 (2026-11-13): the plan is "Feed your soil"; it is not called the safest
+    # owner's answer 3 to review 2 (2026-11-13): the plan is "Feed your soil"; it is not called the safest
     assert out["tabs"]["why"].startswith("This plan is here to feed your soil. Lentil feeds the soil for the next crop.")
     assert "Bad years hurt it less than now." in out["tabs"]["why"]
     assert "bad_years_better" not in ex.conditions({**SAFE, "stability": 60.0}, CUR, CTX, LIB)
@@ -63,7 +63,7 @@ def test_safest_plan_says_why_and_has_no_lentil_option_line_of_its_own():
 
 
 def test_current_plan_tips_name_its_thirsty_months_and_first_bare_month():
-    """Owner's answer 5 to REVIEW_2 (2026-11-13): no rice tip for now; the straw tip names the satellite's first
+    """Owner's answer 5 to review 2 (2026-11-13): no rice tip for now; the straw tip names the satellite's first
     bare month (November), not the plan calendar's (March)."""
     out = ex.render(CUR, CUR, CTX, LIB, WORDS)
     assert out["tips"] == ["Potato gets most thirsty in January. Water it then if you can.",

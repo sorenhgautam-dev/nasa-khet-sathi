@@ -1,6 +1,6 @@
-"""The output contract (CLAUDE.md "The output contract") as tests.
+"""The output contract (project notes, "The output contract") as tests.
 
-Each rejection case names a rule from CLAUDE.md; if the schema stops enforcing it, that case fails.
+Each rejection case names a rule of the contract; if the schema stops enforcing it, that case fails.
 """
 import pytest
 from jsonschema import Draft202012Validator
@@ -25,7 +25,7 @@ def test_mock_index_passes_the_contract():
     assert validate_index(build_index()) == []
 
 
-# --- field file: every mutation breaks one CLAUDE.md rule and must be rejected ---
+# --- field file: every mutation breaks one rule of the contract and must be rejected ---
 
 def _status_blue(d): d["field"]["sections"][0]["status"] = "blue"            # status is green/yellow/red/grey
 def _sure_above_one(d): d["field"]["sections"][0]["sure"] = 1.2              # sure runs 0 to 1
@@ -163,13 +163,13 @@ def test_every_mock_replay_year_has_the_irrigated_case():
 
 
 def test_a_replay_year_without_the_irrigated_case_is_refused():
-    """Owner's answer 17 to REVIEW_2 (2026-11-13): both water cases on every replay year (was optional)."""
+    """Owner's answer 17 to review 2 (2026-11-13): both water cases on every replay year (was optional)."""
     d = build_field()
     del d["replay"]["current"][0]["irrigated"]
     assert validate_field(d) != []
 
 
-# --- owner's answer 2 to REVIEW_2 (2026-11-13): blocks that are not ready are named and hold no made-up numbers ---
+# --- owner's answer 2 to review 2 (2026-11-13): blocks that are not ready are named and hold no made-up numbers ---
 
 def _not_ready():
     d = build_field()
@@ -256,7 +256,7 @@ def test_a_method_that_beats_the_margin_must_be_chosen():
     assert validate_field(d) == []
 
 
-# --- REVIEW_2 M13: what the schema cannot say about plans and their replays ---
+# --- Review 2 M13: what the schema cannot say about plans and their replays ---
 
 def test_a_plan_without_a_replay_is_refused():
     d = build_field()
@@ -318,7 +318,7 @@ def test_a_file_with_blocks_not_ready_passes_the_final_check_if_nothing_is_made_
     assert "MOCK" not in json.dumps(d) and validate_field(d, final=True) == []
 
 
-# --- owner's answer 9 to REVIEW_2 (2026-11-13): one weather event per year for the field, the same on every plan ---
+# --- owner's answer 9 to review 2 (2026-11-13): one weather event per year for the field, the same on every plan ---
 
 def test_a_drought_may_name_its_season_and_nothing_else_may():
     d = build_field()
@@ -341,7 +341,7 @@ def test_the_same_year_has_the_same_event_on_every_plan():
     assert any("same event" in e for e in validate_field(d))
 
 
-# --- owner's answer 6 to REVIEW_2 (2026-11-13): the current plan for each winter crop the farmer may confirm ---
+# --- owner's answer 6 to review 2 (2026-11-13): the current plan for each winter crop the farmer may confirm ---
 
 def _with_options():
     import copy
@@ -389,7 +389,7 @@ def test_every_option_covers_the_same_years_and_compares_every_suggested_plan():
     assert any("same crops" in e for e in validate_field(d))
 
 
-# --- owner's priorities, 2026-11-13: the season detective (SI) as a 'less sure' signal per month ---
+# --- owner's priorities, 2026-11-13: the season detective as a 'less sure' signal per month ---
 
 def test_a_month_may_say_how_sure_its_cover_word_is():
     d = build_field()

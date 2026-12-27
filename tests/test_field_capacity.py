@@ -1,4 +1,4 @@
-"""The field's own field capacity from the team's tins (owner's item 4; notes/FIELD_CAPACITY_PROTOCOL.md; rules.yaml
+"""The field's own field capacity from the team's tins (owner's item 4; rules.yaml
 field_capacity_measured, off until the data arrive). Worked numbers by hand below."""
 import pandas as pd
 import pytest

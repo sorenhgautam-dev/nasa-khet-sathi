@@ -4,7 +4,7 @@ Worked numbers from FAO Irrigation and Drainage Paper 56 (Allen et al. 1998), as
 (checked 2026-11-11): Example 2 and Example 8 in Chapter 3 (https://www.fao.org/4/x0490e/x0490e07.htm),
 Example 18 in Chapter 4 (https://www.fao.org/4/x0490e/x0490e08.htm). Example 18's ea (1.409 kPa) comes
 from eq. 17 (RHmax, RHmin), so it is passed in directly. Real-data check: 30 days
-of NASA POWER for the demo point against the pyet library (CLAUDE.md: within 3 percent).
+of NASA POWER for the demo point against the pyet library (project notes: within 3 percent).
 """
 from pathlib import Path
 
@@ -109,7 +109,7 @@ def test_needs_rh_or_ea():
         e.et0_mm(25, 12, 2.0, 15.0, 1300, 27.67, 100)
 
 
-# --- CLAUDE.md step 3: within 3 percent of pyet on 30 days of real POWER data ---
+# --- Project notes, step 3: within 3 percent of pyet on 30 days of real POWER data ---
 def test_matches_pyet_within_3_percent_on_30_real_power_days():
     df = pd.read_csv(FIX, comment="#", parse_dates=["date"])
     assert len(df) == 30

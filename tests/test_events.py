@@ -1,4 +1,4 @@
-"""One weather event per calendar year for the field (owner's answer 9 to REVIEW_2, 2026-11-13; rules.yaml events):
+"""One weather event per calendar year for the field (owner's answer 9 to review 2, 2026-11-13; rules.yaml events):
 pipeline/plans/events.py. A worked example on eleven made-up years."""
 import numpy as np
 import pandas as pd

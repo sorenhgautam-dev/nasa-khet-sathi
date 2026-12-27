@@ -29,7 +29,7 @@ API = "https://power.larc.nasa.gov/api/temporal/daily/point"
 REPO = Path(__file__).resolve().parents[2]
 
 # POWER parameter -> (clean column, unit the API must report, rule-12 guard kind; None = non-negative)
-# Units as reported by the API's own `parameters` block, checked 2026-11-11 (DATA_AUDIT.md 1.1).
+# Units as reported by the API's own `parameters` block, checked 2026-11-11 (data audit 1.1).
 PARAMS = {
     "T2M_MAX": ("tmax_c", "C", "temp_c"),
     "T2M_MIN": ("tmin_c", "C", "temp_c"),

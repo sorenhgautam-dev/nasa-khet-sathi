@@ -1,9 +1,9 @@
-"""pipeline/sections/grid.py (CLAUDE.md "Sections"; build step 8): split the field's outline into sections that tile it.
+"""pipeline/sections/grid.py (project notes, "Sections"; build step 8): split the field's outline into sections that tile it.
 
 A four-corner field is split by its own corners (any orientation); any other outline by bounding-box cells clipped to
 it. Step 8 uses rules.yaml sections.cell_m (30 m, about one HLS pixel): the 60 m demo square gives 2 x 2. The default
-10 m is the step-1 grid that pipeline/export/build_field_json.py still draws (36 grey squares) until the integrator
-switches the export to the real sections."""
+10 m is the step-1 grid that pipeline/export/build_field_json.py still draws (36 grey squares) until
+the export is switched to the real sections."""
 import math
 
 import pytest

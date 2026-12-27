@@ -1,6 +1,6 @@
 """Validation layer 3 ("data sensible"): small pure summaries, plus pass/fail bands.
 
-Bands come from the owner's layer-3 expectations (VALIDATION.md). Tolerances proposed by Claude were
+Bands come from the owner's layer-3 expectations (records/checks.txt). The proposed tolerances were
 reviewed by the owner on 2026-11-11: three approved, January nights changed to 0 to 5 C.
 """
 import pandas as pd

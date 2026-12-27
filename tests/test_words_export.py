@@ -1,7 +1,7 @@
-"""site/data/words.json (owner's answer 16 to REVIEW_2, 2026-11-13): the screen words, glossary and crop explainers
+"""site/data/words.json (owner's answer 16 to review 2, 2026-11-13): the screen words, glossary and crop explainers
 published for the site, built from pipeline/words/ so the site cannot drift from the tested texts.
 
-Draft languages (2026-11-13, night): Hindi, Bengali, Spanish, French and Swahili, machine-translated by SI from the
+Draft languages (2026-11-13, night): Hindi, Bengali, Spanish, French and Swahili, machine-translated from the
 English in pipeline/words/drafts/<lang>.json. They sit beside "en" and "ne" in each text node; English and Nepali are
 unchanged. Verbatim quotations (the crop explainers' sources, the glossary's basis) stay in their original English.
 """
@@ -17,7 +17,7 @@ from pipeline.words.texts import MAX_WORDS_GLOSSARY, MAX_WORDS_SCREEN, placehold
 
 REPO = Path(__file__).resolve().parents[1]
 DRAFT_LANGS = ("hi", "bn", "es", "fr", "sw")
-DRAFT_STATUS = "machine-translated (SI), needs native-speaker review"
+DRAFT_STATUS = "machine-translated, needs native-speaker review"
 DANDA_LANGS = {"hi", "bn"}                     # sentences end with the danda, like Nepali
 BS_MONTHS = ("माघ", "फागुन", "चैत", "बैशाख", "जेठ", "असार", "साउन", "भदौ", "असोज", "कात्तिक", "मंसिर", "पुस")
 

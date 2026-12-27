@@ -77,7 +77,7 @@ def test_each_segment_balance_closes_within_1_mm(irrigated):
         assert abs(seg["balance_residual_mm"]) < 1e-6, name
 
 
-# --- H1: paddy water. Only an irrigated paddy is ponded; its pond water is irrigation (REVIEW_NOTES H1) ---
+# --- H1: paddy water. Only an irrigated paddy is ponded; its pond water is irrigation (review notes H1) ---
 
 def test_rain_fed_paddy_gets_no_outside_water_and_is_the_ordinary_bucket():
     """Rain 1.5 mm every day never makes a 10-day dry spell, so the old rule kept rain-fed rice ponded and

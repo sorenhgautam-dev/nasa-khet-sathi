@@ -1,4 +1,4 @@
-"""Season detective (CLAUDE.md "SI components" 1, build step 6b): a random forest that labels each day growing,
+"""Season detective (build step 6b): a random forest that labels each day growing,
 harvested or bare from the smoothed NDVI curve plus rain and temperature. Pure functions (no file I/O).
 
 Features of a day d (all from data, none from a calendar):
@@ -9,7 +9,7 @@ Features of a day d (all from data, none from a calendar):
 - tmean_c: mean of (tmax_c + tmin_c) / 2 over the weather_days ending on d (the twin's corrected POWER)
 
 Training labels are the days on which the threshold and change-point methods agree, in the training years only
-(CLAUDE.md: "high-confidence dates from the threshold method plus the farmer-confirmed calendar"; there is no
+(project notes: "high-confidence dates from the threshold method plus the farmer-confirmed calendar"; there is no
 farmer-confirmed calendar yet: the demo field is a placeholder).
 """
 import numpy as np

@@ -1,14 +1,14 @@
-"""Plan scores and the choice of plans to show (CLAUDE.md "Plans" steps 3-4, build step 7). Pure functions.
+"""Plan scores and the choice of plans to show (project notes, "Plans" steps 3-4, build step 7). Pure functions.
 
 Scores run 0 to 100, higher is better for the farmer (contract: harvest, water, cover, soil_kept):
 - harvest: mean yearly harvest (% of potential) over complete years, in the field's own water case; stability:
-  the 10th-percentile year (CLAUDE.md), used to choose plans and in the words, not a contract score.
+  the 10th-percentile year (project notes), used to choose plans and in the words, not a contract score.
 - water: the share of the crop water use (ETc) that rain covers, from the watered case (1 - irrigation / ETc),
   with irrigation counted `strict` times when the regional groundwater is falling (D7; rules.yaml plans).
 - cover: the share of the year inside a crop season.
 - soil_kept: 100 x (1 - E_plan / E_bare), E = sum over days of erosive rain P^beta x the day's cover factor C
   (RUSLE: K, LS and P are the same field and cancel; rules.yaml erosion). A comparison between plans, never a
-  tonnage (CLAUDE.md "Erosion").
+  tonnage (project notes, "Erosion").
 Pest-cycle break (no crop family twice in a row, the next year included) and nitrogen (a legume) are flags.
 """
 from collections import Counter
@@ -111,10 +111,10 @@ def pick_safest(rows, exclude, min_cover):
 
 
 def choose_three(rows, current_id, keys, must_include):
-    """The plans to show (CLAUDE.md 'Plans' step 4; owner's decisions 4 and 5, 2026-11-13): only plans growing
+    """The plans to show (project notes, 'Plans' step 4; owner's decisions 4 and 5, 2026-11-13): only plans growing
     `must_include` (rice, in the monsoon) are suggested; among them the Pareto set on `keys` plus the current plan;
     cover the gap = pick_cover_gap; safest = pick_safest with today's cover, excluding the current and the
-    cover-the-gap plan, and no plan growing the same crops as either: three different rotations (CLAUDE.md).
+    cover-the-gap plan, and no plan growing the same crops as either: three different rotations (project notes).
     The cover-the-gap plan also grows other crops than the current plan."""
     eligible = [r for r in rows if must_include in r["crops"] or r["id"] == current_id]
     front = pareto(eligible, keys)
@@ -122,7 +122,7 @@ def choose_three(rows, current_id, keys, must_include):
     pool = front + [r for r in eligible if r["id"] == current_id and r["id"] not in ids]
     cur = next(r for r in pool if r["id"] == current_id)
     gap = pick_cover_gap([r for r in pool if r["id"] == current_id or not same_crops(r, cur)], current_id)
-    # three different rotations (CLAUDE.md): no plan with the same crops as the current or the cover-the-gap plan
+    # three different rotations (project notes): no plan with the same crops as the current or the cover-the-gap plan
     exclude = {r["id"] for r in eligible if same_crops(r, cur) or same_crops(r, gap)}
     src, min_cover = "Pareto set", cur["cover"]
     if not [r for r in front if r["id"] not in exclude and r["cover"] >= cur["cover"]]:

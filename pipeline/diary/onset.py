@@ -1,6 +1,6 @@
-"""Monsoon onset per year (CLAUDE.md "Field diary", build step 6a). Pure: a daily rain series in, dates out.
+"""Monsoon onset per year (project notes, "Field diary", build step 6a). Pure: a daily rain series in, dates out.
 
-Rule (rules.yaml monsoon_onset, from CLAUDE.md with Claude's readings marked there): searching from 15 May to
+Rule (rules.yaml monsoon_onset, from the project notes, with our readings marked there): searching from 15 May to
 30 September, the onset is the first day d that
   - is wet (>= wet_day_mm),
   - starts a window of window_days days holding at least wet_days_min wet days and at least total_mm in all,

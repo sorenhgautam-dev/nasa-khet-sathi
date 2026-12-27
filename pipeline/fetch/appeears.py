@@ -11,7 +11,7 @@ in memory only and is never written or printed. Raw bundles go to data/raw/appee
 Citation: AppEEARS Team (2026), Application for Extracting and Exploring Analysis Ready Samples
 (AppEEARS), NASA EOSDIS LP DAAC, USGS EROS, https://appeears.earthdatacloud.nasa.gov.
 
-Cards (REVIEW_NOTES L7): `card` writes data/cards/<field>/<task>.json for every downloaded task (COMPLETE
+Cards (review notes L7): `card` writes data/cards/<field>/<task>.json for every downloaded task (COMPLETE
 present) from its netCDF-4 files alone, read with h5py, printing each layer's raw attributes (units,
 scale_factor, add_offset, _FillValue, valid_range). Tasks not downloaded yet are skipped. Quality layers are
 applied later, by the diary step; the card says so.

@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://khet-sathi/schema/index.json",
   "title": "Khet Sathi prepared-field index: site/data/index.json",
-  "description": "From CLAUDE.md 'The output contract'. Powers 'Try our demo field' and the 'outside every prepared area' message. bbox is [min_lon, min_lat, max_lon, max_lat]. REVIEW_2 H6 (2026-11-14): written by pipeline/export/build_index.py from every config/fields/<id>.yaml whose site/data/fields/<id>.json exists; `sample` marks a sample field, `area` the area map it belongs to (null: none).",
+  "description": "From the project notes, 'The output contract'. Powers 'Try our demo field' and the 'outside every prepared area' message. bbox is [min_lon, min_lat, max_lon, max_lat]. Review 2 H6 (2026-11-14): written by pipeline/export/build_index.py from every config/fields/<id>.yaml whose site/data/fields/<id>.json exists; `sample` marks a sample field, `area` the area map it belongs to (null: none).",
   "type": "object",
   "additionalProperties": false,
   "required": [

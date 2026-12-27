@@ -85,7 +85,7 @@ def test_fetch_writes_table_and_card_from_the_cache(tmp_path):
     assert len(calls) == 1
 
 
-# --- H2, M10b, L4f (REVIEW_NOTES): the S-FLAG is kept and counted; honest day and distance wording ----------
+# --- H2, M10b, L4f (review notes): the S-FLAG is kept and counted; honest day and distance wording ----------
 CAVEAT = ("derived from hourly synoptic reports exchanged on the GTS. Daily values derived in this fashion may differ "
           "significantly from 'true' daily data, particularly for precipitation (i.e., use with caution).")
 

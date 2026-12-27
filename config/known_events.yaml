@@ -1,6 +1,6 @@
 # Documented bad-weather years for the Kathmandu valley and central Nepal, 2001-2025.
 # Owner decision E (2026-11-11), for validation layer 4.1: the twin's worst replay years should match these.
-# Compiled by a research sub-agent that opened every cited page on 2026-11-11 (owner: spot-check a few).
+# Compiled from the cited pages, every one opened on 2026-11-11 (owner: spot-check a few).
 # kathmandu_valley: yes = a source shows the valley was hit; partly / indirect = hit but centred
 # elsewhere; no = elsewhere; not_stated = the source does not say. Layer 4.1 should weight "yes" events.
 # Note: DHM stations "Bhaktapur" (27.68 N, 85.42 E, 1315 m) and "Changu Narayan" (27.72 N, 85.43 E) sit

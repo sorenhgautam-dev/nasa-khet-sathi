@@ -1,4 +1,4 @@
-"""Each fetch module records what it downloaded in CREDITS.md (CLAUDE.md "Data sources", item 4)."""
+"""Each fetch module records what it downloaded in records/credits.txt (project notes, "Data sources", item 4)."""
 from pathlib import Path
 
 HEADING = "## Data fetched by the pipeline"

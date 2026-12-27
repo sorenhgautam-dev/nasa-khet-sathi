@@ -1,4 +1,4 @@
-"""Placeholder-field search (pipeline/fetch/placeholder.py), REVIEW_NOTES M11: the soil-distance limit comes
+"""Placeholder-field search (pipeline/fetch/placeholder.py), review notes M11: the soil-distance limit comes
 from rules.yaml, a missing SoilGrids map gives "unknown" (never a None > limit TypeError), and a chosen field
 that misses the built-up rule says so in its label. Synthetic grids only."""
 import numpy as np

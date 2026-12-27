@@ -71,7 +71,7 @@ def model_change(daily, model, scenario, periods, window_months):
 
 
 def uniform_change(warming_c, rain_factor):
-    """The slider grid's change (CLAUDE.md 'Slider scenarios'): the same warming for Tmax and Tmin and the same rain
+    """The slider grid's change (project notes, 'Slider scenarios'): the same warming for Tmax and Tmin and the same rain
     factor in every month."""
     return {"dtmax_c": {m: float(warming_c) for m in MONTHS}, "dtmin_c": {m: float(warming_c) for m in MONTHS},
             "rain_ratio": {m: float(rain_factor) for m in MONTHS}}

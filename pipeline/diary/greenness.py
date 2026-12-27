@@ -1,4 +1,4 @@
-"""Field greenness and bare days (CLAUDE.md "Field diary", build step 6a). Pure functions; the cached image
+"""Field greenness and bare days (project notes, "Field diary", build step 6a). Pure functions; the cached image
 windows are read in scripts/run_diary.py.
 
 - One image over the field: the mean NDVI of the field's pixels (centres inside the polygon) that are clear and

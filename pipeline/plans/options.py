@@ -1,4 +1,4 @@
-"""The current plan's options (owner's answer 6 to REVIEW_2, 2026-11-13; rules.yaml plans.current_options). Pure.
+"""The current plan's options (owner's answer 6 to review 2, 2026-11-13; rules.yaml plans.current_options). Pure.
 
 Season timing from the satellite cannot always tell two crops apart (rice then potato or wheat on the demo field),
 so the app asks the farmer and the export holds the current plan once for each answer. The first option is the

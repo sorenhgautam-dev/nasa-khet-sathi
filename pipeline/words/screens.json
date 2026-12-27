@@ -1,5 +1,5 @@
 {
- "_about": "Screen texts for the ten screens in CLAUDE.md 'Site rules'. Sentences of eight words or fewer, no science words (those live in glossary.json). {placeholders} are filled by the pipeline (fill_registry.json); 'when' names a condition in fill_registry.json. The site is text only: no audio (owner, 2026-11-12). Every Nepali text was drafted by SI (Claude) on 2026-11-12 and needs native-speaker review before export; each node carries ne_review until a reviewer replaces it with their name and date. Months (owner, 2026-11-12, choice 7): in Nepali each month key is named by the Bikram Sambat month that begins in it, about the middle of the Gregorian month, with the approximate Gregorian months beside it, e.g. 'Apr' = बैशाख (अप्रिल–मे), Gregorian names in Devanagari (owner's batch decisions item 22). They do not line up exactly (each BS month starts on a slightly different day each year; TODO-VERIFY the start days against a published Nepali calendar), so every screen that names a month carries 'months_note'. English stays Gregorian.",
+ "_about": "Screen texts for the ten screens in the project notes, 'Site rules'. Sentences of eight words or fewer, no science words (those live in glossary.json). {placeholders} are filled by the pipeline (fill_registry.json); 'when' names a condition in fill_registry.json. The site is text only: no audio (owner, 2026-11-12). Every Nepali text is a computer draft of 2026-11-12 and needs native-speaker review before export; each node carries ne_review until a reviewer replaces it with their name and date. Months (owner, 2026-11-12, choice 7): in Nepali each month key is named by the Bikram Sambat month that begins in it, about the middle of the Gregorian month, with the approximate Gregorian months beside it, e.g. 'Apr' = बैशाख (अप्रिल–मे), Gregorian names in Devanagari (owner's batch decisions item 22). They do not line up exactly (each BS month starts on a slightly different day each year; TODO-VERIFY the start days against a published Nepali calendar), so every screen that names a month carries 'months_note'. English stays Gregorian.",
  "screens": [
   {
    "id": "home",
@@ -420,7 +420,7 @@
     },
     "shape": {
      "about": "Answers to the field-shape question",
-     "maps_to": "not stored yet; terraces would change rules.yaml curve_numbers (METHOD_NOTES.md item 8)",
+     "maps_to": "not stored yet; terraces would change rules.yaml curve_numbers (method note 8)",
      "items": {
       "flat": {
        "en": "Flat",
@@ -2637,7 +2637,7 @@
    "labels": {
     "plan": {
      "about": "Plan names",
-     "maps_to": "plans[].name for ids current, cover_gap, safest. The third plan is called 'Feed your soil' (owner, 2026-11-13, answer 3 to REVIEW_2; its id stays 'safest'); follow_shift is kept for a possible revisit after step 9's 2040 projections",
+     "maps_to": "plans[].name for ids current, cover_gap, safest. The third plan is called 'Feed your soil' (owner, 2026-11-13, answer 3 to review 2; its id stays 'safest'); follow_shift is kept for a possible revisit after step 9's 2040 projections",
      "items": {
       "current": {
        "en": "What you do now",
@@ -2725,7 +2725,7 @@
     },
     "priority": {
      "about": "Answers to 'what matters most to you?'",
-     "maps_to": "the farmer's priority weights (CLAUDE.md 'Plans' step 4)",
+     "maps_to": "the farmer's priority weights (project notes, 'Plans' step 4)",
      "items": {
       "harvest": {
        "en": "More harvest",

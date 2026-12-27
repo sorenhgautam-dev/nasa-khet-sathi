@@ -1,14 +1,14 @@
 # A prepared field abroad (build step 11): the same pipeline, another continent and another rainy season.
 # Anything unknown is null with a TODO. Do not guess it.
 #
-# PLACEHOLDER (Claude's choice, 2026-11-14; the evidence is METHOD_NOTES 85): Ambohidratrimo district, Analamanga
+# PLACEHOLDER (project choice, 2026-11-14; the evidence is method note 85): Ambohidratrimo district, Analamanga
 # region, in Madagascar's central highlands, about 12 km north-west of Antananarivo. The FAO Crop Calendar lists the
 # district in its "Highlands Zone South" (aez 004), where rice is grown in the rainy season and potato or wheat in the
 # dry season on the drained rice fields ("contre-saison"). The rains fall from November to March (southern hemisphere),
 # so every season sits about six months away from Nepal's. The origin point is the centre of a fetch box 2 km each way;
 # the field is a 60 m x 60 m square picked inside it by pipeline/fetch/placeholder.py (WorldCover cropland, at least
 # 100 m from built-up pixels, HLS greenness in both of the zone's seasons in 2023-2025; see placeholder_seasons).
-# Picked 2026-11-14 (Claude, by the demo's rule; METHOD_NOTES 86): candidate 1 of data/clean/ambohidratrimo/
+# Picked 2026-11-14 (by the demo's rule; method note 86): candidate 1 of data/clean/ambohidratrimo/
 # placeholder_candidates.json, the first in the rule's own ranking (its weaker season's peak is the highest). Its NDVI
 # stays above 0.27 all year with no bare dry-season trough (dry_rise 0.11, 0.08, -0.08), so it may be perennial cover
 # or mixed pixels rather than rice then a dry-season crop: TODO(owner) check it on satellite imagery. Candidate 2
@@ -18,7 +18,7 @@ id: ambohidratrimo
 name: Ambohidratrimo field, Madagascar (PLACEHOLDER location and rotation)
 placeholder: true
 country: Madagascar
-origin_point: {lat: -18.83, lon: 47.42}   # Claude's choice, 2026-11-14: 60% WorldCover cropland and 8% built-up within 2 km; one HLS tile (T38KQE)
+origin_point: {lat: -18.83, lon: 47.42}   # Project choice, 2026-11-14: 60% WorldCover cropland and 8% built-up within 2 km; one HLS tile (T38KQE)
 lat: -18.834125                     # PLACEHOLDER field centre: candidate 1 (pipeline/fetch/placeholder.py, 2026-11-14); 1.84 km ESE of the origin point
 lon: 47.436917
 polygon: [[47.436632, -18.834395], [47.437202, -18.834395], [47.437202, -18.833855], [47.436632, -18.833855]]  # PLACEHOLDER: SW, SE, NE, NW as [lon, lat]
@@ -28,11 +28,11 @@ elevation_m: 1249.25               # NASADEM_HGT v001 mean over the PLACEHOLDER 
 water_source: null                  # TODO(owner): unknown, so both cases are run (rain-fed and irrigated)
 current_rotation: [rice, potato]    # PLACEHOLDER: rainy-season rice, then dry-season potato on the drained rice field (FAO Crop Calendar, Madagascar aez 004)
 current_rotation_options: [[rice, potato], [rice, wheat]]  # PLACEHOLDER: the calendar's dry season ("contre-saison") lists potato and wheat; as on the demo field, the farmer answers
-current_rotation_source: "PLACEHOLDER (Claude's choice, 2026-11-14): FAO Crop Calendar, Madagascar, 'Highlands Zone South' (aez 004; Analamanga incl. Ambohidratrimo district), lastUpdated 26/02/2021, https://api-cropcalendar.apps.fao.org/api/v1/countries/MG/cropCalendar?language=en&aez=004 (read 2026-11-14): Rice 'Riz de saison de pluie ou vakiambiaty' sown 15 Nov-15 Dec, harvested 15 Apr-31 May (160-165 days); Potato 'Contre-saison' sown 1 May-15 Jun, harvested 15 Sep-15 Oct (120-150 days, irrigated, ridges on well-drained rice fields); Wheat 'Contre-saison' sown 15 Apr-15 Jun, harvested 15 Aug-15 Oct (150 days, irrigated). The real rotation comes from the farmer"
+current_rotation_source: "PLACEHOLDER (project choice, 2026-11-14): FAO Crop Calendar, Madagascar, 'Highlands Zone South' (aez 004; Analamanga incl. Ambohidratrimo district), lastUpdated 26/02/2021, https://api-cropcalendar.apps.fao.org/api/v1/countries/MG/cropCalendar?language=en&aez=004 (read 2026-11-14): Rice 'Riz de saison de pluie ou vakiambiaty' sown 15 Nov-15 Dec, harvested 15 Apr-31 May (160-165 days); Potato 'Contre-saison' sown 1 May-15 Jun, harvested 15 Sep-15 Oct (120-150 days, irrigated, ridges on well-drained rice fields); Wheat 'Contre-saison' sown 15 Apr-15 Jun, harvested 15 Aug-15 Oct (150 days, irrigated). The real rotation comes from the farmer"
 fao_crop_calendar: {country: MG, aez: "004", name: "Highlands Zone South", last_updated: "26/02/2021", url: "https://api-cropcalendar.apps.fao.org/api/v1/countries/MG/cropCalendar?language=en&aez=004"}
-crop_calendar_defaults: {rice: "Riz de saison de pluie ou vakiambiaty", potato: "Contre-saison", wheat: "Contre-saison"}  # the FAO sessions current_rotation_source names (Claude, 2026-11-14, before the first run; rules.yaml crop_calendar.zone_from_fao)
+crop_calendar_defaults: {rice: "Riz de saison de pluie ou vakiambiaty", potato: "Contre-saison", wheat: "Contre-saison"}  # the FAO sessions current_rotation_source names (2026-11-14, before the first run; rules.yaml crop_calendar.zone_from_fao)
 placeholder_seasons:                # the zone's two crop seasons for the placeholder greenness test (pipeline/fetch/placeholder.py)
-  # Claude's choice, 2026-11-14, from the FAO calendar windows above (rice sown 15 Nov-15 Dec and harvested 15 Apr-31 May;
+  # Project choice, 2026-11-14, from the FAO calendar windows above (rice sown 15 Nov-15 Dec and harvested 15 Apr-31 May;
   # potato sown 1 May-15 Jun and harvested 15 Sep-15 Oct): a season's months are the calendar months that overlap the span
   # from its latest sowing to its earliest harvest, when every sowing in the window has a crop in the ground. The trough
   # is the months after the rice harvest begins and before the dry-season crop is up. The rice is sown in the previous

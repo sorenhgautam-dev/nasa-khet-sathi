@@ -1,4 +1,4 @@
-"""Probe fusion (CLAUDE.md "Probe fusion", build step 10): a scalar Kalman update of the twin's root-zone wetness with a
+"""Probe fusion (project notes, "Probe fusion", build step 10): a scalar Kalman update of the twin's root-zone wetness with a
 probe reading, and the numbers it needs. Pure functions; rules in config/rules.yaml probe.kalman (committed before the
 first run). Units: wetness in percent (0 = wilting point, 100 = field capacity), variances in percent squared.
 

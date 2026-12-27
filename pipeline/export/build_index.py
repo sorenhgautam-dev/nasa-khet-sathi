@@ -1,4 +1,4 @@
-"""site/data/index.json from every prepared field's config (REVIEW_2 H6, stage A).
+"""site/data/index.json from every prepared field's config (review 2 H6, stage A).
 
     .venv/bin/python -m pipeline.export.build_index [--data-dir site/data]
 

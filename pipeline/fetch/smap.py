@@ -1,4 +1,4 @@
-"""SMAP soil moisture for a field: clean the AppEEARS area files (CLAUDE.md "Data sources"; REVIEW_2 Phase 3).
+"""SMAP soil moisture for a field: clean the AppEEARS area files (project notes, "Data sources"; review 2 Phase 3).
 
     .venv/bin/python -m pipeline.fetch.smap --field demo     # reads data/raw/appeears/<field>/smap_*
 
@@ -46,7 +46,7 @@ def ease2_cell(xs, ys, lon, lat):
 
 def recommended(flags):
     """True where retrieval_qual_flag is 0 or 8: "A retrieval_qual_flag value of either 0 or 8 indicates high-quality
-    retrievals" (NSIDC, DATA_AUDIT 1.5; bit 0 clear = recommended quality, 8 = only the freeze/thaw retrieval failed)."""
+    retrievals" (NSIDC, data audit 1.5; bit 0 clear = recommended quality, 8 = only the freeze/thaw retrieval failed)."""
     return np.isin(np.asarray(flags).astype(np.int64), (0, 8))
 
 

@@ -80,7 +80,7 @@ def test_build_correction_is_not_applied_when_it_does_not_help_on_held_out_years
 
 
 def test_months_without_an_offset_are_listed_so_they_can_be_reported_loudly():
-    """REVIEW_NOTES M8: a month with no fitted offset passes through uncorrected; say which months."""
+    """Review notes M8: a month with no fitted offset passes through uncorrected; say which months."""
     pw, st = _pair(lambda y, m: 2.0)
     st = st[~((st["date"].dt.month.isin([2, 11])) & (st["date"].dt.day > 3))]
     off = b.fit_monthly_offsets(b.shared_days(pw, st, "tmin_c"), YEARS, min_days_per_month=20)

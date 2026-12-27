@@ -12,7 +12,7 @@ If the field's own cell has no prediction (any value null; all null for the demo
 the nearest cell where every property and depth has a value is used, searching outward in 250 m steps up
 to the limit in rules.yaml, and the distance is written into the data card.
 
-Outputs (REVIEW_NOTES M5): data/clean/<field>/soilgrids_rest.parquet and the card soilgrids_rest.json.
+Outputs (review notes M5): data/clean/<field>/soilgrids_rest.parquet and the card soilgrids_rest.json.
 The twin's soil table, data/clean/<field>/soilgrids.parquet, is written only by soilgrids_wcs.py (the
 whole box from the WCS maps, nearest cell on the full 250 m grid), so a rerun of this module never
 replaces it with a coarser ring search.

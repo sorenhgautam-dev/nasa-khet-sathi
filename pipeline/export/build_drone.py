@@ -23,7 +23,7 @@ REPO = Path(__file__).resolve().parents[1].parent
 sys.path.insert(0, str(REPO))
 SCHEMA_KEYS = ("field", "image", "bounds", "size_px", "date", "credit", "source", "resolution", "outline", "patches", "lines",
                "method", "package_check")       # and label, sat: only when the config has them
-WEB_PX, WEB_QUALITY = 800, 75    # Claude's choice, 2026-11-15: twice a 400 px phone's width; Kharipati 171 KB, 7 cm per pixel
+WEB_PX, WEB_QUALITY = 800, 75    # Project choice, 2026-11-15: twice a 400 px phone's width; Kharipati 171 KB, 7 cm per pixel
 
 
 def web_picture(picture, size_px):

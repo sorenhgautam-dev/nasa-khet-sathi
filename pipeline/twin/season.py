@@ -1,19 +1,19 @@
 """Run a crop plan (e.g. wheat then rice) day by day through the soil-water bucket. Pure functions.
 
-Segments: bare soil before, between and after the crops (Kc = bare_kc, CLAUDE.md "start with 0.3"),
+Segments: bare soil before, between and after the crops (Kc = bare_kc, project notes, "start with 0.3"),
 and each crop season (Kc curve from crops.json, FAO-56 eq. 66). Each segment's bucket depth is its
 crop's rooting depth Zr; a bare segment uses the next crop's Zr and p (the previous crop's if none
 follows). Depletion carries over between segments as a fraction of TAW, so each segment's balance
 closes exactly and the hand-over is a stated simplification.
 
-Paddy rice (REVIEW_NOTES H1, owner 2026-11-12): only an IRRIGATED paddy is ponded, every day of its
+Paddy rice (review notes H1, owner 2026-11-12): only an IRRIGATED paddy is ponded, every day of its
 season; each ponded day the root zone is refilled to field capacity at the start of the day, so there is no
 water stress, and that refill is irrigation water (`irrigation_mm`; `pond_supply_mm` is the paddy part of
 it). A RAIN-FED paddy gets no water from outside: it is not ponded and runs as the ordinary bucket with
 rice's Zr and p, so a weak or broken monsoon shows as stress. Each segment's balance counts irrigation_mm
 once (pond_supply_mm is inside it).
 
-Kc climate adjustment (REVIEW_NOTES M7, owner review of d34fa93): with kc_climate=True each crop season's
+Kc climate adjustment (review notes M7, owner review of d34fa93): with kc_climate=True each crop season's
 Kc mid and Kc end are adjusted for that season's own climate (FAO-56 eqs. 62 and 65, crops.season_kc), from the
 weather columns u2_ms and rhmin_pct averaged over the mid-season and late-season days; the season record keeps
 the Kc values used and the stage means. Bare soil keeps bare_kc.
@@ -26,7 +26,7 @@ method while bare_soil.apply is off), or a setting dict from evaporation.bare_so
 (eqs. 71-79): evaporation then comes from the top Ze of the root zone only and stops near TEW, and each bare spell
 starts its surface layer at De = TEW x Dr / TAW of the depletion handed over (soil_water._run_bare_surface).
 
-Plans (REVIEW_NOTES L2 and H4): crops must be in date order, each sown after the previous one ends, and
+Plans (review notes L2 and H4): crops must be in date order, each sown after the previous one ends, and
 every crop must be simulatable (crops.simulatable_crops); otherwise ValueError. A season cut short by the
 end of the weather record is run but gets `complete: False` and no harvest number; complete seasons get
 `complete: True`.

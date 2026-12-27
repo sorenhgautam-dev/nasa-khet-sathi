@@ -1,10 +1,10 @@
-"""The twelve-month calendar (CLAUDE.md "Field diary", build step 6c): diary.months[] words. Pure functions.
+"""The twelve-month calendar (project notes, "Field diary", build step 6c): diary.months[] words. Pure functions.
 
-- rain, soil, heat: terciles of the twelve monthly means of 2001-2025 (CLAUDE.md): the four lowest months take the
+- rain, soil, heat: terciles of the twelve monthly means of 2001-2025 (project notes): the four lowest months take the
   first word, the four highest the last.
-- frost: the owner's band (CLAUDE.md "Frost": a frost night is Tmin below 0 C, risk band 0 to 2 C), from the
+- frost: the owner's band (project notes, "Frost": a frost night is Tmin below 0 C, risk band 0 to 2 C), from the
   coldest night: below 0 C 'high', 0 to under 2 C 'risk', else 'none'. A calendar month takes the band of its median
-  coldest night over the years. Frost Tmin overcounts cold nights against the station (CLAUDE.md), so the band
+  coldest night over the years. Frost Tmin overcounts cold nights against the station (project notes), so the band
   carries that caveat and is never a count.
 - cover: the most common day label of the month in the chosen season method (growing -> crop, harvested ->
   partial, bare -> bare).
@@ -60,7 +60,7 @@ def frost_by_calendar_month(coldest, frost_c, risk_c):
 
 def cover_sure_by_month(labels_a, labels_b):
     """{month: share of days, 0 to 1, on which two season methods give the same day label}. rules.yaml
-    season_detection.cover_sure: the rule (threshold) method against the SI season detective; a low share marks a
+    season_detection.cover_sure: the rule (threshold) method against the season detective; a low share marks a
     month where the cover word is less sure. Both series must cover the same days."""
     if len(labels_a) != len(labels_b) or not labels_a.index.equals(labels_b.index):
         raise ValueError("the two methods' labels must cover the same days")

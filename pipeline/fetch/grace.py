@@ -7,7 +7,7 @@ One global netCDF file (44 MB) via earthaccess; read with h5py. The 0.5-degree g
 equal-area mascons (file attribute), so the value is regional context, far larger than any field or the
 fetch box (the whole box lies in one 0.5-degree cell). The CRI filter is already applied.
 
-Scale factor (owner, 2026-11-12, REVIEW_NOTES M4): the UNSCALED series and trend are the main numbers. The
+Scale factor (owner, 2026-11-12, review notes M4): the UNSCALED series and trend are the main numbers. The
 file's gridded CRI scale factor is recorded in the card with its value at the cell, and is NOT applied:
 the factor is CLM-based (land hydrology) and the mascon includes glaciers and snow; no source was found
 for applying it here. The trend it would give is written beside it, for the record only.
@@ -71,7 +71,7 @@ def linear_trend_cm_per_year(df, col="lwe_thickness_cm"):
 
 
 def scale_factor_record(factor, trend_cm_per_year=None):
-    """REVIEW_NOTES M4: the CRI scale factor at the cell, recorded and never applied."""
+    """Review notes M4: the CRI scale factor at the cell, recorded and never applied."""
     rec = {"value": float(factor), "applied": False, "reason": SCALE_NOT_APPLIED,
            "file_description": "Gridded scale factors to be used with mascon solution that has the CRI filter "
                                "applied; based on CLM data from 2002-2009"}

@@ -1,4 +1,4 @@
-"""Trends for the field diary (CLAUDE.md "Field diary", build step 6c). Pure functions.
+"""Trends for the field diary (project notes, "Field diary", build step 6c). Pure functions.
 
 Mann-Kendall test (pymannkendall.original_test) for the p-value, Sen's slope with its confidence range
 (scipy.stats.theilslopes, Sen 1968) on the actual years. Indices follow ETCCDI's definitions
@@ -35,7 +35,7 @@ def pinned_years(doy_by_year, search_from, within_days):
     """How many years' onset falls within within_days of that year's own search start ('MM-DD').
 
     A fixed date's day-of-year is one higher in a leap year (17 May is day 138, not 137), so each year is compared
-    with its own start, never with one year's day number (REVIEW_2 M10)."""
+    with its own start, never with one year's day number (review 2 M10)."""
     n = 0
     for y, v in doy_by_year.items():
         if v is None:
@@ -45,7 +45,7 @@ def pinned_years(doy_by_year, search_from, within_days):
 
 
 def without_years(values_by_year, years):
-    """The same {year: value} without the named years (for a trend shown beside the full one, REVIEW_2 H8)."""
+    """The same {year: value} without the named years (for a trend shown beside the full one, review 2 H8)."""
     drop = {int(y) for y in years}
     return {y: v for y, v in values_by_year.items() if int(y) not in drop}
 

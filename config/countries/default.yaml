@@ -1,8 +1,7 @@
 # Global defaults (owner's item 3, 2026-11-14): "Every setting gets a sourced global default for fields with no profile
 # (ETCCDI's under-1-mm dry day and standard rain indices, GHCN and GPCC gauges, FAO crop calendars by country, Gregorian
 # months, hectares)." Used by every field whose country has no file in config/countries/. Every setting is
-# {value, source}; pipeline/fetch/profiles.py refuses a default without one. Sources opened 2026-11-14 (quotes in SI_LOG.md,
-# "Country profiles and the deploy kit").
+# {value, source}; pipeline/fetch/profiles.py refuses a default without one. Sources opened 2026-11-14.
 
 country:
   value: {iso2: null, names: []}
@@ -10,7 +9,7 @@ country:
 
 language:
   value: {first: en, also: [], read_by: "pipeline/words (English texts) and site/js (not moved)"}
-  source: "Claude's choice, put to the owner: English, the site's second language (CLAUDE.md: 'Nepali first, English one tap away'), is the only language every screen word already has (site/data/words.json). A country adds its own language in its profile"
+  source: "Project choice, put to the owner: English, the site's second language (project notes: 'Nepali first, English one tap away'), is the only language every screen word already has (site/data/words.json). A country adds its own language in its profile"
 
 calendar_system:
   value: {first: gregorian, also: [], read_by: "site/js month names (not moved)"}
@@ -28,8 +27,8 @@ rain_classes:
       - {id: wet, en: "1 to 10 mm", min_mm: 1, below_mm: 10, index: "ETCCDI wet day (RR >= 1mm)"}
       - {id: r10mm, en: "10 mm or more", min_mm: 10, below_mm: 20, index: "ETCCDI R10mm (PRCP >= 10mm)"}
       - {id: r20mm, en: "20 mm or more", min_mm: 20, below_mm: null, index: "ETCCDI R20mm (PRCP >= 20mm)"}
-    read_by: "not read by the pipeline yet: for the rain-risk feature (another agent's files)"
-  source: "ETCCDI, 'Climate Change Indices: Definitions of the 27 core indices', etccdi.pacificclimate.org/list_27_indices.shtml (opened 2026-11-14): CDD 'maximum number of consecutive days with RR < 1mm'; CWD 'consecutive days with RR >= 1mm'; R10mm 'Annual count of days when PRCP >= 10mm'; R20mm 'Annual count of days when PRCP >= 20mm'. The page gives these thresholds no names such as 'heavy', so the classes are named by their amounts only; the bands between the thresholds are Claude's reading, fixed before first use"
+    read_by: "not read by the pipeline yet: for the rain-risk feature"
+  source: "ETCCDI, 'Climate Change Indices: Definitions of the 27 core indices', etccdi.pacificclimate.org/list_27_indices.shtml (opened 2026-11-14): CDD 'maximum number of consecutive days with RR < 1mm'; CWD 'consecutive days with RR >= 1mm'; R10mm 'Annual count of days when PRCP >= 10mm'; R20mm 'Annual count of days when PRCP >= 20mm'. The page gives these thresholds no names such as 'heavy', so the classes are named by their amounts only; the bands between the thresholds are a project reading, fixed before first use"
 
 dry_day:
   value: {below_mm: 1.0, read_by: "rules.yaml trends.dry_day_mm (the same 1 mm; not moved)"}
@@ -41,11 +40,11 @@ dry_spell:
 
 drought_seasons:
   value: {seasons: {year: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]}, wet_day_mm: 1.0, read_by: "this profile (pipeline/fetch/profiles.events_rules; pipeline/plans/events.py)"}
-  source: "ETCCDI PRCPTOT, 'Annual total precipitation in wet days' (etccdi.pacificclimate.org/list_27_indices.shtml, opened 2026-11-14; its wet day is RR >= 1mm, as in SDII and R95pTOT on the same page): with no country's own seasons, a drought year is a calendar year whose PRCPTOT is in deciles 1-2 of the record's years (the decile classes of rules.yaml events.drought_decile_max, Gibbs & Maher 1967). One season, so no event_season is exported. Claude's reading of the owner's 'standard rain indices', fixed before its first run"
+  source: "ETCCDI PRCPTOT, 'Annual total precipitation in wet days' (etccdi.pacificclimate.org/list_27_indices.shtml, opened 2026-11-14; its wet day is RR >= 1mm, as in SDII and R95pTOT on the same page): with no country's own seasons, a drought year is a calendar year whose PRCPTOT is in deciles 1-2 of the record's years (the decile classes of rules.yaml events.drought_decile_max, Gibbs & Maher 1967). One season, so no event_season is exported. Project reading of the owner's 'standard rain indices', fixed before its first run"
 
 monsoon_onset:
   value: null
-  source: "No global onset rule: CLAUDE.md's onset rule (search from 15 May) and its sanity check (DHM's 13 June) are Nepal's. Without a country's own rule the onset trend is not exported (diary.shift_days null: 'can't tell'), never computed on another country's dates"
+  source: "No global onset rule: the project notes' onset rule (search from 15 May) and its sanity check (DHM's 13 June) are Nepal's. Without a country's own rule the onset trend is not exported (diary.shift_days null: 'can't tell'), never computed on another country's dates"
 
 gauges:
   value:
@@ -62,7 +61,7 @@ crop_calendar:
   source: "Owner's item 3 (2026-11-14): 'FAO crop calendars by country'. FAO Crop Calendar, https://cropcalendar.apps.fao.org and its API api-cropcalendar.apps.fao.org/api/v1 (opened 2026-11-14: a plain request with no login or key; api/v1/countries lists 58 countries; api/v1/countries/<ISO2>/aez lists a country's zones with their administrative units). FAO's general terms (fao.org/contact-us/terms) ask for 'appropriate acknowledgement of FAO as the source'. A field in a country FAO does not list needs a country profile with its own calendar"
 
 fertiliser_notes:
-  value: {notes: [], read_by: "not read by the pipeline yet: for the fertiliser-saver feature (another agent's files)"}
+  value: {notes: [], read_by: "not read by the pipeline yet: for the fertiliser-saver feature"}
   source: "No sourced fertiliser note holds for every country: none is shown without a country profile (owner's rule: 'Use ONLY the sourced facts')"
 
 scorecard:

@@ -24,8 +24,8 @@ FIELDS_DIR = REPO / "config" / "fields"
 WORD_FILES = ("screens", "tabs", "glossary", "crop_explainers")
 NE_REVIEW = "needs native-speaker review"
 REVIEWED = re.compile(r"reviewed by (?P<name>[^\[\]{}<>,]+), (?P<date>\d{4}-\d{2}-\d{2})")
-MAX_WORDS_SCREEN = 8      # CLAUDE.md "Site rules": sentences of eight words or fewer
-MAX_WORDS_GLOSSARY = 15   # Claude's choice: one plain sentence per term; the glossary is where science words live
+MAX_WORDS_SCREEN = 8      # Project notes, "Site rules": sentences of eight words or fewer
+MAX_WORDS_GLOSSARY = 15   # Project choice: one plain sentence per term; the glossary is where science words live
 
 PLACEHOLDER = re.compile(r"\{([a-z0-9_]+)\}")
 NE_DIGITS = str.maketrans("0123456789", "०१२३४५६७८९")

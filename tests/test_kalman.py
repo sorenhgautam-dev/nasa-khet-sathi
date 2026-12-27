@@ -1,4 +1,4 @@
-"""Build step 10: the scalar Kalman update (CLAUDE.md "Probe fusion") and the numbers it needs (rules.yaml probe.kalman).
+"""Build step 10: the scalar Kalman update (project notes, "Probe fusion") and the numbers it needs (rules.yaml probe.kalman).
 Every expected number below is worked by hand in the comment beside it."""
 import math
 

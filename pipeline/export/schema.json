@@ -2,7 +2,7 @@
  "$schema": "https://json-schema.org/draft/2020-12/schema",
  "$id": "https://khet-sathi/schema/field.json",
  "title": "Khet Sathi field file: site/data/fields/<id>.json",
- "description": "Output contract between the pipeline and the site, from CLAUDE.md 'The output contract'. Never rename or remove a key without updating this file and noting it in the step summary. Checks JSON Schema cannot express (ordering, uniqueness, cross-references, array lengths) live in pipeline/export/validate.py.",
+ "description": "Output contract between the pipeline and the site, from the project notes, 'The output contract'. Never rename or remove a key without updating this file and noting it in the step summary. Checks JSON Schema cannot express (ordering, uniqueness, cross-references, array lengths) live in pipeline/export/validate.py.",
  "type": "object",
  "additionalProperties": false,
  "required": [
@@ -351,7 +351,7 @@
       "rule_methods_agree",
       "methods"
      ],
-     "description": "The three-way season-detection comparison (CLAUDE.md 'Field diary'; VALIDATION 3.15). null: it could not run, no HLS year had enough clear images (rules.yaml season_detection.no_dense_years; owner's item 3, 2026-11-14). No field-observed calendar exists, so scores show robustness to sparse data, not accuracy.",
+     "description": "The three-way season-detection comparison (project notes, 'Field diary'; VALIDATION 3.15). null: it could not run, no HLS year had enough clear images (rules.yaml season_detection.no_dense_years; owner's item 3, 2026-11-14). No field-observed calendar exists, so scores show robustness to sparse data, not accuracy.",
      "properties": {
       "chosen": {
        "enum": [
@@ -412,7 +412,7 @@
          },
          "si": {
           "type": "boolean",
-          "description": "true for the SI (AI) season detective."
+          "description": "true for the season detective, the one machine-learning method."
          },
          "score": {
           "type": "number",
@@ -729,7 +729,7 @@
       "error",
       "words"
      ],
-     "description": "Field memory (SI; build step 7b; owner, 2026-11-13): a small learned correction that predicts each season's peak greenness (NDVI, a stand-in for harvest) from the twin's stress and the weather, tested on years it had not seen (leave one year out). It is used only if it beats the physics twin alone AND 'no anomaly'; the result is shown either way. Optional.",
+     "description": "Field memory (build step 7b; owner, 2026-11-13): a small learned correction that predicts each season's peak greenness (NDVI, a stand-in for harvest) from the twin's stress and the weather, tested on years it had not seen (leave one year out). It is used only if it beats the physics twin alone AND 'no anomaly'; the result is shown either way. Optional.",
      "properties": {
       "kept": {
        "type": "boolean",
@@ -1616,7 +1616,7 @@
      "items": {
       "$ref": "#/$defs/lonlat"
      },
-     "description": "Corner points, ring not closed (as in the CLAUDE.md example)."
+     "description": "Corner points, ring not closed (as in the project notes, example)."
     },
     "status": {
      "enum": [
@@ -1645,7 +1645,7 @@
      ],
      "minimum": -30,
      "maximum": 50,
-     "description": "Soil temperature from the probe, deg C (owner, 2026-11-12); null until the probe has read this section (show 'not sure yet'). Bounds from CLAUDE.md golden rule 12"
+     "description": "Soil temperature from the probe, deg C (owner, 2026-11-12); null until the probe has read this section (show 'not sure yet'). Bounds from golden rule 12"
     },
     "sure": {
      "type": "number",
@@ -1728,7 +1728,7 @@
       "risk",
       "high"
      ],
-     "description": "risk = nights 0 to 2 C; high = nights below 0 C (CLAUDE.md 'Frost')."
+     "description": "risk = nights 0 to 2 C; high = nights below 0 C (project notes, 'Frost')."
     },
     "cover": {
      "enum": [
@@ -1742,7 +1742,7 @@
      "type": "number",
      "minimum": 0,
      "maximum": 1,
-     "description": "How sure the month's `cover` word is, 0 to 1 like a section's `sure` (owner, 2026-11-13): the share of days in the satellite years on which our two ways of reading the seasons, the rule (threshold) method and the SI season detective, give the same label. A lower number = less sure: show fog. Optional. It says where the two part ways, not how right either is."
+     "description": "How sure the month's `cover` word is, 0 to 1 like a section's `sure` (owner, 2026-11-13): the share of days in the satellite years on which our two ways of reading the seasons, the rule (threshold) method and the season detective, give the same label. A lower number = less sure: show fog. Optional. It says where the two part ways, not how right either is."
     }
    }
   },

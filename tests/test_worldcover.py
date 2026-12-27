@@ -55,7 +55,7 @@ def test_no_cropland_square_fails_loudly():
         wc.find_cropland_square(a, t, *_at(t, 50, 50), side_m=100, margin_m=30)
 
 
-# --- L5 (REVIEW_NOTES): a box that crosses a 3-degree tile edge needs every tile ------------------------------
+# --- L5 (review notes): a box that crosses a 3-degree tile edge needs every tile ------------------------------
 
 def test_a_box_inside_one_tile_needs_that_tile_only():
     assert wc.tiles_for_box([85.379227, 27.625034, 85.480773, 27.714966]) == ["N27E084"]
@@ -87,7 +87,7 @@ def test_a_mosaic_never_leaves_an_unread_gap_as_a_class():
 
 
 def test_main_never_writes_a_placeholder_field_file(tmp_path, monkeypatch):
-    """REVIEW_NOTES M11/H3: the field is config/fields/<id>.yaml; worldcover.py must not write a stale field."""
+    """Review notes M11/H3: the field is config/fields/<id>.yaml; worldcover.py must not write a stale field."""
     a = np.full((300, 300), 40, dtype=np.uint8)
     t = from_origin(85.0, 27.1, RES, RES)
     monkeypatch.setattr(wc, "fetch", lambda field, box, data_dir=None: {"classes": a, "transform": t, "raw": tmp_path / "x.tif",

@@ -3,7 +3,7 @@ loader for the cached box windows (data/raw/hls_l30|hls_s30/<field>/*.tif, band 
 
 Clear sky: HLS Fmask bits 0-5 all zero (cirrus, cloud, adjacent to cloud, cloud shadow, snow/ice, water),
 from the bit list in each file's own 'Fmask description' tag; the aerosol level (bits 6-7) is not used.
-Water (bit 5) counts as not clear. REVIEW_NOTES M12 asked whether that drops flooded-paddy observations at
+Water (bit 5) counts as not clear. Review notes M12 asked whether that drops flooded-paddy observations at
 transplanting. Checked on the cached granules, 2026-11-12 (1,471 granules, 2013-2025): over the demo field's
 9 covering HLS pixels, no observation in June-August had the water bit set at all (0 of 2,916); the only
 water-flagged, otherwise clear observations were 8 on one Sentinel-2 granule of 2017-01-01, all with NDVI

@@ -40,8 +40,8 @@ elevation_m: 1467.0                 # NASADEM_HGT v001 over the outline (1 pixel
 water_source: null                  # TODO(farmer): unknown, so both cases are run (rain-fed and irrigated)
 current_rotation: [rice, potato]    # PLACEHOLDER: no farmer's answers yet; the demo's placeholder (FAO Crop Calendar Nepal Hill-zone windows)
 current_rotation_options: [[rice, potato], [rice, wheat]]  # PLACEHOLDER: as on the demo field, the farmer answers on screen
-current_rotation_source: "PLACEHOLDER (Claude's choice, 2026-11-15, as the demo's): rice in the monsoon, then potato or wheat in winter, sown on the FAO Crop Calendar Nepal Hill-zone default windows; the real rotation comes from the farmer"
-# Validation only (no correction_label, so POWER's temperatures are NOT corrected; Claude's choice, 2026-11-15, put to
+current_rotation_source: "PLACEHOLDER (project choice, 2026-11-15, as the demo's): rice in the monsoon, then potato or wheat in winter, sown on the FAO Crop Calendar Nepal Hill-zone default windows; the real rotation comes from the farmer"
+# Validation only (no correction_label, so POWER's temperatures are NOT corrected; project choice, 2026-11-15, put to
 # the owner): the demo's 'Kathmandu-valley correction' fixes the valley floor's cold-air pooling, and this farm is 19.5 km
 # east of the station, outside the valley floor (pipeline/fetch/weather.py: a station without a label is for validation).
 validation_station: NP000444540     # NOAA GHCN-Daily KATHMANDU AIRPORT (27.700 N, 85.367 E), 19.5 km west-north-west (great-circle). S-flag 'S' records

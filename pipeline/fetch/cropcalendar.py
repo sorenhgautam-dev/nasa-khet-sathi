@@ -53,7 +53,7 @@ def _note(session):
 def windows_from_fao(records, crop_ids, defaults=None):
     """{crop: {'windows': [...], 'default': i, 'fao_name', 'labels': [...], 'dropped': [...]}} for the library crops whose
     FAO id is in `records`. A session without a growing period in days is dropped (as in Nepal's transcription); days
-    that cannot fit the window's own dates are recomputed from them (REVIEW_NOTES H4). The default is the session named
+    that cannot fit the window's own dates are recomputed from them (review notes H4). The default is the session named
     in `defaults` (by FAO's label), else the first kept session. Pure."""
     from pipeline.twin.crops import window_day_span
     by_id = {}
@@ -93,7 +93,7 @@ def windows_from_fao(records, crop_ids, defaults=None):
 
 
 def zone_stages(crop, default_window):
-    """The twin's stage lengths in a zone (crops.json's rule, REVIEW_NOTES H4): FAO-56's (stages_fao56, else stages_days)
+    """The twin's stage lengths in a zone (crops.json's rule, review notes H4): FAO-56's (stages_fao56, else stages_days)
     when their total lies in the default window's days; else scaled to the middle of those days, rounded half up. Pure."""
     from pipeline.twin.crops import scale_stages
     base = crop.get("stages_fao56") or crop.get("stages_days")

@@ -1,4 +1,4 @@
-"""Data guards, CLAUDE.md golden rule 12. Every fetch/clean module uses these:
+"""Data guards, golden rule 12. Every fetch/clean module uses these:
 
 1. describe_raw_attrs()  -> print the raw variable's attributes BEFORE converting
 2. mask_fill()           -> remove documented fill values and count them for the card
@@ -19,7 +19,7 @@ import numpy as np
 
 log = logging.getLogger("khet_sathi.guards")
 
-# Sanity bounds set by the project owner in CLAUDE.md golden rule 12. They catch unit and scale
+# Sanity bounds set by the project owner in golden rule 12. They catch unit and scale
 # mistakes; they are not science thresholds.
 # Decision D2 (owner, 2026-11-11): when a product documents its own valid range, THAT is the hard
 # limit; values outside these rule-12 bounds but inside the product's range are logged as warnings
@@ -43,7 +43,7 @@ CARD_OPTIONAL = ["notes", "range_warnings", "segments",   # segments: product sw
                  "location",                               # {lat, lon, elevation_m, ...} of the cell or station
                  "corrections",                            # decision A: what was corrected, how, held-out error
                  "cross_source_flags",                     # decision B: rain spike flags (never deletions)
-                 "summary"]                                # what a check-only dataset shows, in numbers (REVIEW_2 M6)
+                 "summary"]                                # what a check-only dataset shows, in numbers (review 2 M6)
 
 
 class DataGuardError(ValueError):

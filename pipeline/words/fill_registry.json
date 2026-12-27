@@ -38,7 +38,7 @@
    "from": [
     "contract:replay.*[].year"
    ],
-   "how": "number of replay years (2001-2025 = 25); the screen title uses it instead of CLAUDE.md's '20' (owner approved, 2026-11-12, choice 1)",
+   "how": "number of replay years (2001-2025 = 25); the screen title uses it instead of the project notes' '20' (owner approved, 2026-11-12, choice 1)",
    "example": 25
   },
   "shift_days_abs": {
@@ -556,7 +556,7 @@
    "from": [
     "contract:plans[].id"
    ],
-   "how": "the plan chosen as best 'cover the gap' (CLAUDE.md 'Plans' step 4; build step 7 sets its id: 'cover_gap', owner approved 2026-11-12, choice 4)",
+   "how": "the plan chosen as best 'cover the gap' (project notes, 'Plans' step 4; build step 7 sets its id: 'cover_gap', owner approved 2026-11-12, choice 4)",
    "plain": "for the plan that fills empty months"
   },
   "plan_is_follow_shift": {

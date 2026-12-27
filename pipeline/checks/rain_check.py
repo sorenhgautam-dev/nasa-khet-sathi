@@ -3,8 +3,8 @@
 - DHM 1991-2020 normals (config/dhm_normals_1991_2020.csv): Kathmandu Airport from DHM's official 'Climate Normals'
   table (precipitation, maximum and minimum temperature); Bhaktapur, Changu Narayan and Nagarkot from the 'Normal'
   columns of Annex 1 of DHM's monthly bulletins (an asterisk there marks temperature normals averaged over the
-  available years). Every number carries its document and page; transcribed by a research sub-agent, the airport
-  row checked by Claude against the PDF image.
+  available years). Every number carries its document and page; the airport row was checked
+  against the PDF image.
 - Monthly climatology: the mean total of each calendar month over complete months only (every day has a value).
 - Pettitt (1979, Applied Statistics 28:126-135) change-point test: U_t = sum over i <= t < j of sign(x_j - x_i),
   K = max |U_t|, p ~ 2 exp(-6 K^2 / (n^3 + n^2)).

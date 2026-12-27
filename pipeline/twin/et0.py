@@ -8,7 +8,7 @@ FAO-56's (Chapter 3: https://www.fao.org/4/x0490e/x0490e07.htm; eq. 6 in Chapter
 One addition to FAO-56: in eq. 39, Rs/Rso is limited to 0.3..1.0. FAO-56 states only the upper limit;
 below about 0.26 the cloudiness factor (1.35 Rs/Rso - 0.35) turns negative. The 0.3 floor is from the
 ASCE-EWRI (2005) standardized reference-ET equation, Task Committee final report, eq. 18, p. 20 ("limited to
-0.3 <= Rs/Rso <= 1.0"; citation in CREDITS.md and rules.yaml et0.rs_rso_limits), and matches pyet.
+0.3 <= Rs/Rso <= 1.0"; citation in records/credits.txt and rules.yaml et0.rs_rso_limits), and matches pyet.
 """
 import numpy as np
 

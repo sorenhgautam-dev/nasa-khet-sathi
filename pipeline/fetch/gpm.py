@@ -15,7 +15,7 @@ Coordinated Time"; each cached file's BeginTime/EndTime attributes are kept in t
 Writes data/clean/<field>/gpm.parquet (date, rain_mm in the field's cell, rain_box_mean_mm, product) and
 the card.
 
-Partial failures never pass quietly (REVIEW_NOTES M2): every day without a value is counted by reason
+Partial failures never pass quietly (review notes M2): every day without a value is counted by reason
 (download failed, no granule in CMR, not cached, or a real _FillValue in the field's cell), and `main`
 exits non-zero listing every day that has no file.
 """
@@ -252,7 +252,7 @@ def build(field, data_dir, start, end, last_final, cmr_products=None, failures=N
 
 
 def build_from_cache(field, data_dir=REPO / "data", start="2001-01-01", end="2025-12-31"):
-    """REVIEW_NOTES M2: gpm.parquet and the card from the cached daily files alone (no CMR search). The
+    """Review notes M2: gpm.parquet and the card from the cached daily files alone (no CMR search). The
     product comes from the cache folder; the last Final day is the last cached Final file."""
     raw = Path(data_dir) / "raw" / "gpm" / field["id"]
     finals = sorted(pd.Timestamp(f.stem) for f in (raw / "final").glob("*.nc4"))

@@ -4,8 +4,8 @@ texts the pipeline writes into site/data (How we know, monsoon words). Plain zip
 
 Write:  .venv/bin/python -m pipeline.words.review_sheet
 Apply:  .venv/bin/python -m pipeline.words.review_sheet --apply <filled.xlsx> --name "<reviewer>" --date YYYY-MM-DD
-then rebuild words.json, PREVIEW.md and the exports. A correction must keep every {placeholder}; texts made in code
-(ids starting "site/") are listed for the integrator to change by hand."""
+then rebuild words.json and the exports. A correction must keep every {placeholder}; texts made in code
+(ids starting "site/") are listed, to be changed by hand."""
 import argparse
 import json
 import re

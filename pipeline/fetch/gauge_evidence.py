@@ -1,10 +1,10 @@
-"""The gauge evidence behind the 2017 rain break, made reproducible (VALIDATION 3.9b; REVIEW_2 M6, 2026-11-13).
+"""The gauge evidence behind the 2017 rain break, made reproducible (VALIDATION 3.9b; review 2 M6, 2026-11-13).
 
     .venv/bin/python -m pipeline.fetch.gauge_evidence --field demo               # fetch what is missing, then build
     .venv/bin/python -m pipeline.fetch.gauge_evidence --field demo --from-cache  # build from the cached files only
 
-Until this module the numbers in rules.yaml gpm_series.break_evidence (and on the site's method page) had been read
-by hand by a research sub-agent. Two public sources, CHECKS ONLY (never the twin's rain):
+Until this module the numbers in rules.yaml gpm_series.break_evidence (and on the site's method page) had no
+script behind them. Two public sources, CHECKS ONLY (never the twin's rain):
 
 1. GPM_3IMERGM V07 (monthly IMERG Final), `gaugeRelativeWeighting` (percent: the weight the gauge analysis has in
    the final estimate) and `precipitation` (mm/hr) for the 3 x 3 cells of 0.1 deg around the field's cell: OPeNDAP

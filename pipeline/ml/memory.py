@@ -1,4 +1,4 @@
-"""Field memory (CLAUDE.md "Field memory", build step 7b; rules.yaml field_memory). Pure functions.
+"""Field memory (project notes, "Field memory", build step 7b; rules.yaml field_memory). Pure functions.
 
 Question: does a small learned correction, fed with the twin's own stress and a few weather numbers, predict what
 the satellite saw (each season's peak greenness, as a difference from that season's usual peak) better than the

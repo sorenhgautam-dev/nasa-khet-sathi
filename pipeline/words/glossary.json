@@ -1,5 +1,5 @@
 {
- "_about": "Science words live only here (CLAUDE.md 'Site rules'). One plain sentence per term. Every term and every alias in aliases_en, every Nepali word in ne_block, and every word in never_on_screens is banned from the screens, tabs, tips and crop explainers (tests/test_words.py). 'basis' says where the meaning comes from. Every Nepali text was drafted by SI (Claude) on 2026-11-12 and needs native-speaker review before export; each node carries ne_review until a reviewer replaces it with their name and date.",
+ "_about": "Science words live only here (project notes, 'Site rules'). One plain sentence per term. Every term and every alias in aliases_en, every Nepali word in ne_block, and every word in never_on_screens is banned from the screens, tabs, tips and crop explainers (tests/test_words.py). 'basis' says where the meaning comes from. Every Nepali text is a computer draft of 2026-11-12 and needs native-speaker review before export; each node carries ne_review until a reviewer replaces it with their name and date.",
  "terms": [
   {
    "id": "evapotranspiration",
@@ -48,7 +48,7 @@
    "ne_block": [
     "असामान्यता"
    ],
-   "basis": "Standard meaning: the difference from the usual (long-term average) value for the same time of year; the diary's soil words are terciles of 2001-2025 (CLAUDE.md 'Monthly calendar')"
+   "basis": "Standard meaning: the difference from the usual (long-term average) value for the same time of year; the diary's soil words are terciles of 2001-2025 (project notes, 'Monthly calendar')"
   },
   {
    "id": "ndvi",
@@ -88,7 +88,7 @@
    },
    "aliases_en": [],
    "ne_block": [],
-   "basis": "CLAUDE.md 'Frost': a frost night is Tmin below 0 C, risk band 0 to 2 C. Shown as bands, never as a count (rules.yaml cold_nights.frost_display_note)"
+   "basis": "Project notes, 'Frost': a frost night is Tmin below 0 C, risk band 0 to 2 C. Shown as bands, never as a count (rules.yaml cold_nights.frost_display_note)"
   },
   {
    "id": "water_balance",
@@ -110,7 +110,7 @@
    "ne_block": [
     "जल सन्तुलन"
    ],
-   "basis": "FAO-56 Chapter 8 root-zone water balance (CLAUDE.md 'Soil-water bucket')"
+   "basis": "FAO-56 Chapter 8 root-zone water balance (project notes, 'Soil-water bucket')"
   },
   {
    "id": "monsoon_onset",
@@ -130,7 +130,7 @@
    "ne_block": [
     "सुरुवात"
    ],
-   "basis": "CLAUDE.md 'Monsoon onset': from 15 May, the first run of at least 2 wet days totalling 10 mm within 5 days, not followed by a 10-day dry spell in the next 20 days"
+   "basis": "Project notes, 'Monsoon onset': from 15 May, the first run of at least 2 wet days totalling 10 mm within 5 days, not followed by a 10-day dry spell in the next 20 days"
   },
   {
    "id": "bare_days",
@@ -148,7 +148,7 @@
     "fallow"
    ],
    "ne_block": [],
-   "basis": "CLAUDE.md 'Bare days': interpolated NDVI below the rules.yaml threshold (start 0.25, to be tuned)"
+   "basis": "Project notes, 'Bare days': interpolated NDVI below the rules.yaml threshold (start 0.25, to be tuned)"
   },
   {
    "id": "crop_rotation",
@@ -253,7 +253,7 @@
    "ne_block": [
     "फ्युजन"
    ],
-   "basis": "CLAUDE.md 'Probe fusion' (scalar Kalman update) and decision A (station correction of POWER temperature)"
+   "basis": "Project notes, 'Probe fusion' (scalar Kalman update) and decision A (station correction of POWER temperature)"
   },
   {
    "id": "model_based",
@@ -300,7 +300,7 @@
    "ne_block": [
     "ट्विन"
    ],
-   "basis": "CLAUDE.md 'What this repo is'"
+   "basis": "Project notes, 'What this repo is'"
   },
   {
    "id": "relative_harvest",
@@ -327,7 +327,7 @@
    "ne_block": [
     "प्रतिशत"
    ],
-   "basis": "CLAUDE.md 'Yield as a percentage of potential' (FAO-33) and golden rule 11"
+   "basis": "Project notes, 'Yield as a percentage of potential' (FAO-33) and golden rule 11"
   },
   {
    "id": "water_stress",
@@ -350,7 +350,7 @@
    "ne_block": [
     "तनाव"
    ],
-   "basis": "CLAUDE.md: a dry day is a day with Ks < 1 during a crop season (FAO-56 eq. 84)"
+   "basis": "Project notes: a dry day is a day with Ks < 1 during a crop season (FAO-56 eq. 84)"
   },
   {
    "id": "irrigation",
@@ -433,7 +433,7 @@
     "प्रोब",
     "सेन्सर"
    ],
-   "basis": "CLAUDE.md 'Probe bridge'"
+   "basis": "Project notes, 'Probe bridge'"
   },
   {
    "id": "uncertainty",
@@ -457,7 +457,7 @@
    "ne_block": [
     "अनिश्चित"
    ],
-   "basis": "CLAUDE.md: 'sure' (0 to 1) from the probe fusion; projections are ranges (golden rule 11)"
+   "basis": "Project notes: 'sure' (0 to 1) from the probe fusion; projections are ranges (golden rule 11)"
   },
   {
    "id": "regional_water_storage",
@@ -506,7 +506,7 @@
     "भू-क्षय",
     "कटान"
    ],
-   "basis": "CLAUDE.md 'Erosion (RUSLE)'"
+   "basis": "Project notes, 'Erosion (RUSLE)'"
   },
   {
    "id": "runoff",
@@ -528,7 +528,7 @@
    "ne_block": [
     "सतही बहाव"
    ],
-   "basis": "CLAUDE.md 'Runoff (SCS curve number)'"
+   "basis": "Project notes, 'Runoff (SCS curve number)'"
   },
   {
    "id": "nitrogen_fixing_crop",
@@ -617,7 +617,7 @@
     "pathogen"
    ],
    "ne_block": [],
-   "basis": "CLAUDE.md 'Score': pest-cycle breaks (no same crop family back to back); FAO Conservation Agriculture, 'Species diversification' (crop rotation prevents carry-over of crop-specific pests and diseases)"
+   "basis": "Project notes, 'Score': pest-cycle breaks (no same crop family back to back); FAO Conservation Agriculture, 'Species diversification' (crop rotation prevents carry-over of crop-specific pests and diseases)"
   },
   {
    "id": "organic_matter",
@@ -659,7 +659,7 @@
     "heat wave"
    ],
    "ne_block": [],
-   "basis": "CLAUDE.md 'Trends': hot days are above the local 90th percentile of Tmax"
+   "basis": "Project notes, 'Trends': hot days are above the local 90th percentile of Tmax"
   },
   {
    "id": "resolution",
@@ -707,7 +707,7 @@
     "प्रक्षेपण",
     "जलवायु"
    ],
-   "basis": "CLAUDE.md 'Future': NEX-GDDP-CMIP6 delta change, SSP2-4.5 and SSP5-8.5, reported as a range"
+   "basis": "Project notes, 'Future': NEX-GDDP-CMIP6 delta change, SSP2-4.5 and SSP5-8.5, reported as a range"
   },
   {
    "id": "kalman_update",
@@ -725,7 +725,7 @@
    "ne_block": [
     "कालमान"
    ],
-   "basis": "CLAUDE.md 'Probe fusion' (scalar Kalman update; pipeline/twin/kalman.py, rules.yaml probe.kalman): before = the twin alone, after = the twin with the soil stick's reading; sure = 1 - sqrt(P / P0)"
+   "basis": "Project notes, 'Probe fusion' (scalar Kalman update; pipeline/twin/kalman.py, rules.yaml probe.kalman): before = the twin alone, after = the twin with the soil stick's reading; sure = 1 - sqrt(P / P0)"
   }
  ],
  "never_on_screens": {

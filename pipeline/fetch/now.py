@@ -7,7 +7,7 @@ NASA POWER daily (community AG; GEOS-IT meteorology, FLASHFlux solar for the lat
 IMERG Late has rain (`as_of`). Nothing after it is filled or guessed. Those days are built EXACTLY as
 pipeline/fetch/weather.py builds weather.parquet: Kathmandu-valley offsets and frost quantile mapping fitted on the same
 history, rain merge (decision D: POWER fills only days IMERG lacks, capped), the GPM break correction with the factors
-fitted on IMERG Final months applied to the Late days (owner's answer 7 to REVIEW_2; rules.yaml gpm_series), ET0 with
+fitted on IMERG Final months applied to the Late days (owner's answer 7 to review 2; rules.yaml gpm_series), ET0 with
 the vapour pressure held from POWER. weather.py's build() writes weather.parquet, so it cannot be called here: the same
 steps are rebuilt from the same imported pieces, and the whole 2001-2025 history is rebuilt with them and must equal
 weather.parquet (reproduction()) before any new day is written.
@@ -286,7 +286,7 @@ def build(field, data_dir=REPO / "data", rules=None, workers=4, from_cache=False
     rb = info["rain_break"] or {}
     src["rain_mm"] = (f"GPM IMERG Late V07 daily ({', '.join(ginfo['versions'])}), satellite-based, the field's 0.1 deg cell, "
                       f"UTC days; scaled month by month with the factors fitted on IMERG Final months, 2001-2016 level over "
-                      f"{rb.get('from', '?')} onwards (owner's answer 7 to REVIEW_2; rules.yaml gpm_series); days IMERG lacks "
+                      f"{rb.get('from', '?')} onwards (owner's answer 7 to review 2; rules.yaml gpm_series); days IMERG lacks "
                       f"filled from {wx.POWER_SRC}, PRECTOTCORR, flagged ({n_filled} day(s))")
     if rb.get("gauge_calibration", {}).get("applied"):
         src["rain_mm"] += "; then times two factors fitted on four DHM gauges (rules.yaml gpm_series.gauge_calibration)"

@@ -34,7 +34,7 @@ def test_v002_fills_only_overpasses_that_v003_lacks():
     assert cw.missing_from(v3, v2) == ["ECOv002_L2T_LSTE_00400_001_45RUL_20180801T090000_0712_01"]
 
 
-# --- L6 (REVIEW_NOTES): a boundless read must never invent "clear" (0) pixels outside the granule ------------
+# --- L6 (review notes): a boundless read must never invent "clear" (0) pixels outside the granule ------------
 import json
 
 import numpy as np
@@ -86,7 +86,7 @@ def test_hls_tags_tell_whether_a_cached_window_left_its_granule():
     assert cw.outside_pixels_from_tags(inside, (336, 338), {}) is None               # extent not in the tags
 
 
-# --- L7 (REVIEW_NOTES): a data card per set from the cached files only ---------------------------------------
+# --- L7 (review notes): a data card per set from the cached files only ---------------------------------------
 
 FIELD = {"id": "t", "lat": 27.690767, "lon": 85.441792,
          "polygon": [[85.441487, 27.690497], [85.442097, 27.690497], [85.442097, 27.691037], [85.441487, 27.691037]]}

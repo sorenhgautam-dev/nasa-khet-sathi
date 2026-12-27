@@ -1,4 +1,4 @@
-"""Rotation guess from the detected seasons (CLAUDE.md "Seasons and rotation guess", build step 6c). Pure functions.
+"""Rotation guess from the detected seasons (project notes, "Seasons and rotation guess", build step 6c). Pure functions.
 
 NDVI shows green cover, not which crop. The guess compares each detected season's timing with each crop's calendar
 in config/crops.json and the farmer confirms it on screen. For a crop window (sowing sow..sow_end, harvest

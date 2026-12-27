@@ -31,7 +31,7 @@
   },
   "ne_review": {
    "const": "needs native-speaker review",
-   "description": "every Nepali text in this file is an SI draft"
+   "description": "every Nepali text in this file is a computer draft"
   },
   "made_by": {
    "type": "string",

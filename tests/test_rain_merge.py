@@ -44,7 +44,7 @@ def test_a_gap_with_no_fallback_stays_missing():
     assert out.set_index("date").loc[pd.Timestamp("2010-05-01"), "rain_source"] == "missing"
 
 
-# REVIEW_NOTES M2 (2026-11-12): rules.yaml power_rain.max_filled_fraction_per_year (0.05). A partly failed GPM
+# Review notes M2 (2026-11-12): rules.yaml power_rain.max_filled_fraction_per_year (0.05). A partly failed GPM
 # download must not turn into POWER rain unnoticed: the weather table fails loudly above the cap.
 
 from pipeline.twin.inputs import fill_by_year, fill_cap_breaches  # noqa: E402

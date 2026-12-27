@@ -175,34 +175,34 @@ def test_a_third_rain_version_is_kept_beside_the_dhm_one():
     assert out[0]["untuned_rain"]["dry_days"] == 74 and out[0]["harvest"] == 70
 
 
-def test_stated_choices_list_claudes_choices_with_their_approval():
+def test_stated_choices_list_our_own_choices_with_their_approval():
     from pipeline.export.build_field_json import stated_choices
-    rules = {"a": {"x": {"value": 1, "source": "Claude's choice, owner-approved 2026-11-13: why"}},
+    rules = {"a": {"x": {"value": 1, "source": "Project choice, owner-approved 2026-11-13: why"}},
              "b": {"value": 2, "source": "FAO-56 Table 12"},
-             "c": {"value": 3, "source": "Claude's reading. Put to the owner"}}
+             "c": {"value": 3, "source": "Project reading. Put to the owner"}}
     out = stated_choices(rules)
-    assert [(c["id"], c["status"]) for c in out] == [("a.x", "Claude's choice, owner-approved 2026-11-13"),
-                                                     ("c", "Claude's choice, put to the owner")]
+    assert [(c["id"], c["status"]) for c in out] == [("a.x", "Project choice, owner-approved 2026-11-13"),
+                                                     ("c", "Project choice, put to the owner")]
 
 
 def test_stated_choices_read_an_approval_however_it_is_capitalised():
-    """REVIEW_2 M7: sources that begin 'Owner-approved 2026-11-13 ...' were exported as plain 'Claude's choice'."""
+    """Review 2 M7: sources that begin 'Owner-approved 2026-11-13 ...' were exported as plain 'Project choice'."""
     from pipeline.export.build_field_json import stated_choices
-    rules = {"a": {"value": 1, "source": "Owner-approved 2026-11-13 (batch). Claude's choice: stop at 30 September"},
-             "b": {"value": 2, "source": "Owner-approved 2026-11-12 (proposed by Claude: 200 days)"}}
+    rules = {"a": {"value": 1, "source": "Owner-approved 2026-11-13 (batch). Project choice: stop at 30 September"},
+             "b": {"value": 2, "source": "Owner-approved 2026-11-12 (proposed: 200 days)"}}
     assert [(c["id"], c["status"]) for c in stated_choices(rules)] == [
-        ("a", "Claude's choice, owner-approved 2026-11-13"), ("b", "Claude's choice, owner-approved 2026-11-12")]
+        ("a", "Project choice, owner-approved 2026-11-13"), ("b", "Project choice, owner-approved 2026-11-12")]
 
 
-def test_stated_choices_list_a_rule_added_by_claude_and_still_with_the_owner():
-    """REVIEW_2 M7: the one rule changed after its first run (plans.third_plan_rule) was missing from the list."""
+def test_stated_choices_list_a_rule_added_later_and_still_with_the_owner():
+    """Review 2 M7: the one rule changed after its first run (plans.third_plan_rule) was missing from the list."""
     from pipeline.export.build_field_json import stated_choices
     rules = {"plans": {"third_plan_rule": {"value": "x", "source": "Owner, decision 5: option A. The fallback is "
-                                           "Claude's, fixed before the run. 'Other crops' was added by Claude AFTER "
+                                           "the project's, fixed before the run. 'Other crops' was added AFTER "
                                            "the first run. Put to the owner"}},
-             "other": {"value": 1, "source": "Replaces Claude's unsourced 0.2; NASA MCD12Q2 User Guide sec. 2.2"}}
+             "other": {"value": 1, "source": "Replaces our unsourced 0.2; NASA MCD12Q2 User Guide sec. 2.2"}}
     assert [(c["id"], c["status"]) for c in stated_choices(rules)] == [
-        ("plans.third_plan_rule", "Claude's choice, put to the owner")]
+        ("plans.third_plan_rule", "Project choice, put to the owner")]
 
 
 def test_the_real_rules_list_the_third_plan_rule_and_no_approved_choice_as_unapproved():
@@ -214,7 +214,7 @@ def test_the_real_rules_list_the_third_plan_rule_and_no_approved_choice_as_unapp
     out = {c["id"]: c for c in stated_choices(rules)}
     assert "plans.third_plan_rule" in out
     for c in out.values():
-        if c["status"] == "Claude's choice":
+        if c["status"] == "Project choice":
             assert not re.search(r"(?i)owner-approved \d{4}-\d{2}-\d{2}", c["choice"]), c["id"]
 
 
@@ -227,7 +227,7 @@ def test_the_sources_label_model_based_data_and_hold_no_mock_row():
 
 
 def test_blocks_that_are_not_computed_yet_are_named_and_emptied():
-    """Owner's answer 2 to REVIEW_2 (2026-11-13): a `mock` list, neutral sections that tile the real field, no 2040
+    """Owner's answer 2 to review 2 (2026-11-13): a `mock` list, neutral sections that tile the real field, no 2040
     numbers; the field's name comes from its config, without '(MOCK data)'."""
     field = {"name": "Sample field (PLACEHOLDER)", "lat": 27.690767, "lon": 85.441792,
              "polygon": [[85.441487, 27.690497], [85.442097, 27.690497], [85.442097, 27.691037], [85.441487, 27.691037]]}
@@ -241,7 +241,7 @@ def test_blocks_that_are_not_computed_yet_are_named_and_emptied():
 
 
 def test_the_sources_say_what_each_dataset_is_really_used_for():
-    """REVIEW_2 M5, M6: MODIS changes no number shown; the twin reads only the soil's two water contents, from a cell
+    """Review 2 M5, M6: MODIS changes no number shown; the twin reads only the soil's two water contents, from a cell
     that is not the field's own."""
     from pipeline.export.build_field_json import sources_block
     s = {x["name"]: x for x in sources_block(soil_distance_m=859.3)}
@@ -268,7 +268,7 @@ def test_the_exported_demo_file_has_three_rice_plans_and_ranges_where_the_rain_f
     assert d["method"]["rain_correction"]["from"] == "2017-01-01"
 
 
-# --- owner's answer 9 to REVIEW_2 (2026-11-13): one weather event per year, with the season of a one-season drought ---
+# --- owner's answer 9 to review 2 (2026-11-13): one weather event per year, with the season of a one-season drought ---
 
 def test_a_drought_year_carries_the_season_it_comes_from():
     r = _replay()
@@ -293,7 +293,7 @@ def test_the_uncorrected_run_keeps_its_own_event_season():
 
 
 def test_the_exported_demo_file_holds_the_current_plan_for_both_winter_crops():
-    """Owner's answer 6 to REVIEW_2 (2026-11-13): the site switches between saved results when the farmer answers."""
+    """Owner's answer 6 to review 2 (2026-11-13): the site switches between saved results when the farmer answers."""
     import json
     from pathlib import Path
     d = json.loads((Path(__file__).resolve().parents[1] / "site" / "data" / "fields" / "demo.json").read_text())
@@ -335,7 +335,7 @@ def test_field_memory_that_wins_says_it_is_used():
 
 
 def test_the_soil_source_shows_the_neighbourhood_range():
-    """Owner's answer 10 to REVIEW_2 (2026-11-13)."""
+    """Owner's answer 10 to review 2 (2026-11-13)."""
     from pipeline.export.build_field_json import sources_block
     around = {"radius_m": 2000, "depth_m": 1.0, "cells": 56, "used_mm": 149.3, "min_mm": 149.3, "median_mm": 171.5, "max_mm": 186.8}
     soil = {x["name"]: x for x in sources_block(soil_distance_m=859.3, soil_around=around)}["ISRIC SoilGrids"]["product"]

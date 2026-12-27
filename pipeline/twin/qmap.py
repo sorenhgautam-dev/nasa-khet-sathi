@@ -5,9 +5,9 @@ A single monthly offset moves every night by the same amount, so it over-correct
 it sits in POWER's distribution for that month. Fit per month, or per season (Dec-Feb, Mar-May, Jun-Sep,
 Oct-Nov) when a month has too few shared days; beyond the fitted range the end-quantile difference is
 kept (constant extrapolation). Method: empirical quantile mapping as in Gudmundsson et al. (2012) and
-Themessl et al. (2011) (citations in CREDITS.md). Compared with the monthly offset on held-out years by
+Themessl et al. (2011) (citations in records/credits.txt). Compared with the monthly offset on held-out years by
 three numbers (mean absolute error, each January's coldest night, nights below 2 C) and the result is
-reported (VALIDATION.md 3.14), but the comparison does not choose the method. Owner, step-4 review item 1
+reported (VALIDATION 3.14), but the comparison does not choose the method. Owner, step-4 review item 1
 (2026-11-12): quantile mapping is used for frost only (`tmin_frost_c`) whatever the comparison says, and
 the monthly offset stays for the twin's temperatures and ET0 (`tmin_c`). On the demo's held-out years
 quantile mapping is worse on mean absolute error and better on the other two. Months with no model (too few
@@ -80,7 +80,7 @@ def _flat(s):
 
 
 def compare_cold_night_methods(power, station, col, seasons, min_days_per_year, min_days, n_quantiles, frost_c):
-    """Held-out comparison of quantile mapping with the monthly offset (VALIDATION.md 3.14). Owner, step-4
+    """Held-out comparison of quantile mapping with the monthly offset (VALIDATION 3.14). Owner, step-4
     review item 1 (2026-11-12): the offset serves the twin's temperatures and ET0, quantile mapping serves
     frost, whatever this comparison says; it is reported, not used to switch methods. The returned
     models are refitted on all qualifying years."""

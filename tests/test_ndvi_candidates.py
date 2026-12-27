@@ -76,7 +76,7 @@ def test_the_winter_rise_after_the_rice_harvest_is_reported():
 
 
 def test_the_chosen_field_is_never_labelled_rejected_and_earlier_squares_come_from_the_config():
-    """REVIEW_NOTES H3: the plot used to call whatever demo.yaml holds the 'rejected' construction plot."""
+    """Review notes H3: the plot used to call whatever demo.yaml holds the 'rejected' construction plot."""
     from pipeline.fetch.worldcover import square_polygon
     field = {"lat": 27.690767, "lon": 85.441792, "polygon": square_polygon(27.690767, 85.441792, 60),
              "earlier_placeholders": [

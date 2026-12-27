@@ -234,7 +234,7 @@
     var co = F.current_options, id = winterId(F, S.winter); if (!id) return null;
     return co.options.filter(function (o) { return o.id === id; })[0] || null;
   }
-  // the three plans with the farmer's winter-crop answer applied (CONTRACT_CHANGES, current_options)
+  // the three plans with the farmer's winter-crop answer applied (current_options)
   function effPlans(F) {
     var co = F.current_options, opt = co && swapId(F, S.winter) ? curOption(F) : null;
     return F.plans.map(function (p) {
@@ -1606,7 +1606,7 @@
   }
   // the closing note, one line (B1, B3): a first sentence if any, then "You know your land best. Talk to a farm advisor ..."
   function noteBox(first) { return h('p', { class: 'note' }, first ? [first, ' '] : null, T('your_plan.know_best'), ' ', T('your_plan.advisor')); }
-  // pea and cabbage after rice (owner, 2026-11-15 night): named only, never scored: the twin has not run them (docs/NEXT_STEPS.md 10)
+  // pea and cabbage after rice (owner, 2026-11-15 night): named only, never scored: the twin has not run them
   function moreCrops() { return inNepal() ? h('p', { class: 'note' }, svg(I('sprout', 16)), ' ', T('farm.more_crops')) : null; }
   // "Fertilizer and sprays" (owner, 2026-11-15 night; rules.yaml food_and_sprays): no rate (none could be confirmed), the
   // fertiliser-saver note with its own label, three spray lines without product names or doses, and the office's link

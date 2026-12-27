@@ -1,4 +1,4 @@
-"""Plan generation (CLAUDE.md "Plans" step 1, build step 7): every sequence of crop seasons that fits the year
+"""Plan generation (project notes, "Plans" step 1, build step 7): every sequence of crop seasons that fits the year
 without overlapping. Worked examples for pipeline/plans/generate.py."""
 import pandas as pd
 import pytest

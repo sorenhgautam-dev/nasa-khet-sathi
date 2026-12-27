@@ -1,4 +1,4 @@
-"""The gauge evidence behind the 2017 rain break (REVIEW_2 M6, 2026-11-13): pipeline/fetch/gauge_evidence.py.
+"""The gauge evidence behind the 2017 rain break (review 2 M6, 2026-11-13): pipeline/fetch/gauge_evidence.py.
 Worked examples for the pure parts: grid indices and the summary that rules.yaml gpm_series.break_evidence quotes."""
 import numpy as np
 import pandas as pd

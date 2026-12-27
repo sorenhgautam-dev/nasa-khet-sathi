@@ -1,4 +1,4 @@
-"""Build step 6c (CLAUDE.md "Field diary"): groundwater trend, trends, monthly calendar and rotation guess.
+"""Build step 6c (project notes, "Field diary"): groundwater trend, trends, monthly calendar and rotation guess.
 Worked examples for pipeline/diary/groundwater.py, trends.py, months.py and guess.py."""
 import numpy as np
 import pandas as pd
@@ -103,13 +103,13 @@ def test_hot_days_exceed_the_calendar_day_90th_percentile():
 # ---------- monthly calendar ----------
 
 def test_pinned_onset_years_count_from_each_years_own_search_start():
-    """REVIEW_2 M10: 17 May is day 138 in a leap year and 137 otherwise; both are 2 days after 15 May."""
+    """Review 2 M10: 17 May is day 138 in a leap year and 137 otherwise; both are 2 days after 15 May."""
     doy = {2007: 154, 2008: 138, 2009: 137, 2010: 135, 2011: 138, 2012: None}     # 2011: 18 May, not pinned
     assert tr.pinned_years(doy, "05-15", within_days=2) == 3
 
 
 def test_a_trend_is_also_given_without_the_years_named_as_faulty():
-    """REVIEW_2 H8: POWER's 2001-2003 are far too hot, so the hot-day trend is shown without them as well."""
+    """Review 2 H8: POWER's 2001-2003 are far too hot, so the hot-day trend is shown without them as well."""
     counts = [96, 139, 113, 21, 34, 34, 8, 5, 60, 66, 8, 50, 14, 14, 21, 37, 54, 26, 33, 12, 20, 10, 24, 25, 7]        # the demo field's hot days, 2001-2025 (data/checks/demo/diary.json, 2026-11-13)
     vals = dict(zip(range(2001, 2026), counts))
     full = tr.mk_sen(vals, 0.05)
@@ -142,7 +142,7 @@ def test_frost_band_per_year_month_and_per_calendar_month():
 
 
 def test_cover_sure_is_the_share_of_days_on_which_two_methods_give_the_same_label():
-    """rules.yaml season_detection.cover_sure (owner's priorities, 2026-11-13): the SI season detective as a 'less sure'
+    """rules.yaml season_detection.cover_sure (owner's priorities, 2026-11-13): the season detective as a 'less sure'
     signal. January: the two methods agree on 31 of 31 days; February: on 14 of 28."""
     idx = pd.date_range("2021-01-01", "2021-02-28")
     a = pd.Series("growing", index=idx)

@@ -71,7 +71,7 @@ def test_rain_beyond_field_capacity_becomes_deep_percolation():
     assert out["dr_mm"] == 0.0 and out["dp_mm"] == pytest.approx(16.0) and out["eta_mm"] == pytest.approx(4.0)
 
 
-# --- SCS curve number runoff (CLAUDE.md) ---
+# --- SCS curve number runoff (project notes) ---
 def test_runoff_is_zero_below_initial_abstraction():
     s = 25400 / 80 - 254
     assert runoff.scs_runoff_mm(0.2 * s - 0.1, 80) == 0.0
@@ -102,7 +102,7 @@ def test_harvest_pct_needs_a_known_ky():
 
 
 def test_only_a_null_ky_gives_no_harvest_number_and_the_assumed_ky_does():
-    """REVIEW_NOTES L3: crops with no published Ky carry the owner-assumed 1.0 and get a number; only ky null
+    """Review notes L3: crops with no published Ky carry the owner-assumed 1.0 and get a number; only ky null
     gets none. The text must say so, and must declare that the 0..100 clamp runs FAO-33 past its derived range."""
     with pytest.raises(ValueError) as e:
         yield_.harvest_pct(80.0, 100.0, None)
@@ -205,7 +205,7 @@ def test_sow_date_for_a_window_crossing_the_new_year():
 
 
 def test_irrigation_refills_at_the_start_of_the_day_so_the_crop_is_not_stressed():
-    """CLAUDE.md: refill when Dr > RAW. The refill happens before the day's water use, so Ks stays 1."""
+    """Project notes: refill when Dr > RAW. The refill happens before the day's water use, so Ks stays 1."""
     df = pd.DataFrame({"rain_mm": [0.0] * 40, "et0_mm": [5.0] * 40, "kc": [1.0] * 40})
     out = sw.run_bucket(df, taw_mm=100.0, p_table=0.5, cn=83, dr0_mm=0.0, irrigate=True)
     assert (out["ks"] == 1.0).all() and not out["dry_day"].any()

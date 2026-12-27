@@ -5,7 +5,7 @@
    network. The copy is named VERSION; a new version replaces the old one. If the list cannot be saved, the worker
    removes itself and the app works as it did before. scripts/build_offline.py writes the block below. */
 // BEGIN LIST (scripts/build_offline.py writes this block)
-const VERSION = 'ks-8799a7e-1b805fae99';
+const VERSION = 'ks-8799a7e-1fdc89ae0b';
 const FIRST_VISIT = [
  "css/app.css",
  "data/area/demo.json",
@@ -122,7 +122,7 @@ const FIRST_VISIT = [
 const NEVER = ["data/live.json", "data/demo.json", "data/probe_log.json"];
 // END LIST
 const LOCAL = /^(localhost|127\.\d+\.\d+\.\d+|10\.\d+\.\d+\.\d+|192\.168\.\d+\.\d+|172\.(1[6-9]|2\d|3[01])\.\d+\.\d+|.+\.local|\[::1\])$/i;
-const BASE = new URL('./', self.location).href;   // the site's folder: the address's root, or /data-test-game/
+const BASE = new URL('./', self.location).href;   // the site's folder: the address's root, or a folder of it
 
 self.addEventListener('install', function (e) {
   if (LOCAL.test(self.location.hostname)) { e.waitUntil(self.registration.unregister()); return; }

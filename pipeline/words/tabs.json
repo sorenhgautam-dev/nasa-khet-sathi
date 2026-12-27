@@ -1,5 +1,5 @@
 {
- "_about": "Five-tab templates (CLAUDE.md 'Plans' step 5: why, evidence, benefits, unknown, check). For each plan the pipeline keeps every line whose 'when' conditions all hold ('always' always holds), fills the {placeholders}, and joins them; if none holds, the 'fallback' line is used, so no tab is empty. A line with 'repeat': 'sources' is written once per entry of sources[]. 'basis' points at the cited claim behind a line. Tips (CLAUDE.md 'Plans' step 6) are one string each. Every Nepali text was drafted by SI (Claude) on 2026-11-12 and needs native-speaker review before export; each node carries ne_review until a reviewer replaces it with their name and date. 'method_page' holds the method page's plain-word notes (owner's decision 1, 2026-11-13: explain the rain fix there in plain words), filled the same way.",
+ "_about": "Five-tab templates (project notes, 'Plans' step 5: why, evidence, benefits, unknown, check). For each plan the pipeline keeps every line whose 'when' conditions all hold ('always' always holds), fills the {placeholders}, and joins them; if none holds, the 'fallback' line is used, so no tab is empty. A line with 'repeat': 'sources' is written once per entry of sources[]. 'basis' points at the cited claim behind a line. Tips (project notes, 'Plans' step 6) are one string each. Every Nepali text is a computer draft of 2026-11-12 and needs native-speaker review before export; each node carries ne_review until a reviewer replaces it with their name and date. 'method_page' holds the method page's plain-word notes (owner's decision 1, 2026-11-13: explain the rain fix there in plain words), filled the same way.",
  "tabs": {
   "why": [
    {
@@ -299,7 +299,7 @@
     "en": "Nearby parts share one soil map.",
     "ne": "नजिकका भागहरूको माटोको नक्सा एउटै छ।",
     "ne_review": "needs native-speaker review",
-    "basis": "CLAUDE.md 'Sections': most sections share one 250 m SoilGrids cell"
+    "basis": "Project notes, 'Sections': most sections share one 250 m SoilGrids cell"
    },
    {
     "id": "unk_weather_shared",
@@ -328,7 +328,7 @@
     "en": "Planting dates are typical ones, not yours.",
     "ne": "रोप्ने मिति सामान्य हुन्, तपाईंका होइनन्।",
     "ne_review": "needs native-speaker review",
-    "basis": "METHOD_NOTES.md item 9"
+    "basis": "Method note 9"
    },
    {
     "id": "unk_winter_dates",
@@ -365,7 +365,7 @@
     "en": "We guessed how thirst hurts {assumed_crop}.",
     "ne": "{assumed_crop}मा तिर्खाको असर हाम्रो अनुमान हो।",
     "ne_review": "needs native-speaker review",
-    "basis": "METHOD_NOTES.md item 5; crops.json ky_assumed"
+    "basis": "Method note 5; crops.json ky_assumed"
    },
    {
     "id": "unk_rice",
@@ -375,7 +375,7 @@
     "en": "If you can water, rice stands in water.",
     "ne": "पानी लगाउन सक्नुहुन्छ भने धान पानीमा रहन्छ।",
     "ne_review": "reviewed by Pratik and Vision, 2026-11-14",
-    "basis": "CLAUDE.md 'Rice' as implemented (REVIEW_NOTES H1): only the watered case keeps a pond"
+    "basis": "Project notes, 'Rice' as implemented (review notes H1): only the watered case keeps a pond"
    },
    {
     "id": "unk_rice_dry",
@@ -385,7 +385,7 @@
     "en": "Without water, rice lives on rain alone.",
     "ne": "पानी नभए धान वर्षामा मात्र भर पर्छ।",
     "ne_review": "needs native-speaker review",
-    "basis": "CLAUDE.md 'Rice' as implemented (REVIEW_NOTES H1): rain-fed rice gets no water beyond rain"
+    "basis": "Project notes, 'Rice' as implemented (review notes H1): rain-fed rice gets no water beyond rain"
    },
    {
     "id": "unk_water",
@@ -405,7 +405,7 @@
     "en": "Our rain numbers come from space.",
     "ne": "हाम्रो वर्षाको नाप अन्तरिक्षबाट आउँछ।",
     "ne_review": "needs native-speaker review",
-    "basis": "Owner, 2026-11-12, rain plan A: GPM stays the twin's rain; say that the airport station records about a third less, and do not treat the station as the truth (GHCN S-flag 'S', synoptic-derived, may under-record; REVIEW_NOTES H2). data/checks/demo/crosscheck_gpm_ghcn_NP000444540.json: GPM +41.2% against the station over 49 complete months (2015-2022), so the station is 29% lower; the 7a992fe8 scaling check gave x0.66 (34% lower) from 2016. Plan B (Friday): the 4 GPM cells and DHM's published Bhaktapur averages"
+    "basis": "Owner, 2026-11-12, rain plan A: GPM stays the twin's rain; say that the airport station records about a third less, and do not treat the station as the truth (GHCN S-flag 'S', synoptic-derived, may under-record; review notes H2). data/checks/demo/crosscheck_gpm_ghcn_NP000444540.json: GPM +41.2% against the station over 49 complete months (2015-2022), so the station is 29% lower; the 7a992fe8 scaling check gave x0.66 (34% lower) from 2016. Plan B (Friday): the 4 GPM cells and DHM's published Bhaktapur averages"
    },
    {
     "id": "unk_rain_airport",
@@ -415,7 +415,7 @@
     "en": "The airport measures about a third less rain.",
     "ne": "विमानस्थलले करिब एक तिहाइ कम वर्षा नाप्छ।",
     "ne_review": "needs native-speaker review",
-    "basis": "Owner, 2026-11-12, rain plan A: GPM stays the twin's rain; say that the airport station records about a third less, and do not treat the station as the truth (GHCN S-flag 'S', synoptic-derived, may under-record; REVIEW_NOTES H2). data/checks/demo/crosscheck_gpm_ghcn_NP000444540.json: GPM +41.2% against the station over 49 complete months (2015-2022), so the station is 29% lower; the 7a992fe8 scaling check gave x0.66 (34% lower) from 2016. Plan B (Friday): the 4 GPM cells and DHM's published Bhaktapur averages"
+    "basis": "Owner, 2026-11-12, rain plan A: GPM stays the twin's rain; say that the airport station records about a third less, and do not treat the station as the truth (GHCN S-flag 'S', synoptic-derived, may under-record; review notes H2). data/checks/demo/crosscheck_gpm_ghcn_NP000444540.json: GPM +41.2% against the station over 49 complete months (2015-2022), so the station is 29% lower; the 7a992fe8 scaling check gave x0.66 (34% lower) from 2016. Plan B (Friday): the 4 GPM cells and DHM's published Bhaktapur averages"
    },
    {
     "id": "unk_rain_airport_miss",
@@ -425,7 +425,7 @@
     "en": "Its record may miss some rain.",
     "ne": "त्यहाँको नापले केही वर्षा छुटाउन सक्छ।",
     "ne_review": "needs native-speaker review",
-    "basis": "Owner, 2026-11-12, rain plan A: GPM stays the twin's rain; say that the airport station records about a third less, and do not treat the station as the truth (GHCN S-flag 'S', synoptic-derived, may under-record; REVIEW_NOTES H2). data/checks/demo/crosscheck_gpm_ghcn_NP000444540.json: GPM +41.2% against the station over 49 complete months (2015-2022), so the station is 29% lower; the 7a992fe8 scaling check gave x0.66 (34% lower) from 2016. Plan B (Friday): the 4 GPM cells and DHM's published Bhaktapur averages"
+    "basis": "Owner, 2026-11-12, rain plan A: GPM stays the twin's rain; say that the airport station records about a third less, and do not treat the station as the truth (GHCN S-flag 'S', synoptic-derived, may under-record; review notes H2). data/checks/demo/crosscheck_gpm_ghcn_NP000444540.json: GPM +41.2% against the station over 49 complete months (2015-2022), so the station is 29% lower; the 7a992fe8 scaling check gave x0.66 (34% lower) from 2016. Plan B (Friday): the 4 GPM cells and DHM's published Bhaktapur averages"
    },
    {
     "id": "unk_rain_which",
@@ -435,7 +435,7 @@
     "en": "We don't know which matches your field.",
     "ne": "कुन तपाईंको खेतसँग मिल्छ, थाहा छैन।",
     "ne_review": "needs native-speaker review",
-    "basis": "Owner, 2026-11-12, rain plan A: GPM stays the twin's rain; say that the airport station records about a third less, and do not treat the station as the truth (GHCN S-flag 'S', synoptic-derived, may under-record; REVIEW_NOTES H2). data/checks/demo/crosscheck_gpm_ghcn_NP000444540.json: GPM +41.2% against the station over 49 complete months (2015-2022), so the station is 29% lower; the 7a992fe8 scaling check gave x0.66 (34% lower) from 2016. Plan B (Friday): the 4 GPM cells and DHM's published Bhaktapur averages"
+    "basis": "Owner, 2026-11-12, rain plan A: GPM stays the twin's rain; say that the airport station records about a third less, and do not treat the station as the truth (GHCN S-flag 'S', synoptic-derived, may under-record; review notes H2). data/checks/demo/crosscheck_gpm_ghcn_NP000444540.json: GPM +41.2% against the station over 49 complete months (2015-2022), so the station is 29% lower; the 7a992fe8 scaling check gave x0.66 (34% lower) from 2016. Plan B (Friday): the 4 GPM cells and DHM's published Bhaktapur averages"
    },
    {
     "id": "unk_gauges",
@@ -582,7 +582,7 @@
     "en": "Ask about dhaincha, grown before rice.",
     "ne": "धानअघि ढैंचा लगाउने बारे सोध्नुहोस्।",
     "ne_review": "needs native-speaker review",
-    "basis": "rules.yaml fertiliser_saver.check_tab; notes/SOURCES_CHECK.md 3: B.H. Adhikary, 'Green-Manuring for Increased Crop Production', NARC Publication Serial No. 0042-2013/14, January 2014, PDF p.5, https://doad.lumbini.gov.np/media/publications/Green_Manuring_booklet.pdf (opened 2026-11-14): 'Dhaincha is a popular green-manuring crop for rice and it is reported that nitrogen gain by green manured Dhaincha is equivalent to 50-100 kg of fertilizer N (Lacsina et al., 1987).' No 'per hectare' in the booklet, so none is added"
+    "basis": "rules.yaml fertiliser_saver.check_tab; source check 3: B.H. Adhikary, 'Green-Manuring for Increased Crop Production', NARC Publication Serial No. 0042-2013/14, January 2014, PDF p.5, https://doad.lumbini.gov.np/media/publications/Green_Manuring_booklet.pdf (opened 2026-11-14): 'Dhaincha is a popular green-manuring crop for rice and it is reported that nitrogen gain by green manured Dhaincha is equivalent to 50-100 kg of fertilizer N (Lacsina et al., 1987).' No 'per hectare' in the booklet, so none is added"
    },
    {
     "id": "chk_dhaincha_narc",
@@ -593,7 +593,7 @@
     "en": "NARC: “a popular green-manuring crop for rice”.",
     "ne": "नार्क: ‘धानका लागि लोकप्रिय हरियो मल बाली’ (अनुवाद)।",
     "ne_review": "needs native-speaker review",
-    "basis": "rules.yaml fertiliser_saver.check_tab; notes/SOURCES_CHECK.md 3: B.H. Adhikary, 'Green-Manuring for Increased Crop Production', NARC Publication Serial No. 0042-2013/14, January 2014, PDF p.5, https://doad.lumbini.gov.np/media/publications/Green_Manuring_booklet.pdf (opened 2026-11-14): 'Dhaincha is a popular green-manuring crop for rice and it is reported that nitrogen gain by green manured Dhaincha is equivalent to 50-100 kg of fertilizer N (Lacsina et al., 1987).' No 'per hectare' in the booklet, so none is added"
+    "basis": "rules.yaml fertiliser_saver.check_tab; source check 3: B.H. Adhikary, 'Green-Manuring for Increased Crop Production', NARC Publication Serial No. 0042-2013/14, January 2014, PDF p.5, https://doad.lumbini.gov.np/media/publications/Green_Manuring_booklet.pdf (opened 2026-11-14): 'Dhaincha is a popular green-manuring crop for rice and it is reported that nitrogen gain by green manured Dhaincha is equivalent to 50-100 kg of fertilizer N (Lacsina et al., 1987).' No 'per hectare' in the booklet, so none is added"
    },
    {
     "id": "chk_dhaincha_gain",
@@ -604,7 +604,7 @@
     "en": "Gain: “equivalent to 50-100 kg of fertilizer N”.",
     "ne": "लाभ: ‘५०–१०० किलो रासायनिक मलको N बराबर’ (अनुवाद)।",
     "ne_review": "needs native-speaker review",
-    "basis": "rules.yaml fertiliser_saver.check_tab; notes/SOURCES_CHECK.md 3: B.H. Adhikary, 'Green-Manuring for Increased Crop Production', NARC Publication Serial No. 0042-2013/14, January 2014, PDF p.5, https://doad.lumbini.gov.np/media/publications/Green_Manuring_booklet.pdf (opened 2026-11-14): 'Dhaincha is a popular green-manuring crop for rice and it is reported that nitrogen gain by green manured Dhaincha is equivalent to 50-100 kg of fertilizer N (Lacsina et al., 1987).' No 'per hectare' in the booklet, so none is added"
+    "basis": "rules.yaml fertiliser_saver.check_tab; source check 3: B.H. Adhikary, 'Green-Manuring for Increased Crop Production', NARC Publication Serial No. 0042-2013/14, January 2014, PDF p.5, https://doad.lumbini.gov.np/media/publications/Green_Manuring_booklet.pdf (opened 2026-11-14): 'Dhaincha is a popular green-manuring crop for rice and it is reported that nitrogen gain by green manured Dhaincha is equivalent to 50-100 kg of fertilizer N (Lacsina et al., 1987).' No 'per hectare' in the booklet, so none is added"
    },
    {
     "id": "chk_dhaincha_cite",
@@ -615,7 +615,7 @@
     "en": "The booklet cites Lacsina and others, 1987.",
     "ne": "पुस्तिकाले लाक्सिना र अरू (१९८७) लाई उद्धृत गर्छ।",
     "ne_review": "needs native-speaker review",
-    "basis": "rules.yaml fertiliser_saver.check_tab; notes/SOURCES_CHECK.md 3: B.H. Adhikary, 'Green-Manuring for Increased Crop Production', NARC Publication Serial No. 0042-2013/14, January 2014, PDF p.5, https://doad.lumbini.gov.np/media/publications/Green_Manuring_booklet.pdf (opened 2026-11-14): 'Dhaincha is a popular green-manuring crop for rice and it is reported that nitrogen gain by green manured Dhaincha is equivalent to 50-100 kg of fertilizer N (Lacsina et al., 1987).' No 'per hectare' in the booklet, so none is added"
+    "basis": "rules.yaml fertiliser_saver.check_tab; source check 3: B.H. Adhikary, 'Green-Manuring for Increased Crop Production', NARC Publication Serial No. 0042-2013/14, January 2014, PDF p.5, https://doad.lumbini.gov.np/media/publications/Green_Manuring_booklet.pdf (opened 2026-11-14): 'Dhaincha is a popular green-manuring crop for rice and it is reported that nitrogen gain by green manured Dhaincha is equivalent to 50-100 kg of fertilizer N (Lacsina et al., 1987).' No 'per hectare' in the booklet, so none is added"
    },
    {
     "id": "chk_dhaincha_where",
@@ -626,7 +626,7 @@
     "en": "Booklet: Adhikary, NARC 2014, Lumbini agriculture website.",
     "ne": "पुस्तिका: अधिकारी, नार्क २०१४, लुम्बिनी कृषि वेबसाइट।",
     "ne_review": "needs native-speaker review",
-    "basis": "rules.yaml fertiliser_saver.check_tab; notes/SOURCES_CHECK.md 3: B.H. Adhikary, 'Green-Manuring for Increased Crop Production', NARC Publication Serial No. 0042-2013/14, January 2014, PDF p.5, https://doad.lumbini.gov.np/media/publications/Green_Manuring_booklet.pdf (opened 2026-11-14): 'Dhaincha is a popular green-manuring crop for rice and it is reported that nitrogen gain by green manured Dhaincha is equivalent to 50-100 kg of fertilizer N (Lacsina et al., 1987).' No 'per hectare' in the booklet, so none is added"
+    "basis": "rules.yaml fertiliser_saver.check_tab; source check 3: B.H. Adhikary, 'Green-Manuring for Increased Crop Production', NARC Publication Serial No. 0042-2013/14, January 2014, PDF p.5, https://doad.lumbini.gov.np/media/publications/Green_Manuring_booklet.pdf (opened 2026-11-14): 'Dhaincha is a popular green-manuring crop for rice and it is reported that nitrogen gain by green manured Dhaincha is equivalent to 50-100 kg of fertilizer N (Lacsina et al., 1987).' No 'per hectare' in the booklet, so none is added"
    },
    {
     "id": "chk_dhaincha_fit",
@@ -745,7 +745,7 @@
    "en": "On part {section}, plant across the slope.",
    "ne": "भाग {section}मा भिरालोमा तेर्सो हार बनाएर लगाउनुहोस्।",
    "ne_review": "reviewed by Pratik and Vision, 2026-11-14",
-   "basis": "CLAUDE.md 'Tips' (contour planting); a sourced slope threshold is still needed (step 8)"
+   "basis": "Project notes, 'Tips' (contour planting); a sourced slope threshold is still needed (step 8)"
   }
  ],
  "method_page": {

@@ -6,7 +6,7 @@ Noska & Misra 2016 (GRL 43, 4547-4554, p. 4548, eqs. 1-2), building on Liebmann 
 ('before the last three months of the year'). No threshold, no smoothing.
 Dbar, by variant (both fixed in rules.yaml before the first run):
     climatological  the mean daily rain over every day of the record (the paper exactly);
-    own_year        the mean daily rain of that calendar year (Claude's variant: a year's rain times k gives C times
+    own_year        the mean daily rain of that calendar year (our variant: a year's rain times k gives C times
                     k, so the day of the minimum, and the onset, cannot move with the level of rain, e.g. the 2017
                     GPM gauge-loss break).
 Ties go to the first day that reaches the minimum; a year whose C is flat over the search has no onset. Every year

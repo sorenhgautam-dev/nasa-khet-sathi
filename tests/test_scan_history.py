@@ -67,7 +67,7 @@ def test_prose_about_passwords_is_not_a_hit(repo):
     assert sh.scan(repo)["content_hits"] == []
 
 
-# ---------- REVIEW_2 H7 (owner's answer 14, 2026-11-13): the key shapes step 10b brings ----------
+# ---------- Review 2 H7 (owner's answer 14, 2026-11-13): the key shapes step 10b brings ----------
 # Every secret-looking string is assembled at run time, so this file never matches the scan itself.
 GKEY = "AI" + "za" + "SyA1b2C3d4E5f6G7h8I9j0K1l2M3n4O5p6Q"                 # the shape of a Google / Firebase API key
 JWT = "ey" + "JhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9" + "." + "ey" + "JzdWIiOiIxMjM0NTY3ODkwIn0" + "." + "abcDEF123_-abcDEF123_-abc"
@@ -133,7 +133,7 @@ NETRC_HOST = "machine " + "urs.earthdata" + ".nasa.gov"
 
 
 def test_a_login_template_with_your_placeholders_is_not_a_hit(repo):
-    """The false alarm of 2026-11-14 (docs/DEPLOY_ANYWHERE.md line 24, never committed): both values are '<your ...>'."""
+    """The false alarm of 2026-11-14 (an uncommitted draft): both values are '<your ...>'."""
     _commit(repo, "docs/guide.md", "`" + NETRC_HOST + " login <your user name> password <your password>`\n")
     assert sh.scan(repo)["content_hits"] == []
 

@@ -1,4 +1,4 @@
-"""Season detection, three methods (CLAUDE.md "Field diary" and "SI components" 1, build step 6b). Worked examples
+"""Season detection, three methods (project notes, "Field diary", build step 6b). Worked examples
 for pipeline/diary/seasons.py and pipeline/ml/seasons.py; rules in rules.yaml season_detection."""
 import numpy as np
 import pandas as pd

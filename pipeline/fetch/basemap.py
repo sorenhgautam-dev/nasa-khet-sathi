@@ -9,7 +9,7 @@ HLS Nadir BRDF-Adjusted Reflectance layer (Landsat 8/9 or Sentinel-2, 30 m), in 
 uses), so `L.imageOverlay(image, bounds)` lines up exactly. Fields with the same fetch box share one picture, named after
 their area in index.json. Plus one small world picture (Blue Marble, August 2004) for the zoomed-out view.
 
-Which date (the rule, fixed before any picture was looked at; Claude's choice, 2026-11-14): from the field's own cached
+Which date (the rule, fixed before any picture was looked at; project choice, 2026-11-14): from the field's own cached
 HLS box windows (data/raw/hls_l30|hls_s30/<field>/, pipeline/fetch/cogwindows.py), the granules of November to February
 (the dry season, after the rice harvest) of the last three calendar years in the cache that cover the whole box and are
 at least 99 % clear (HLS Fmask bits 0-5 zero, as the diary uses: pipeline/diary/ndvi.py); among them the least hazy
@@ -23,7 +23,7 @@ field is two pixels wide on it.
 
 Source: NASA GIBS WMS (https://gibs.earthdata.nasa.gov, no login). NASA's open data policy: free to use; GIBS asks for
 the acknowledgement in ACKNOWLEDGE. Raw PNGs are cached in data/raw/basemap/<name>/; outputs: site/data/basemap/<name>.jpg,
-site/data/basemap/<field>.json (pipeline/export/basemap_schema.json), data/cards/<field>/basemap.json, CREDITS.md.
+site/data/basemap/<field>.json (pipeline/export/basemap_schema.json), data/cards/<field>/basemap.json, records/credits.txt.
 """
 import argparse
 import io

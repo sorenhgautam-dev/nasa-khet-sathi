@@ -53,7 +53,7 @@ def test_sample_config_is_a_labelled_placeholder_in_the_demo_box(tmp_path):
 
 @pytest.mark.skipif(not (REPO / "data" / "clean" / "demo" / "hls_monthly_ndvi.npz").exists(), reason="needs the cached HLS composites")
 def test_generalised_placeholder_keeps_the_demo_defaults():
-    """Another agent generalised placeholder.py (2026-11-13, night): with no seasons given, candidate 1 of the demo
+    """placeholder.py was generalised (2026-11-13, night): with no seasons given, candidate 1 of the demo
     search must score exactly as recorded in placeholder_candidates.json."""
     from pipeline.fetch import placeholder as ph
     z = np.load(REPO / "data" / "clean" / "demo" / "hls_monthly_ndvi.npz")

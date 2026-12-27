@@ -96,7 +96,7 @@ def test_fetch_fails_when_no_cell_within_the_limit_has_values(tmp_path):
 
 
 def test_a_partly_null_answer_is_not_a_prediction():
-    """REVIEW_NOTES M5: a cell counts only where every property and depth has a value."""
+    """Review notes M5: a cell counts only where every property and depth has a value."""
     _, info = sg.parse(_payload(85.45, 27.70, values=dict(VALUES, sand=None)))
     assert not info["all_null"] and not info["complete"]
     _, info = sg.parse(_payload(85.45, 27.70))

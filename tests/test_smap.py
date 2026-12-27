@@ -1,4 +1,4 @@
-"""SMAP cleaning (REVIEW_2 Phase 3, 2026-11-13): pipeline/fetch/smap.py. Worked examples for the pure parts:
+"""SMAP cleaning (review 2 Phase 3, 2026-11-13): pipeline/fetch/smap.py. Worked examples for the pure parts:
 which 9 km cell holds the field, the quality flag, the valid range, and the daily mean of the 3-hourly L4 values."""
 import numpy as np
 import pandas as pd

@@ -1,4 +1,4 @@
-"""ECOSTRESS cleaning (DATA_AUDIT 1.8's five traps; rules.yaml validation_checks.ecostress): pipeline/fetch/ecostress.py.
+"""ECOSTRESS cleaning (data audit 1.8's five traps; rules.yaml validation_checks.ecostress): pipeline/fetch/ecostress.py.
 Worked examples: the file name, one granule per overpass, QC bits, cloud, the physical LST range, ESI, pixel shares."""
 import numpy as np
 import pandas as pd

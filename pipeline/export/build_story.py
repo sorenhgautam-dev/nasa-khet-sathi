@@ -10,7 +10,7 @@ Every number in a caption or a report-card line is computed here from those file
 (for example "stayed level" only when the step is small).
 
 Licences: DHM's 2025 bulletin values are (c) DHM and stay under data/: only ratios to them are written. Station values
-from Kathmandu Airport (GHCN-Daily, GSOD-derived) are not written at all. Every Nepali text is an SI draft: the file says
+from Kathmandu Airport (GHCN-Daily, GSOD-derived) are not written at all. Every Nepali text is a computer draft: the file says
 "needs native-speaker review".
 """
 import argparse
@@ -31,7 +31,7 @@ from jsonschema import Draft202012Validator
 REPO = Path(__file__).resolve().parents[2]
 SCHEMA = Path(__file__).with_name("story_schema.json")
 NE_REVIEW = "needs native-speaker review"
-SAME_LEVEL = (0.9, 1.1)            # a step inside this ratio is "stayed level" (plain-words threshold, METHOD_NOTES 98)
+SAME_LEVEL = (0.9, 1.1)            # a step inside this ratio is "stayed level" (plain-words threshold, method note 98)
 
 _DEVANAGARI = str.maketrans("0123456789", "०१२३४५६७८९")
 _NE_MONTHS = {1: "जनवरी", 2: "फेब्रुअरी", 3: "मार्च", 4: "अप्रिल", 5: "मे", 6: "जुन", 7: "जुलाई", 8: "अगस्ट",
@@ -208,7 +208,7 @@ def match_events(replay, known):
 
     A record is 'found' when the model's event is the same kind; 'quiet' when the model does not show it and the record
     lies outside the valley (kathmandu_valley 'no' or 'indirect'), which is right; otherwise 'missed'. Frost is never a
-    yearly event (CLAUDE.md), so frost records are left out. A negative control (a normal or wet monsoon) passes unless
+    yearly event (project notes), so frost records are left out. A negative control (a normal or wet monsoon) passes unless
     the model calls that year's monsoon dry (a drought with no season, which is both, or the monsoon's).
     """
     by_year = defaultdict(list)
@@ -511,7 +511,7 @@ def chart_cover_sure(months, month_words):
             f"{name_ne} महिनाबारे हामी सबैभन्दा कम निश्चित छौं। त्यतिबेला दुई तरिका सबैभन्दा धेरै फरक पर्छन्।")
     return chart(
         "cover_sure", "seasons", T("How sure we are, month by month", "महिनैपिच्छे हामी कति निश्चित छौं"), cap,
-        [SRC_HLS, "The threshold method against the SI season detective (a random forest), HLS years 2014-2025"],
+        [SRC_HLS, "The threshold method against the season detective (a random forest), HLS years 2014-2025"],
         "bars",
         x=axis_x(T("Month", "महिना"), "month"),
         y=axis_y(T("Days the two methods agree", "दुई तरिका मिल्ने दिन"), "share (0-1)"),
@@ -761,7 +761,7 @@ def bench_is_real(bench):
 
 def chart_probe(bench):
     title = T("The probe, tested in cups", "कपमा जाँचिएको माटो जाँच्ने यन्त्र")
-    src = ["Khet Sathi soil probe, bench test in cups of the field's soil (robot/CUPS_PROTOCOL.md; "
+    src = ["Khet Sathi soil probe, bench test in cups of the field's soil ("
            "config/rules.yaml probe.bench)"]
     if not bench_is_real(bench):
         return chart("probe_bench", "probe", title,
@@ -860,7 +860,7 @@ def chart_outlook(field_json, plan_names):
 def chart_season_methods(method):
     sd = method["season_detection"]
     names = {"threshold": ("Simple threshold", "सरल सीमा"), "changepoint": ("Change points", "परिवर्तन बिन्दु"),
-             "detective": ("Computer detective (SI)", "कम्प्युटर जासुस (SI)")}
+             "detective": ("Computer detective", "कम्प्युटर जासुस")}
     ms = sd["methods"]
     best = max(ms, key=lambda m: m["score"])["id"]
     if best != sd["chosen"]:
@@ -871,7 +871,7 @@ def chart_season_methods(method):
     return chart(
         "season_methods", "computer", T("Three ways to find the seasons", "बाली याम पत्ता लगाउने तीन तरिका"), cap,
         [SRC_HLS + f"; held-out years {', '.join(str(y) for y in sd['held_out_years'])}, thinned to one picture in "
-         f"{sd['thin_days']} days", "SI season detective: a random forest (scikit-learn) trained on this field"],
+         f"{sd['thin_days']} days", "Season detective: a random forest (scikit-learn) trained on this field"],
         "bars",
         x=axis_x(T("Method", "तरिका"), "category", [cat(m["id"], *names.get(m["id"], (m["id"], m["id"]))) for m in ms]),
         y=axis_y(T("Days labelled the same", "उस्तै छुट्याइएका दिन"), "share (0-1)"),
@@ -886,7 +886,7 @@ def chart_field_memory(memory):
     rmse = res["rmse"]
     cats = [cat("no_anomaly", "Guess: an ordinary season", "अनुमान: सामान्य याम"),
             cat("physics_only", "Our water count", "हाम्रो पानीको हिसाब"),
-            cat("memory", "Learned from past seasons (SI)", "पुराना यामबाट सिकेको (SI)")]
+            cat("memory", "Learned from past seasons", "पुराना यामबाट सिकेको")]
     if res["kept"]:
         cap = T("The learned model did best. We use it.", "सिकेको मोडेल सबैभन्दा राम्रो भयो। हामी यसलाई प्रयोग गर्छौं।")
     else:
@@ -932,21 +932,21 @@ def chart_ai_words(words, field_json):
     plan_texts = sum(len(p.get("tabs", {})) + len(p.get("tips", [])) for p in field_json["plans"])
     rows = [
         {"what": T("Screen words, glossary and crop notes", "स्क्रिनका शब्द, शब्दकोश र बाली टिप्पणी"),
-         "texts": pairs, "drafted_by": "SI (Claude)", "nepali_reviewed": reviewed,
+         "texts": pairs, "drafted_by": "computer draft", "nepali_reviewed": reviewed,
          "status": T(f"{reviewed} of {pairs} Nepali texts reviewed.", f"{pairs} मध्ये {reviewed} नेपाली पाठ जाँचिएका।")},
         {"what": T("Each plan's five tabs and tips", "हरेक योजनाका पाँच ट्याब र सुझाव"), "texts": plan_texts,
-         "drafted_by": "SI templates filled from the numbers",
+         "drafted_by": "computer-drafted templates filled from the numbers",
          "status": T("Nepali awaits a native speaker.", "नेपाली पाठले मातृभाषीको जाँच पर्खिरहेछ।")},
         {"what": T(f"Draft translations into {len(drafts)} more languages", f"थप {len(drafts)} भाषामा मस्यौदा अनुवाद"),
-         "texts": pairs * len(drafts), "languages": drafts, "drafted_by": "SI machine translation",
+         "texts": pairs * len(drafts), "languages": drafts, "drafted_by": "machine translation",
          "status": T("Marked as drafts; not reviewed.", "मस्यौदा भनी चिनो लगाइएको; जाँचिएको छैन।")},
     ]
     return chart(
         "ai_words", "computer", T("Words drafted by a computer, checked by people", "कम्प्युटरले लेखेका, मानिसले जाँच्ने शब्द"),
         T(f"A computer drafted these words. {reviewed} of {pairs} Nepali texts checked so far.",
           f"यी शब्द कम्प्युटरले लेखेका हुन्। अहिलेसम्म {pairs} मध्ये {reviewed} नेपाली पाठ जाँचिएका छन्।"),
-        ["Khet Sathi texts drafted by SI (Claude) in pipeline/words/, with the review mark of every Nepali text in "
-         "site/data/words.json; records/ai_log.txt records what a person reviewed"], "table", rows=rows)
+        ["Khet Sathi texts, drafted by computer, in pipeline/words/, with the review mark of every Nepali text in "
+         "site/data/words.json"], "table", rows=rows)
 
 
 # --- report card -----------------------------------------------------------------------------------------------------
@@ -1166,7 +1166,7 @@ def _line(cid, thing, confidence, en, ne, refs):
 
 
 def report_card(ctx):
-    """One line per thing shown, each with a confidence and why. The rules are in METHOD_NOTES 98."""
+    """One line per thing shown, each with a confidence and why. The rules are in method note 98."""
     out = []
     # seasons
     n, d = ctx["season_matches"], ctx["season_start_diff_days"]
@@ -1265,7 +1265,7 @@ def report_card(ctx):
                       "अभिलेख भएको तुषारो रात नै छुट्यो", "भक्तपुरका जाडोका रात अझ चिसा हुन्छन्"],
                      ["3.14", "4.1b", "4.1c", "3.11b"]))
     # weather ahead (owner, 2026-11-14 evening): low while its dangers rest on the frost temperatures (the frost line above);
-    # the word was fixed after its checks were seen, so it takes the more cautious one (METHOD_NOTES 98)
+    # the word was fixed after its checks were seen, so it takes the more cautious one (method note 98)
     wc = ctx.get("weather_ahead")
     if wc:
         k, fl = wc["rain_words"]["calendar_months"]["agree"], wc["floods"]
@@ -1345,7 +1345,7 @@ def report_card(ctx):
     return out
 
 
-# --- satellite inventory and the challenge's resource list (checked against DATA_AUDIT and CREDITS, 2026-11-14) ------
+# --- satellite inventory and the challenge's resource list (checked against the data audit and the credits, 2026-11-14) ------
 
 SATELLITES = [
     {"id": "gpm", "mission": "GPM Core Observatory and the GPM constellation (partner microwave satellites, "
@@ -1604,7 +1604,7 @@ def build_story(inp, generated):
     charts = [c_weight, c_stations, c_jump, c_fixed, c_seasons, c_sure, c_months, c_events, c_dhm, c_other, c_best, c_gw,
               c_probe, c_area, c_future, c_methods, c_memory, c_words, chart_offline()]
 
-    bench_used = [p["bench"]] if bench_is_real(inp["bench"]) else ["robot/CUPS_PROTOCOL.md", "config/rules.yaml"]
+    bench_used = [p["bench"]] if bench_is_real(inp["bench"]) else ["robot/bench.py", "config/rules.yaml"]
     inputs = {
         "gauge_weight": [p["gauge"]], "gauge_stations": [p["gauge"]],
         "rain_jump": [p["gpm"], p["chirps"], p["gauge"], p["normals"]],
@@ -1622,7 +1622,7 @@ def build_story(inp, generated):
         "outlook_2040": [p["field_json"], p["words"]],
         "season_methods": [p["field_json"]],
         "field_memory": [p["memory"]],
-        "ai_words": [p["words"], p["field_json"], "records/ai_log.txt"],
+        "ai_words": [p["words"], p["field_json"], "pipeline/words/screens.json"],
         "offline_use": ["site/sw.js", "scripts/build_offline.py"],
         "compliance": [p["scorecard"], "config/rules.yaml"],
         "report_card": [p["field_json"], p["diary_seasons"], p["area_check"], p["rain_vs_dhm"], p["weather"],
@@ -1699,7 +1699,7 @@ def validate_story(story):
 
 
 def markdown_tables(story):
-    """The report card, the satellite inventory and the resource list as Markdown (for VALIDATION and DATA_AUDIT)."""
+    """The report card, the satellite inventory and the resource list as Markdown (for the records)."""
     out = ["| Thing | Confidence | Why | VALIDATION rows |", "| --- | --- | --- | --- |"]
     for r in story["report_card"]:
         out.append(f"| {r['thing']['en']} | **{r['confidence']}** | {r['why']['en']} | {', '.join(r['refs'])} |")

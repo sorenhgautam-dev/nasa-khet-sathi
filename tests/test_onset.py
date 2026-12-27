@@ -1,4 +1,4 @@
-"""Monsoon onset per year (CLAUDE.md "Field diary", build step 6a). Rule, from 15 May: the first day d that is
+"""Monsoon onset per year (project notes, "Field diary", build step 6a). Rule, from 15 May: the first day d that is
 wet and starts a 5-day window holding at least 2 wet days (>= 1 mm) and at least 10 mm in all, with no run of
 10 dry days (< 1 mm each) in the 20 days after d. Robustness: dry spells of 15 and 20 days. Worked examples."""
 import numpy as np
@@ -26,7 +26,7 @@ def _wet_after(start, days=60, mm=3.0):
     return {(first + pd.Timedelta(i, unit="D")).strftime("%m-%d"): mm for i in range(days)}
 
 
-def test_the_rules_are_the_claude_md_rule():
+def test_the_rules_are_the_owners_rule():
     assert R["search_from"] == "05-15" and R["wet_day_mm"] == 1.0 and R["wet_days_min"] == 2
     assert R["window_days"] == 5 and R["total_mm"] == 10.0
     assert R["dry_spell_days"] == 10 and R["lookahead_days"] == 20

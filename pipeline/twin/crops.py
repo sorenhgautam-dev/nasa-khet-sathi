@@ -118,7 +118,7 @@ def sow_date(calendar, year, position="middle", window=None):
     return (a + (b - a) * SOW_POSITIONS[position]).normalize()
 
 
-# FAO-56 Chapter 6, eqs. 62, 63 and 65 (REVIEW_NOTES M7). Table 12 Kc mid and Kc end "represent those for a
+# FAO-56 Chapter 6, eqs. 62, 63 and 65 (review notes M7). Table 12 Kc mid and Kc end "represent those for a
 # sub-humid climate with an average daytime minimum relative humidity (RHmin) of about 45%" and "calm to moderate
 # wind speeds averaging 2 m/s". Limits as printed: 1 <= u2 <= 6 m/s, 20 <= RHmin <= 80 %, 0.1 <= h <= 10 m, and
 # "The limits expressed for parameters u2, RHmin and h should be observed": an input outside them is held at the
@@ -151,7 +151,7 @@ def kc_end_climate_adjust(kc_end_tab, u2_ms, rhmin, h_m):
 
 def rhmin_pct(ea_kpa, tmax_c):
     """Daily minimum relative humidity, FAO-56 eq. 63: e°(Tdew) / e°(Tmax) x 100, with e°(Tdew) = ea (eq. 14).
-    The twin's ea is POWER's, capped at e°(corrected Tmin) (REVIEW_NOTES M6), so this is eq. 63 on our own
+    The twin's ea is POWER's, capped at e°(corrected Tmin) (review notes M6), so this is eq. 63 on our own
     humidity, not eq. 64's Tmin stand-in. Never above 100 %."""
     from pipeline.twin.et0 import e0_kpa
 

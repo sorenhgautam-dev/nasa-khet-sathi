@@ -1,4 +1,4 @@
-"""Plan generation (CLAUDE.md "Plans" step 1, build step 7). Pure functions.
+"""Plan generation (project notes, "Plans" step 1, build step 7). Pure functions.
 
 A season option is {crop, window, position}: one of the crop's sowing windows in config/crops.json and the start,
 middle or end of it (crops.sow_date; owner's batch decisions item 10). A plan is one season option or several that

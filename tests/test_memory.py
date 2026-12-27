@@ -1,4 +1,4 @@
-"""Field memory (CLAUDE.md "Field memory", build step 7b; rules.yaml field_memory): pipeline/ml/memory.py.
+"""Field memory (project notes, "Field memory", build step 7b; rules.yaml field_memory): pipeline/ml/memory.py.
 Does a small learned correction predict a season's peak greenness better than the physics twin alone, on years it
 has not seen? Worked examples on made-up seasons."""
 import numpy as np

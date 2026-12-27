@@ -4,8 +4,8 @@
 
 Every value in the field file is made up. It is labelled MOCK (field name, sources, every tab) so it can
 never pass for real data, and validate.py warns while any MOCK file remains. Only the demo point and
-bbox come from config/fields/demo.yaml: since 2026-11-12 that is a labelled PLACEHOLDER field (the old
-CLAUDE.md point is Bhaktapur's old city), and the index bbox is the field's fetch box. Real exports
+bbox come from config/fields/demo.yaml: since 2026-11-12 that is a labelled PLACEHOLDER field (the first
+demo point is Bhaktapur's old city), and the index bbox is the field's fetch box. Real exports
 replace the mock parts from build step 5 onward.
 """
 import json
@@ -129,7 +129,7 @@ def build_field():
                 "gauges": {"weight_before_pct": [96, 97], "weight_after_pct": [56, 72], "stations_before": 50, "stations_after": 1},
                 "words": {"en": "MOCK: why and how the rain after 2016 was corrected.", "ne": "MOCK: २०१६ पछिको वर्षा किन र कसरी सच्याइयो।"}},
             "choices": [{"id": "mock_choice", "choice": "MOCK: a choice no source fixes", "value": "1",
-                         "status": "Claude's choice, owner-approved"}]},
+                         "status": "Project choice, owner-approved"}]},
         "sources": [{"name": "MOCK data for building the site", "product": "pipeline/export/mock.py",
                      "resolution": "none (made up)", "years": "none", "type": "model"}],
     }
@@ -142,7 +142,7 @@ def build_index():
 
 def write_all(out_dir, force=False):
     """Write the mock field and index. Refuses to replace a field file that holds real results (any source that is
-    not the MOCK one) unless force=True (REVIEW_2 M13: the bare command used to overwrite the real export)."""
+    not the MOCK one) unless force=True (review 2 M13: the bare command used to overwrite the real export)."""
     out_dir = Path(out_dir)
     dest = out_dir / "fields" / "demo.json"
     if dest.exists() and not force:

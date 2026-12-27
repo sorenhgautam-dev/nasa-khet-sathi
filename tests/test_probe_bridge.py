@@ -1,5 +1,5 @@
 """The probe bridge (build step 10, owner 2026-11-12; owner's probe brief 2026-11-14: walk the parts, settle then measure,
-write live.json only at state changes, the bench calibration, REVIEW_2 L7). The probe is the robot teammate's own build; its code is
+write live.json only at state changes, the bench calibration, review 2 L7). The probe is the robot teammate's own build; its code is
 not changed and not in this repository. Over USB serial it prints one line every 2 seconds, exactly:
 
     Temperature: 23.1 °C  |  Moisture: 45%
@@ -137,14 +137,14 @@ def test_the_ds18b20_power_on_value_is_refused_not_passed_on():
 
 
 def test_the_bridge_stamps_local_time_with_its_utc_offset():
-    """Owner's answer 19 to REVIEW_2 (2026-11-13): live.json's time says which clock it is."""
+    """Owner's answer 19 to review 2 (2026-11-13): live.json's time says which clock it is."""
     import re
     assert re.fullmatch(r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}[+-]\d{2}:\d{2}", bridge._now())
 
 
 
 
-# ---------- the walk (owner's probe brief, 2026-11-14: fixes 1, 2, 4 and REVIEW_2 L7) ----------
+# ---------- the walk (owner's probe brief, 2026-11-14: fixes 1, 2, 4 and review 2 L7) ----------
 
 import itertools  # noqa: E402
 
@@ -391,7 +391,7 @@ def test_only_a_real_serial_port_may_write_under_site_data_or_the_real_logs(tmp_
 
 
 def test_the_sketch_says_what_the_temperature_sensor_is():
-    """REVIEW_2 L7: from the sketch, one DS18B20 on GPIO4 (OneWire), read in C to a tenth, 'Check wiring' when it does not
+    """Review 2 L7: from the sketch, one DS18B20 on GPIO4 (OneWire), read in C to a tenth, 'Check wiring' when it does not
     answer; the sketch cannot say where the sensor sits (soil or air): the bridge says so."""
     src = SKETCH.read_text(encoding="utf-8")
     assert "DallasTemperature" in src and "TEMP_PIN = 4" in src and "getTempCByIndex(0)" in src

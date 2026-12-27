@@ -1,4 +1,4 @@
-"""Build step 5: replay a rotation through every season of the weather record (CLAUDE.md "Plans", 2.
+"""Build step 5: replay a rotation through every season of the weather record (project notes, "Plans", 2.
 Simulate). Pure functions; file I/O lives in scripts/run_replay.py.
 
 - Sowing: each crop at the middle of its default window (rules.yaml crop_calendar), every year; only
@@ -8,14 +8,14 @@ Simulate). Pure functions; file I/O lives in scripts/run_replay.py.
   their sums.
 - Both water cases (owner, step-4 review item 3): call replay() with irrigated False and True. A rain-fed
   paddy gets no outside water (plain bucket); an irrigated paddy is ponded and its pond water is irrigation
-  (twin/season.py, REVIEW_NOTES H1). irrigation_mm includes the paddy's pond water; pond_supply_mm is that part.
+  (twin/season.py, review notes H1). irrigation_mm includes the paddy's pond water; pond_supply_mm is that part.
 - Ky sensitivity (owner, step-4 review item 4): crops whose Ky is assumed are re-scored with other Ky
   values from the same seasonal ETa and ETc; nothing else changes, so no rerun is needed.
-- Kc climate adjustment (REVIEW_NOTES M7): with kc_climate=True, u2 is the weather table's ws2m_ms (POWER
+- Kc climate adjustment (review notes M7): with kc_climate=True, u2 is the weather table's ws2m_ms (POWER
   WS2M, wind at 2 m) and RHmin is FAO-56 eq. 63 from ea_kpa and tmax_c (crops.rhmin_pct); twin/season.py adjusts
   each season's Kc mid and Kc end (FAO-56 eqs. 62 and 65).
 - Event indicator per season (wettest day) is reported for the event rule. Frost is not a replay event
-  (owner, 2026-11-12, REVIEW_NOTES M1), so no frost indicator is carried.
+  (owner, 2026-11-12, review notes M1), so no frost indicator is carried.
 """
 import pandas as pd
 

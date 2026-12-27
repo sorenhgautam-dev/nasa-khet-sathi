@@ -160,7 +160,7 @@ def _gpm_rain(data):
 
 
 def test_gpm_rain_fetched_for_another_cell_stops_the_build(tmp_path):
-    """REVIEW_NOTES H3: gpm.parquet holds the cell the field was in at fetch time; a moved field must not use it."""
+    """Review notes H3: gpm.parquet holds the cell the field was in at fetch time; a moved field must not use it."""
     data = _inputs(tmp_path)
     _gpm_rain(data)
     _gpm_card(data, FIELD["lat"] + 0.25, FIELD["lon"])                  # two cells north of the field
@@ -184,7 +184,7 @@ def _gpm_with_gaps(data, n_gaps, year=2018):
     _gpm_card(data, FIELD["lat"], FIELD["lon"])
 
 
-# ---- REVIEW_NOTES M6, owner decision 2026-11-12: hold ea from POWER, capped at e0 of the corrected Tmin ----
+# ---- Review notes M6, owner decision 2026-11-12: hold ea from POWER, capped at e0 of the corrected Tmin ----
 
 def test_ea_is_held_from_power_and_capped_at_e0_of_the_corrected_tmin():
     """Worked numbers; e0 as in FAO-56 Annex 2 Table 2.3: e0(25 C) 3.168, e0(15 C) 1.705, e0(11 C) 1.312 kPa.
@@ -239,7 +239,7 @@ def test_the_card_reports_both_et0_choices_and_the_days_the_cap_binds(built):
     assert {"date", "diff_mm"} <= set(e["et0_compare"]["largest_daily_diff"])
 
 
-# ---- REVIEW_NOTES M8: a month without a fitted offset is reported loudly ----
+# ---- Review notes M8: a month without a fitted offset is reported loudly ----
 
 def test_no_month_is_left_uncorrected_when_every_month_has_an_offset(built):
     _, _, card = built
@@ -261,7 +261,7 @@ def test_a_month_without_an_offset_is_named_in_a_warning_and_in_the_card(tmp_pat
     assert "WARNING" in err and "Feb" in err and "tmin_c" in err and "tmax_c" in err
 
 
-# ---- REVIEW_NOTES M9: Tmin above Tmax, frost Tmin range, per-column source and resolution ----
+# ---- Review notes M9: Tmin above Tmax, frost Tmin range, per-column source and resolution ----
 
 def test_tmin_above_tmax_after_correction_fails_loudly(tmp_path):
     data = _inputs(tmp_path)
@@ -313,7 +313,7 @@ def test_without_gpm_the_card_says_rain_has_no_source(built):
     assert "GPM not fetched" in card["source"]["rain_mm"]
 
 
-# ---- REVIEW_NOTES M2: POWER may fill at most 5 % of any year's days (rules.yaml power_rain) ----
+# ---- Review notes M2: POWER may fill at most 5 % of any year's days (rules.yaml power_rain) ----
 
 def test_power_filling_more_than_the_cap_in_a_year_fails_loudly(tmp_path):
     """19 of 2018's 365 days = 5.2 %, above 0.05."""

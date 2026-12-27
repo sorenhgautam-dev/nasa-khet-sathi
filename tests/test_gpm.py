@@ -62,7 +62,7 @@ def test_a_second_opendap_host_can_serve_the_same_path():
     assert len(urls) >= 2 and urls[1].startswith("https://gpm2.gesdisc.eosdis.nasa.gov/opendap/GPM_L3/GPM_3IMERGDL.07/")
 
 
-# --- M2 (REVIEW_NOTES): raw attributes, honest card counts, from-cache rebuild, non-zero exit ---------------
+# --- M2 (review notes): raw attributes, honest card counts, from-cache rebuild, non-zero exit ---------------
 
 def test_the_raw_precipitation_attributes_are_described_with_absent_ones_named(tmp_path):
     f = _subset(tmp_path / "d.nc4", [[1.0, 2.0], [3.0, 4.0]])

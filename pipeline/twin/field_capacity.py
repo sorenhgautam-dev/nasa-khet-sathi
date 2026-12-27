@@ -1,4 +1,4 @@
-"""The field's own field capacity from the team's tins (owner's item 4; notes/FIELD_CAPACITY_PROTOCOL.md; rules.yaml
+"""The field's own field capacity from the team's tins (owner's item 4; rules.yaml
 field_capacity_measured). Pure functions; pipeline/fetch/field_visit.py reads the file.
 
 Per tin: water held = (wet - dry) / tin volume (1 g of water = 1 ml), bulk density = dry soil / tin volume. Per depth:

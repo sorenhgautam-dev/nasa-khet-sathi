@@ -182,7 +182,7 @@ def test_the_old_method_is_the_constant_kc():
         ev.bare_soil_setting(RULES, SOIL, method="other")
 
 
-# --- the free callers follow rules.yaml bare_soil.apply (coordinator's item 1, 2026-11-14) ---
+# --- the free callers follow rules.yaml bare_soil.apply (2026-11-14) ---
 @pytest.mark.parametrize("script", ["scripts/run_diary.py", "scripts/run_memory.py", "scripts/run_smap_check.py",
                                     "scripts/run_season.py", "scripts/run_replay.py", "scripts/run_plans.py",
                                     "scripts/run_twin_now.py", "scripts/run_validation_checks.py", "pipeline/future/runs.py"])

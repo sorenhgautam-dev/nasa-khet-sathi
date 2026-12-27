@@ -53,7 +53,7 @@ def test_mock_plans_carry_nepali_beside_every_english_tab_and_tip():
 
 
 def test_index_bbox_is_the_fetch_box_around_the_old_demo_point():
-    """Owner, 2026-11-12: the prepared area is the ~5 km box around 27.67 N, 85.43 E (was the CLAUDE.md
+    """Owner, 2026-11-12: the prepared area is the ~5 km box around 27.67 N, 85.43 E (was the first
     example bbox [85.42, 27.66, 85.44, 27.68])."""
     (entry,) = mock.build_index()["fields"]
     assert entry["id"] == "demo"
@@ -97,7 +97,7 @@ def test_mock_field_and_index_use_the_labelled_placeholder_from_the_field_config
 
 
 def test_the_mock_never_overwrites_a_real_export_unless_forced(tmp_path):
-    """REVIEW_2 M13: `python -m pipeline.export.mock` used to replace the real demo.json silently."""
+    """Review 2 M13: `python -m pipeline.export.mock` used to replace the real demo.json silently."""
     import json
     import pytest
     from pipeline.export import mock

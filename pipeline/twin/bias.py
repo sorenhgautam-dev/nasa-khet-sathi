@@ -39,7 +39,7 @@ def fit_monthly_offsets(shared, years, min_days_per_month):
 
 def months_without_offset(offsets):
     """Months (1-12) that have no fitted offset. apply_offsets() leaves them uncorrected, so callers must
-    report them loudly (REVIEW_NOTES M8): pipeline/fetch/weather.py prints a warning and records them in the card."""
+    report them loudly (review notes M8): pipeline/fetch/weather.py prints a warning and records them in the card."""
     return sorted(int(m) for m, o in offsets.items() if o.get("offset") is None)
 
 

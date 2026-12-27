@@ -5,7 +5,7 @@ crop in each recent year. The owner checks the candidates on satellite imagery a
     .venv/bin/python -m pipeline.fetch.placeholder --field demo
 
 Crop-season test: in each test year, the highest monthly median NDVI in July-October (monsoon) and in
-December (previous year) to March (winter) must both exceed the bare-soil line, NDVI 0.25 (CLAUDE.md
+December (previous year) to March (winter) must both exceed the bare-soil line, NDVI 0.25 (project notes,
 "Bare days": start at 0.25). A plot built over recently fails in the years after. That line alone does
 not separate a fallow or cleared plot among fields (its 30 m pixels mix with the neighbours), so passing
 squares are ranked by their weaker season's peak, and the winter rise (winter peak minus the
@@ -14,7 +14,7 @@ Those are Nepal's seasons (DEMO_SEASONS, the default). A field abroad names its 
 between them in its config, `placeholder_seasons` (build step 11; e.g. config/fields/ambohidratrimo.yaml), and the
 rise of its second season is reported as `<name>_rise`.
 
-REVIEW_NOTES M11: the soil-distance limit is rules.yaml soilgrids.nearest_cell_max_m; without the cached
+Review notes M11: the soil-distance limit is rules.yaml soilgrids.nearest_cell_max_m; without the cached
 SoilGrids maps the distance is "unknown" and not used to rank. The config's chosen field is checked
 against the same built-up rule; if its margin is closer than the rule allows, its label says so and names
 the owner's acceptance (OWNER_EXCEPTIONS) or says it is NOT accepted.
@@ -35,7 +35,7 @@ BUILT = 50
 CLEAR_OF_BUILT_M = 100          # the search's rule: no built-up pixel within 100 m of the 30 m margin
 MARGIN_M = 30
 # Squares the owner accepted although they miss the built-up rule: (lat, lon) -> acceptance
-OWNER_EXCEPTIONS = {(27.690767, 85.441792): "accepted by the owner, 2026-11-12"}   # REVIEW_NOTES, owner response
+OWNER_EXCEPTIONS = {(27.690767, 85.441792): "accepted by the owner, 2026-11-12"}   # Review notes, owner response
 
 
 def _box_sum(ii, r0, r1, c0, c1):
@@ -142,7 +142,7 @@ def sample_monthly(comp, keys, transform, crs, lon, lat, half_m):
 
 
 def soil_limit_m(rules):
-    """REVIEW_NOTES M11: the limit is rules.yaml soilgrids.nearest_cell_max_m, never a number written here."""
+    """Review notes M11: the limit is rules.yaml soilgrids.nearest_cell_max_m, never a number written here."""
     return rules["soilgrids"]["nearest_cell_max_m"]
 
 
@@ -211,7 +211,7 @@ def margin_exception_label(lat, lon, margin_to_built_m, rule_m=CLEAR_OF_BUILT_M)
 
 def reference_squares(field, classes=None, transform=None, rule_m=CLEAR_OF_BUILT_M, margin_m=MARGIN_M):
     """The field config's own square ('chosen') and the squares it replaced ('earlier', from
-    `earlier_placeholders` in the config, each with `why_replaced`). REVIEW_NOTES H3: never label the
+    `earlier_placeholders` in the config, each with `why_replaced`). Review notes H3: never label the
     config's current field as rejected. With the WorldCover classes, the chosen square's margin is checked
     against the built-up rule (M11) and any exception is written into its label."""
     earlier = [{"role": "earlier", "lat": e["lat"], "lon": e["lon"], "side_m": e["side_m"],

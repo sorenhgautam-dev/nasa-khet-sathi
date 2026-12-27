@@ -4,7 +4,7 @@ only (VALIDATION 4.2c). Never the twin's input and not shown to farmers.
     .venv/bin/python -m pipeline.fetch.ecostress --field demo
 
 Raw: data/raw/eco_lste/<field>/*.tif (LST, QC, cloud) and data/raw/eco_esi/<field>/*.tif (ESI, cloud), 70 m, EPSG:32645,
-cut by pipeline/fetch/cogwindows.py. The five traps of DATA_AUDIT 1.8 (REVIEW_2 L11), handled by the rules in
+cut by pipeline/fetch/cogwindows.py. The five traps of data audit 1.8 (review 2 L11), handled by the rules in
 rules.yaml validation_checks.ecostress (written before the first run):
  1-2. V002 and V003 are mixed and flag cloud differently (V002 blanks LST under cloud, V003 does not): cloud = 1 is
       dropped in both, and QC and cloud are read only beside a valid value (cogwindows.layers_where_valid).
@@ -227,7 +227,7 @@ def build(field, data_dir=REPO / "data"):
                          "field_lst_reasons": df["lst_reason"].value_counts().to_dict(),
                          "field_esi_reasons": df["esi_reason"].value_counts().to_dict()},
         date_range=[str(df["local_date"].min().date()), str(df["local_date"].max().date())],
-        time_zone="UTC times from the file names (TODO-VERIFY, DATA_AUDIT 1.8); local_date = UTC + 05:45",
+        time_zone="UTC times from the file names (TODO-VERIFY, data audit 1.8); local_date = UTC + 05:45",
         pixel_count={"centre_inside": len(cpix), "touching": len(shares),
                      "field_share_of_each_touching_pixel": {f"{r},{c}": round(v, 3) for (r, c), v in shares.items()}},
         source="NASA LP DAAC ECOSTRESS ECO_L2T_LSTE and ECO_L4T_ESI V003/V002 (cached box windows); ESI is model-based (PT-JPL)",

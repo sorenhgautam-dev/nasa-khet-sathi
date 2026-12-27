@@ -1,4 +1,4 @@
-"""Data guards (CLAUDE.md golden rule 12): print raw attributes, assert ranges, fail loudly, never
+"""Data guards (golden rule 12): print raw attributes, assert ranges, fail loudly, never
 clip, and write a data card per dataset."""
 import json
 import logging
@@ -250,7 +250,7 @@ def test_write_card_writes_json_named_after_the_dataset(tmp_path):
 
 
 def test_a_card_may_carry_a_summary_of_what_the_dataset_shows():
-    """REVIEW_2 M6: the gauge-evidence card holds the ranges that rules.yaml quotes, so they can be re-read."""
+    """Review 2 M6: the gauge-evidence card holds the ranges that rules.yaml quotes, so they can be re-read."""
     from pipeline.fetch import guards as g
     base = {k: "x" for k in g.CARD_FIELDS}
     card = g.make_card(**base, summary={"gauge_weight_before_pct": [96.0, 98.0]})

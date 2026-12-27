@@ -1,4 +1,4 @@
-"""Regional water storage trend from GRACE/GRACE-FO (CLAUDE.md D7, build step 6c). Pure functions on the monthly series
+"""Regional water storage trend from GRACE/GRACE-FO (project notes, D7, build step 6c). Pure functions on the monthly series
 that pipeline/fetch/grace.py cleans (data/clean/<field>/grace.parquet, unscaled; owner M4).
 
 JPL mascon CRI RL06.3 v04: lwe_thickness (cm of equivalent water) on a 0.5 deg grid of about 3 deg mascons, so it

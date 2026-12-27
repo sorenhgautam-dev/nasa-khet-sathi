@@ -1,4 +1,4 @@
-"""Print every text as English | Nepali tables, for reviewers (owner, 2026-11-15 night: no PREVIEW.md file is kept).
+"""Print every text as English | Nepali tables, for reviewers (owner, 2026-11-15 night: printed only, no file is kept).
 
 Grouped by screen (the five tabs and the tips sit under screen 8), then the words shared by many
 screens, then the glossary, then the crop explainers. Run: .venv/bin/python -m pipeline.words.preview
@@ -67,7 +67,7 @@ def render():
     out = [
         "# Khet Sathi: every word on the site",
         "",
-        "All Nepali text was drafted by SI (Claude) on 2026-11-12. Review status of the Nepali:",
+        "All Nepali text is a computer draft of 2026-11-12. Review status of the Nepali:",
         "",
         *[f"- {FILE_LABELS[name]} ({name}.json, {len(nodes)} texts): {review_status(nodes)}."
           for name, nodes in ((n, [node for _, node in iter_text_nodes(load(n))]) for n in WORD_FILES)],

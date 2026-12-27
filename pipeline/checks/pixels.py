@@ -1,4 +1,4 @@
-"""Which of a dataset's pixels lie in the field (DATA_AUDIT section 2). A pixel counts when its centre is
+"""Which of a dataset's pixels lie in the field (data audit, section 2). A pixel counts when its centre is
 inside the field polygon, in the dataset's own coordinate system."""
 import numpy as np
 

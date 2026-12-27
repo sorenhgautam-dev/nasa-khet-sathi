@@ -1,4 +1,4 @@
-"""Plan scoring and selection (CLAUDE.md "Plans" steps 3-4, build step 7). Worked examples for
+"""Plan scoring and selection (project notes, "Plans" steps 3-4, build step 7). Worked examples for
 pipeline/plans/score.py."""
 import numpy as np
 import pandas as pd
@@ -117,7 +117,7 @@ def test_suggested_plans_all_keep_rice_and_differ_from_each_other():
 
 
 def test_the_three_plans_grow_different_crops():
-    """CLAUDE.md: compare at least three rotations. A second rice-then-wheat (rice sown two weeks earlier) is the same
+    """Project notes: compare at least three rotations. A second rice-then-wheat (rice sown two weeks earlier) is the same
     rotation, so 'safest' passes over it to the best plan with other crops (2026-11-13, after the first run)."""
     rows = [_row("cur", ["rice", "potato"], 73, 66, 62),
             _row("rice_wheat_15jun", ["rice", "wheat"], 90, 84, 69, 51, 74),

@@ -1,6 +1,6 @@
-"""pipeline/words/: the plain words (SI component 3, text only).
+"""pipeline/words/: the plain words (text only).
 
-Checks the rules in CLAUDE.md "Site rules" and the parallel-session brief:
+Checks the rules for the site's words:
 every text has English and Nepali (each Nepali text marked "needs native-speaker review" or
 "reviewed by <name>, <date>"), screen sentences have
 eight words or fewer, every placeholder is one the pipeline provides, and no science word appears
@@ -354,7 +354,7 @@ def test_preview_header_gives_each_word_file_its_review_status():
     for name in texts.WORD_FILES:
         nodes = [n for _, n in iter_text_nodes(load(name))]
         line = f"({name}.json, {len(nodes)} texts): {preview.review_status(nodes)}."
-        assert line in md, f"PREVIEW.md header lacks: {line}"
+        assert line in md, f"the preview's header lacks: {line}"
 
 
 def test_preview_lists_every_text():
@@ -363,7 +363,7 @@ def test_preview_lists_every_text():
     for where, node in all_nodes():
         assert preview.cell(node["en"]) in md, f"{where}: English missing from preview"
         assert preview.cell(node["ne"]) in md, f"{where}: Nepali missing from preview"
-    assert "```" not in md, "PREVIEW.md must hold words only, no code"
+    assert "```" not in md, "the preview must hold words only, no code"
 
 
 # ---------- owner's decisions on the words, 2026-11-12 ----------

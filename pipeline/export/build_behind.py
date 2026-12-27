@@ -6,7 +6,7 @@ For judges: how deeply the field's answers use NASA's data, while the farmer's p
 outputs and reruns nothing. No number is typed in: each big number is counted here from the file named in its `from`;
 the mission cards point at charts that are already in site/data/story.json (`chart`), plus one chart built here from the
 twin's weather (NASA POWER's temperature through the year, with the frost and heat lines of config/rules.yaml); the
-squares of the pixel picture are the sizes the field file's own source list states. Every Nepali text is an SI draft:
+squares of the pixel picture are the sizes the field file's own source list states. Every Nepali text is a computer draft:
 the file says "needs native-speaker review".
 """
 import argparse

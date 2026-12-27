@@ -4,9 +4,9 @@ Rain (decisions D6 and D, 2026-11-11): GPM IMERG is the twin's rain. POWER fills
 never from 2001-2003 (POWER's rain then is about half of later years), and every filled day is flagged.
 Without any GPM record, rain is missing: POWER never stands in for the whole series. POWER may fill at
 most rules.yaml power_rain.max_filled_fraction_per_year of any year's days inside GPM's own record
-(REVIEW_NOTES M2): fill_by_year() counts, fill_cap_breaches() lists the years over the cap.
+(review notes M2): fill_by_year() counts, fill_cap_breaches() lists the years over the cap.
 
-Humidity for ET0 (owner decision, 2026-11-12, REVIEW_NOTES M6): POWER's RH2M belongs to POWER's own,
+Humidity for ET0 (owner decision, 2026-11-12, review notes M6): POWER's RH2M belongs to POWER's own,
 uncorrected temperatures, so the actual vapour pressure is held from POWER, ea = RH2M / 100 x
 (e0(Tmax_POWER) + e0(Tmin_POWER)) / 2 (FAO-56 eq. 19 with POWER's temperatures), capped at e0 of the
 corrected Tmin (the dew point cannot exceed the night's minimum), and passed to ET0 with the corrected

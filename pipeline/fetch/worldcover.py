@@ -5,12 +5,12 @@
 Owner, 2026-11-12: the demo point (27.67 N, 85.43 E) is in Bhaktapur's old city, not farmland, and the
 real field is not known yet. So every dataset is fetched for a box of about 5 km each way around the
 point. The placeholder field itself is chosen with pipeline/fetch/placeholder.py and lives in
-config/fields/<field>.yaml; this module never writes a field (REVIEW_NOTES M11/H3: it used to write the
+config/fields/<field>.yaml; this module never writes a field (review notes M11/H3: it used to write the
 first, rejected 100 m square to placeholder_field.json). `--nearest-square` still runs that first search
 (the nearest 100 m cropland square with a 30 m cropland margin) and writes worldcover_nearest_square.json,
 labelled as a search result, NOT the field.
 
-Tiles (REVIEW_NOTES L5): every 3 x 3 degree tile the box touches is read, and the windows are mosaicked
+Tiles (review notes L5): every 3 x 3 degree tile the box touches is read, and the windows are mosaicked
 on the tiles' shared 1/12000-degree grid, so a box across a tile edge works with no code change.
 
 Source: ESA WorldCover 10 m 2021 v200 (Zanaga et al. 2022, doi:10.5281/zenodo.7254221), CC BY 4.0,

@@ -1,4 +1,4 @@
-"""site/data/probe_log.json (CLAUDE.md "How judges will see it" 4; owner's probe brief 2026-11-14, fix 5): per part the
+"""site/data/probe_log.json (project notes, "How judges will see it" 4; owner's probe brief 2026-11-14, fix 5): per part the
 median, spread, steady, water % and band, the twin before and after, and a link to the bench result, from REAL sessions
 only (scripts/build_probe_log.py). Everything runs in a temporary folder: no real reading exists yet, so
 site/data/probe_log.json is not written."""
