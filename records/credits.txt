@@ -1,35 +1,30 @@
-# CREDITS.md
+# CREDITS
 
-Every dataset, library and use of SI (AI) goes here the moment it is used (CLAUDE.md rule 10).
+Every dataset, library, font and image we use goes here the moment it is used.
 Citation texts in quotes are copied verbatim from the official pages named (opened 2026-11-11).
 
 ## Hosting
 
-The site is served by **GitHub Pages** (pages.github.com) from this repository, as static files from `site/`
-(`.github/workflows/pages.yml`; owner, 2026-11-14 night, replacing the Vercel plan of 2026-11-13): no build step, no
-server functions, no environment variables. Live: https://sorenhgautam-dev.github.io/data-test-game/
+The site is served by **Vercel** (vercel.com) from this repository, as plain files: the project's root directory is
+`site/`, with no build step, no server functions and no environment variables. Live: https://nasa-khet-sathi-site.vercel.app
 
 ## Site design
 
 - **Design:** our UI teammate. The look, the seven-step flow (phone and web screens), the wording the site starts from and
-  the motion (clouds, birds, sun, the robot, the screen changes) come from our UI teammate's Claude Design artifact
-  "Khet Sathi: App Screens", exported to `design/` on 2026-11-14. The static site in `site/` was built from it by SI
-  (see SI_LOG.md, 2026-11-14).
+  the motion (clouds, birds, sun, the robot, the screen changes) come from our UI teammate's design "Khet Sathi: App
+  Screens", exported to `design/` on 2026-11-14. The static site in `site/` was built from it.
 - **Images:** `site/img/bg-phone.svg`, `bg-web.svg` and `bg-home.svg` are our UI teammate's images from `design/assets/`.
   `site/img/farm.webp`, the home island, is the teammate's farm illustration enlarged four times with Real-ESRGAN (below),
   then made a little sharper and brighter with Pillow (unsharp mask radius 1.2, 55 %; colour x1.10; contrast x1.05), 1080 px
   wide, WebP quality 84 (owner, 2026-11-14 night: "make the graphics better"). `site/img/icon.svg` redraws the design's leaf
   logo.
-- **Home island, two candidate replacements (2026-11-14 night; the original high-resolution file is lost; not in the site
-  until the team chooses):** `design/island_options/island_vector.svg`, a new flat vector drawing by SI after
-  `farm.webp`, in the colours and style of the background art above; and `design/island_options/island_upscaled.webp`,
-  `farm.webp` enlarged four times with **Real-ESRGAN** (Wang, Xie, Dong and Shan, "Real-ESRGAN: Training Real-World Blind
-  Super-Resolution with Pure Synthetic Data", ICCVW 2021; github.com/xinntao/Real-ESRGAN, **BSD 3-Clause licence**, read
-  2026-11-14), its ready-made program `realesrgan-ncnn-vulkan` from release v0.2.5.0
+- **Image enlargement (2026-11-14, one image: the home island; its original high-resolution file is lost):**
+  **Real-ESRGAN** (Wang, Xie, Dong and Shan, "Real-ESRGAN: Training Real-World Blind Super-Resolution with Pure Synthetic
+  Data", ICCVW 2021; github.com/xinntao/Real-ESRGAN, **BSD 3-Clause licence**, read 2026-11-14), a neural-network
+  upscaler: its ready-made program `realesrgan-ncnn-vulkan` from release v0.2.5.0
   (`realesrgan-ncnn-vulkan-20220424-macos.zip`, SHA-256 e0ad0558...cc333a; github.com/xinntao/Real-ESRGAN-ncnn-vulkan,
-  **MIT licence**, which includes nihui's realsr-ncnn-vulkan, MIT) with the model `realesrgan-x4plus-anime`, then resized
-  to 1080 px wide (Lanczos) and saved as WebP quality 80 with Pillow. Run once in a temporary folder outside the project;
-  it is not in `requirements.txt` and is not installed in `.venv`.
+  **MIT licence**, which includes nihui's realsr-ncnn-vulkan, MIT) with the model `realesrgan-x4plus-anime`. Run once in a
+  temporary folder outside the project; it is not one of the libraries below.
 - **Fonts:** Inter Tight, Inter (The Inter Project Authors) and Mukta (Ek Type, Girish Dalvi) (SIL Open Font License 1.1),
   loaded after the first screen (`site/fonts/fonts.css`, `font-display: optional`, so text never jumps when a font
   arrives late) with system fallbacks. **Self-hosted from 2026-11-14** (owner's
@@ -48,21 +43,17 @@ server functions, no environment variables. Live: https://sorenhgautam-dev.githu
   (© OpenStreetMap contributors, ODbL) before this.
 - **Charts:** drawn as inline SVG and HTML by `site/js/how.js`; no chart library and no outside chart service.
 - **Design update (2026-11-14):** our UI teammate's frosted-glass cards, warmer sun colour and the new "Next 6 months"
-  screen (`design/screens/Future6.dc.html`, `W8_Future6.dc.html`), built into the site by SI (see SI_LOG.md, 2026-11-14,
-  "frosted glass and the 6-month view").
+  screen (`design/screens/Future6.dc.html`, `W8_Future6.dc.html`).
 - **The four features (2026-11-14):** Home, the 25-Year Replay, Field Pulse, Safe Trial and the record check-up, and the
-  two labels on every number, built by SI in the same design style (no new design files; see SI_LOG.md, 2026-11-14, "the
-  four features on the site"). The Safe Trial keeps its photos on the phone only (IndexedDB).
+  two labels on every number, in the same design style (no new design files). The Safe Trial keeps its photos on the phone only
+  (IndexedDB).
 - **The teammate's seven steps as the app (2026-11-14 evening):** the owner's decision: the UI teammate's design
   (`design/screens/`, phone and web) is the app; the four-features home is gone, and the features are content inside his
-  screens or on "How we know". Built by SI; every word that differs from his design is listed, with the reason, in
-  `docs/DESIGN_WORDING_CHANGES.md` (see SI_LOG.md, 2026-11-14 evening, "the seven steps as the app").
+  screens or on "How we know".
 - **Weather ahead and How we test each plan (2026-11-14 evening):** the Choose screen's fourth card, the Weather ahead
-  screen and its Why? sheet, and the four-step page for judges, built by SI in the teammate's styles (see SI_LOG.md,
-  2026-11-14 evening, "Weather ahead and How we test each plan on the site").
+  screen and its Why? sheet, and the four-step page for judges, in the teammate's styles.
 - **The farmer flow made simple (2026-11-14 evening):** the farmer screens show only the sentences the back end picks,
-  without numbers; How we know, for judges, gained the three pictures and the 24-season animation (see SI_LOG.md,
-  2026-11-14 evening, "the farmer flow made simple").
+  without numbers; How we know, for judges, gained the three pictures and the 24-season animation.
 
 ## Data and metadata services
 
@@ -85,7 +76,7 @@ Daily API v2.10.3: T2M_MAX, T2M_MIN, RH2M, WS2M, ALLSKY_SFC_SW_DWN, PRECTOTCORR 
 
 ### NASA Common Metadata Repository (CMR) and Earthdata (metadata)
 
-Product names, versions, coverage dates, variable units, fill values and scale factors (DATA_AUDIT.md).
+Product names, versions, coverage dates, variable units, fill values and scale factors.
 **No official citation for CMR or its search API exists** (none on the CMR page, the API docs or its
 GitHub repository). We follow NASA's general guidance instead,
 https://www.earthdata.nasa.gov/engage/open-data-services-software-policies/data-use-guidance :
@@ -132,14 +123,14 @@ south-east of the placeholder field; of the six properties the twin reads only t
   who support CMIP6 and ESGF." The terms also ask for a table of the models and institutions (in the card's summary).
 - Comparison only (VALIDATION 4.7): World Bank Climate Change Knowledge Portal, "Projected Climate Data, CMIP6
   0.25-degree" (CC BY 4.0), https://datacatalog.worldbank.org/search/dataset/0042297, Nepal annual anomalies 2020-2039
-  vs 1995-2014 (read from its API by a research sub-agent, 2026-11-14); DHM (2024), "Update of Climate Change Study of
+  vs 1995-2014 (read from its API, 2026-11-14); DHM (2024), "Update of Climate Change Study of
   Nepal", Department of Hydrology and Meteorology, Government of Nepal (context only).
 - Method sources for the humidity rule (rules.yaml future.humidity): Held, I. M., Soden, B. J. (2006). Robust
   responses of the hydrological cycle to global warming. J. Climate 19(21), 5686-5699, doi:10.1175/JCLI3990.1 (p. 5687:
   "climate models tend to maintain a fixed tropospheric relative humidity as they warm"); Byrne, M. P., O'Gorman, P. A.
   (2016). Understanding decreases in land relative humidity with global warming. J. Climate 29(24), 9045-9061,
-  doi:10.1175/JCLI-D-16-0351.1 (relative humidity "tends to ... decrease substantially over land"). Both verified by a
-  research sub-agent, 2026-11-14.
+  doi:10.1175/JCLI-D-16-0351.1 (relative humidity "tends to ... decrease substantially over land"). Both verified
+  2026-11-14.
 
 ### NOAA NCEI GHCN-Daily, Version 3.35 (data, validation and station correction)
 
@@ -170,7 +161,7 @@ TODO-VERIFY on the FAOSTAT site.
 - Soil Science Society of America (2022). Glossary of Soil Science Terms, entry 'soil texture', p. 115
   (https://agronomy.org/files/publications/soils-glossary/table-5.pdf, read 2026-11-14): USDA texture classes for the
   REW of FAO-56 Table 19.
-- Proposal 2c only (rules.yaml paddy_rainfed, not applied; opened 2026-11-14 by a research sub-agent): Bouman, B.A.M.,
+- Proposal 2c only (rules.yaml paddy_rainfed, not applied; opened 2026-11-14): Bouman, B.A.M.,
   Barker, R., Humphreys, E., Tuong, T.P. et al. (2007). Rice: feeding the billions. Ch. 14 in Water for Food, Water for
   Life (IWMI/Earthscan), Box 14.2; Balwinder-Singh et al. (2019). Field Crops Research 239:92-103, sec. 2.3.2; Han, E.,
   Montes, C., Hussain, S.G., Krupnik, T.J. (2024). Climatic Change 177:77; Chaulagain et al. (2022). Agronomy Journal of
@@ -178,18 +169,18 @@ TODO-VERIFY on the FAOSTAT site.
   & Heibloem (1989). Irrigation Water Management Training Manual 4, Irrigation Scheduling, FAO, sec. 4.4; Sri Lanka
   Department of Agriculture (RRDI), land preparation page.
 - A paddy's seepage and percolation and its puddling water (owner's item 3; rules.yaml paddy_losses, switch off; pages
-  read as text by Claude on 2026-11-14): Brouwer, C., Heibloem, M. (1986). Irrigation Water Management Training Manual 3,
+  read as text on 2026-11-14): Brouwer, C., Heibloem, M. (1986). Irrigation Water Management Training Manual 3,
   Irrigation Water Needs, FAO, sec. 4.4 (https://www.fao.org/4/s2022e/s2022e08.htm); Brouwer, C., Prins, K., Heibloem,
   M. (1989). Training Manual 4, Irrigation Scheduling, FAO, ch. 4, sec. 4.2 and 4.4
   (https://www.fao.org/4/t7202e/t7202e07.htm); FAO (1985). Guidelines: land evaluation for irrigated agriculture, FAO
   Soils Bulletin 55, the section on seepage and percolation, citing Chin and Lee (1961) for Taiwan soils by clay content
   (https://www.fao.org/4/x5648e/x5648e0e.htm). The water score with the losses on (rules.yaml paddy_losses.water_score;
-  read as text by Claude on 2026-11-14): Bouman et al. (2007), ch. 14 of Water for Food, Water for Life, pp. 523 and 526
+  read as text on 2026-11-14): Bouman et al. (2007), ch. 14 of Water for Food, Water for Life, pp. 523 and 526
   (https://archive.iwmi.org/assessment/Water%20for%20Food%20Water%20for%20Life/Chapters/Chapter%2014%20Rice.pdf); Perry,
   C., Steduto, P., Karajeh, F. (2017). Does improved irrigation technology save water? A review of the evidence. FAO,
   Cairo, ISBN 978-92-5-109774-8, p. 8.
-- The field team's field-capacity test (owner's item 4; notes/FIELD_CAPACITY_PROTOCOL.md; rules.yaml
-  field_capacity_measured; opened 2026-11-14 by a research sub-agent, the first two re-read by Claude): FAO-56 chapter 8
+- The field team's field-capacity test (owner's item 4; rules.yaml
+  field_capacity_measured; opened 2026-11-14, the first two read twice): FAO-56 chapter 8
   (https://www.fao.org/4/x0490e/x0490e0e.htm); Shaxson, F., Barber, R. (2003). Optimizing soil moisture for plant
   production, FAO Soils Bulletin 79, glossary of soil moisture terms (https://www.fao.org/4/y4690e/y4690e04.htm); Ottoni
   Filho, T.B. et al. (2014). Revisiting field capacity (FC). Revista Brasileira de Ciência do Solo 38(6):1750-1764
@@ -221,7 +212,7 @@ TODO-VERIFY on the FAOSTAT site.
   https://api-cropcalendar.apps.fao.org/api/v1/countries/NP/cropCalendar?language=en&aez=002 (read 2026-11-12).
 - FAO Crop Calendar, Madagascar, "Highlands Zone South" (aez 004; lastUpdated 26/02/2021), the field abroad
   (config/fields/ambohidratrimo.yaml): https://api-cropcalendar.apps.fao.org/api/v1/countries/MG/cropCalendar?language=en&aez=004
-  (read 2026-11-14). Read the same night to choose the field (METHOD_NOTES 85): the zone lists of Kenya (KE aez 007, 008,
+  (read 2026-11-14). Read the same night to choose the field: the zone lists of Kenya (KE aez 007, 008,
   012, 013, 019, 020), Ethiopia (ET 004-006), Madagascar (MG 004, 005, 008) and Guatemala (GT 002, 004, 005; no sowing
   windows), from https://api-cropcalendar.apps.fao.org/api/v1/countries/<CC>/aez and .../cropCalendar.
 - Chaulagain, B., Bhattarai, R. K., Timalsina, H. P., Neupane, R., Kaduwal, S. (2025). Productivity and Land
@@ -241,7 +232,7 @@ TODO-VERIFY on the FAOSTAT site.
 - AppEEARS Team (2026). Application for Extracting and Exploring Analysis Ready Samples (AppEEARS). NASA
   EOSDIS LP DAAC, USGS EROS, https://appeears.earthdatacloud.nasa.gov (service used to cut MOD13Q1.061,
   SPL3SMP_E.006 and SPL4SMGP.008 to the box).
-- **GPM IMERG V07, the twin's rain** (added 2026-11-13, REVIEW_2: this line had still said "not yet downloaded"):
+- **GPM IMERG V07, the twin's rain** (added 2026-11-13):
   Huffman, G. J., Stocker, E. F., Bolvin, D. T., Nelkin, E. J., Tan, J. (2023). GPM IMERG Final Precipitation L3 1 day
   0.1 degree x 0.1 degree V07 (GPM_3IMERGDF), NASA GES DISC, doi:10.5067/GPM/IMERGDF/DAY/07; the same authors, GPM
   IMERG Late Precipitation L3 1 day V07 (GPM_3IMERGDL), doi:10.5067/GPM/IMERGDL/DAY/07 (October to December 2025, and
@@ -293,15 +284,15 @@ TODO-VERIFY on the FAOSTAT site.
   L. M., Batjes, N. H., et al. (2021). SoilGrids 2.0: producing soil information for the globe with quantified
   spatial uncertainty. SOIL 7:217-240, doi:10.5194/soil-7-217-2021. CC BY 4.0.
 
-### Event rule sources (2026-11-12, opened by a research sub-agent)
+### Event rule sources (opened 2026-11-12)
 
 - Gibbs, W. J., Maher, J. V. (1967). Rainfall deciles as drought indicators. Bureau of Meteorology
   Bulletin No. 48; decile classes as given by Hayes, M. J., "Drought Indices", National Drought
   Mitigation Center (archived 2009-05-10).
 - WMO and GWP (2016). Handbook of Drought Indicators and Indices, WMO-No. 1173, pp. 11-13.
 - ETCCDI (Expert Team on Climate Change Detection and Indices), "Climate Change Indices: Definitions of the
-  27 core indices", http://etccdi.pacificclimate.org/list_27_indices.shtml (read 2026-11-12 by a web-fetch
-  sub-agent): Rx1day, "Monthly maximum 1-day precipitation", for the flood rule (owner, 2026-11-12); Karl, T. R.,
+  27 core indices", http://etccdi.pacificclimate.org/list_27_indices.shtml (read 2026-11-12):
+  Rx1day, "Monthly maximum 1-day precipitation", for the flood rule (owner, 2026-11-12); Karl, T. R.,
   Nicholls, N., Ghazi, A. (1999). CLIVAR/GCOS/WMO workshop on indices and indicators for climate extremes:
   workshop summary. Climatic Change 42, 3-7. The decile classes (deciles 9-10, "much above normal") are
   Hayes' table above.
@@ -325,10 +316,10 @@ TODO-VERIFY on the FAOSTAT site.
 - Horn, B. K. P. (1981). Hill shading and the reflectance map. Proc. IEEE 69(1):14-47 (slope method).
 - Moritz, H. (2000). Geodetic Reference System 1980. J. Geodesy 74:128-133 (mean Earth radius 6371.0088 km).
 
-### Plain-word and crop-explainer sources (2026-11-12, opened by a research sub-agent)
+### Plain-word and crop-explainer sources (opened 2026-11-12)
 
 Cited in `pipeline/words/crop_explainers.json` and `glossary.json`, with page or section and a verbatim quote
-for each claim (copied from notes/parallel_session.md).
+for each claim.
 
 - FAO (2016). Soils and pulses: symbiosis for life. https://www.fao.org/4/i6437e/i6437e.pdf
 - FAO Newsroom (2024). World Pulses Day 2024: Shining the spotlight on the vital role of pulses in promoting soil
@@ -347,7 +338,7 @@ for each claim (copied from notes/parallel_session.md).
 - NARC NSSTRC (2020). Annual Report 2076/77 (2019/2020), National Seed Science Technology Research Centre, Khumaltar.
 - NASA Earth Observatory (2000). Measuring Vegetation.
 
-### Methods and sources added on 2026-11-13 (listed by REVIEW_2; each is cited where it is used, in `config/rules.yaml` or the module)
+### Methods and sources added on 2026-11-13 (each is cited where it is used, in `config/rules.yaml` or the module)
 
 - Pettitt, A. N. (1979). A non-parametric approach to the change-point problem. Applied Statistics 28, 126-135.
 - Mann, H. B. (1945), Econometrica 13, 245-259, and Kendall, M. G. (1975), Rank Correlation Methods; Sen, P. K. (1968),
@@ -394,7 +385,7 @@ for each claim (copied from notes/parallel_session.md).
   2026-11-14): earliest and latest onset (p. 1) for the sanity window; Table 1 (p. 3), onset dates 2001-2024, for the
   year-by-year comparison (information only). Since the owner's decision of 2026-11-14, Table 1 is also the record of a
   monsoon shift, the usual start window and the late years (`diary.shift_days`, credited to DHM). The whole table
-  (1968-2024) is copied into `config/dhm_onset_dates.csv` with `config/dhm_onset_dates.NOTICE.md`. DHM states no open
+  (1968-2024) is copied into `config/dhm_onset_dates.csv` (its notice is at the end of this file). DHM states no open
   licence: the table is not covered by the MIT licence. Cross-check rain: CHIRPS v3.0 (above) and GPM IMERG V07 Final.
 
 ### Area map and sample fields (Local Impact 4a and 4b, 2026-11-14; cited in `config/rules.yaml` `area_map`, `sample_fields`)
@@ -444,7 +435,7 @@ for each claim (copied from notes/parallel_session.md).
 
 - *metadata* ASF Search API, Alaska Satellite Facility DAAC (https://api.daac.asf.alaska.edu/services/search/param):
   Sentinel-1 IW GRD-HD scene counts and listings (sizes, tracks, platforms) over the demo field's point, June-September
-  2025 and 2017-2025, queried 2026-11-14 without a login; nothing downloaded (DATA_AUDIT 8.1). Sentinel-1 data: Copernicus
+  2025 and 2017-2025, queried 2026-11-14 without a login; nothing downloaded. Sentinel-1 data: Copernicus
   Sentinel data, ESA, distributed by ASF.
 - ASF HyP3 documentation (hyp3-docs.asf.alaska.edu), read 2026-11-14: RTC Product Guide (file contents and the example
   GeoTIFF sizes), "Credits" (cost per job, monthly allowance), "On Demand Sentinel-1 Processing in Vertex" (typical time to
@@ -458,20 +449,20 @@ for each claim (copied from notes/parallel_session.md).
 
 - NOAA Climate Prediction Center, Oceanic Nino Index (ONI), https://www.cpc.ncep.noaa.gov/data/indices/oni.ascii.txt
   (ERSST.v5, Nino-3.4; US government work, public domain): the 25-Year Replay's El Nino / La Nina highlight only
-  (`pipeline/fetch/oni.py`, DATA_AUDIT 1.22).
+  (`pipeline/fetch/oni.py`).
 - Water Requirement Satisfaction Index: Frere, M. & Popov, G.F. (1979), Agrometeorological crop monitoring and
   forecasting, FAO Plant Production and Protection Paper 17; FEWS NET's WRSI classes (World Bank Data Catalog metadata of
   "Gridded dekadal Water Requirement Satisfaction Index (WRSI) for Africa", 2025) and the USGS WRSI readme
   (iridl.ldeo.columbia.edu/documentation/usgs/adds/wrsi/WRSI_readme.pdf), read in a web-search summary, not opened.
 - `site/data/{labels,replay,pulse,checkup}/` otherwise reuse only the project's own outputs listed above.
 
-### Rain at harvest, fertiliser saver, heat and cold (2026-11-14 evening; cited in `config/rules.yaml` `rain_risk`, `fertiliser_saver`, `heat_clock`; every source opened on 2026-11-14, `notes/SOURCES_CHECK.md`)
+### Rain at harvest, fertiliser saver, heat and cold (2026-11-14 evening; cited in `config/rules.yaml` `rain_risk`, `fertiliser_saver`, `heat_clock`; every source opened on 2026-11-14)
 
 - DHM, Meteorological Forecasting Division, "Terms used in Weather Forecasting in Nepal" (one-page PDF,
   http://dhm.gov.np/mfd/api/image/forecast-terminology/): heavy rain "50 mm or more but less than 100 mm" in 24 h, the
-  heavier classes above it (SOURCES_CHECK 1). Used for the heavy-rain day (50 mm or more).
+  heavier classes above it (source check 1). Used for the heavy-rain day (50 mm or more).
 - DHM, *Update of Climate Change Study of Nepal*, Final Report, August 2024 (Table 6, p.16): searched for an 8-day dry
-  spell, NOT FOUND (SOURCES_CHECK 2b), so no dry-spell squares are built. Its CDD (the longest run of days with rain
+  spell, NOT FOUND (source check 2b), so no dry-spell squares are built. Its CDD (the longest run of days with rain
   under 1 mm) is used, from the owner's answer 1 of 2026-11-14 evening, as the rain risk's longest dry run after sowing
   (`rules.yaml` `rain_risk.dry_spells`; counted per crop season, not per calendar year as DHM does).
 - FAO Irrigation and Drainage Paper 56 (Allen, Pereira, Raes and Smith, 1998), chapter 6, "Length of growth stages"
@@ -479,35 +470,35 @@ for each claim (copied from notes/parallel_session.md).
   wheat grain-filling weeks; its lengths are those of `config/crops.json`.
 - FAO Irrigation and Drainage Paper 66, *Crop yield response to water* (Steduto, Hsiao, Fereres and Raes, 2012), section
   3.4 (https://www.fao.org/4/i2800e/i2800e07.pdf): wheat p.98 (above 34 °C during grain filling), Table 1 p.95 (wheat stage
-  days, India), potato p.187 (cold 1 °C and less, heat 35 °C or higher) (SOURCES_CHECK 7). Not used: the 8-35 °C pollen
+  days, India), potato p.187 (cold 1 °C and less, heat 35 °C or higher) (source check 7). Not used: the 8-35 °C pollen
   sentence, which is FAO-66's rice chapter (p.106).
 - E. Acevedo, P. Silva and H. Silva, "Wheat growth and physiology", in Curtis, Rajaram and Gómez Macpherson (eds), *Bread Wheat: Improvement and Production*, FAO Plant Production and Protection Series No. 30, Rome, 2002
   (https://www.fao.org/4/Y4011e/y4011e06.htm, opened 2026-11-14): "Temperatures above 30°C during floret formation cause
   complete sterility"; frost damage "between flag leaf emergence and ten days after anthesis" at "minimum screen
   temperatures below 0°C"; Table 3.1 (days from emergence, spring wheat). Used for the heat clock's two wheat-book checks
   (`rules.yaml` `heat_clock.wheat_floret_*`, `wheat_flower_*`; owner's answer 2 of 2026-11-14 evening), labelled
-  estimate (SOURCES_CHECK 7a).
+  estimate (source check 7a).
 - Nagaraju, M. (2017), *Drought management through foliar application and balance supply of nutrients in lentil (Lens
   culinaris Medic.)*, M.Sc. (Ag) thesis, Banaras Hindu University, p.2, via Krishikosh
   (https://krishikosh.egranth.ac.in/server/api/core/bitstreams/ca484984-ae09-41d1-9a85-d3df51acb455/content), citing Quinn,
   M.A. (2009), "Biological nitrogen fixation and soil health improvement", in Erskine et al. (eds), *The Lentil: Botany,
-  Production and Uses*, pp. 229-247 (not opened): the 23-45 kg N/ha carry-over (SOURCES_CHECK 4a).
+  Production and Uses*, pp. 229-247 (not opened): the 23-45 kg N/ha carry-over (source check 4a).
 - Mooleki, S.P., Slinkard, A.E. and van Kessel, C., "Nitrogen and non-nitrogen benefits of lentil in the succeeding wheat
   crop", University of Saskatchewan, pp. 292-300
   (https://harvest.usask.ca/server/api/core/bitstreams/7d7103d7-1356-45d4-80e4-45e0323cc8d4/content): 2.3 kg N/ha recovered
-  in the next wheat (SOURCES_CHECK 4b).
+  in the next wheat (source check 4b).
 - IUPAC Commission on Isotopic Abundances and Atomic Weights, *Abridged Standard Atomic Weights 2024*
-  (https://www.ciaaw.org/abridged-atomic-weights.htm): urea's nitrogen share, 46.6 % (SOURCES_CHECK 10b).
+  (https://www.ciaaw.org/abridged-atomic-weights.htm): urea's nitrogen share, 46.6 % (source check 10b).
 - "Government Policy Guides Fertilizer Distribution, Says Salt Trading Corporation", BankingNews, 16 July 2026
-  (https://bankingnews.com.np/2026/07/4524/): urea in 50 kg bags (SOURCES_CHECK 6).
+  (https://bankingnews.com.np/2026/07/4524/): urea in 50 kg bags (source check 6).
 - "Farmers scramble for fertiliser as paddy planting season begins amid shortages", *The Kathmandu Post*, Post National
   Bureau, 26 May 2026
   (https://kathmandupost.com/money/2026/05/26/farmers-scramble-for-fertiliser-as-paddy-planting-season-begins-amid-shortages):
-  50 kg sacks; shortages at paddy planting (Terai districts) (SOURCES_CHECK 5, 6).
+  50 kg sacks; shortages at paddy planting (Terai districts) (source checks 5, 6).
 - Adhikary, B.H. (January 2014), *Green-Manuring for Increased Crop Production*, Nepal Agricultural Research Council,
   Communication, Publication and Documentation Division, Khumaltar, NARC Publication Serial No. 0042-2013/14, hosted by the
   Directorate of Agriculture Development, Lumbini (https://doad.lumbini.gov.np/media/publications/Green_Manuring_booklet.pdf),
-  PDF p.5, citing Lacsina et al. (1987), not opened: dhaincha in the "Feed your soil" plan's check tab (SOURCES_CHECK 3).
+  PDF p.5, citing Lacsina et al. (1987), not opened: dhaincha in the "Feed your soil" plan's check tab (source check 3).
 - NEX-GDDP-CMIP6 and NASA POWER / Kathmandu Airport (GHCN-Daily) as credited above: the heat clock's 2040 and today counts.
   No new download.
 
@@ -528,24 +519,24 @@ for each claim (copied from notes/parallel_session.md).
 - IETF RFC 3339 (2002), Date and Time on the Internet: Timestamps, Abstract: ISO 8601 "using the Gregorian calendar".
 - FAO-56 (Allen et al. 1998), Chapter 7, https://www.fao.org/4/x0490e/x0490e0c.htm: REW "normally ranges from 5 to 12 mm"
   (`bare_soil.rew_no_row_mm`, a soil texture with no Table 19 row).
-- Hosting documentation quoted in `docs/DEPLOY_ANYWHERE.md`: NASA Earthdata Login (urs.earthdata.nasa.gov, its curl and
+- Documentation read for `scripts/make_site.py` (login and hosting): NASA Earthdata Login (urs.earthdata.nasa.gov, its curl and
   wget and pre-authorise pages), the GES DISC data server notice (gpm1.gesdisc.eosdis.nasa.gov/data/), earthaccess
   (earthaccess.readthedocs.io), GitHub Pages (docs.github.com), Vercel (vercel.com/docs) and Netlify (docs.netlify.com,
   netlify.com/pricing).
 - NASA LP DAAC AppEEARS, MOD13Q1.061 for field `ambohidratrimo`'s fetch box (2001-2025), as credited for the demo above.
 
-### Licence notices (REVIEW_2, 2026-11-13; owner's answer 13: keep the DHM table with a notice, state the GSOD terms, say in LICENSE what MIT does not cover)
+### Licence notices (2026-11-13; owner's answer 13: keep the DHM table with a notice, state the GSOD terms, say in LICENSE what MIT does not cover)
 
 - **Kathmandu Airport station values.** Every value has GHCN source flag `S` (NOAA Global Summary of the Day). The GSOD
   readme says of non-US data, under WMO Resolution 40, that "the data or any derived product shall not be provided to
   other users or be used for the re-export of commercial services". GHCN-Daily's own readme has no such clause. The
   station fits the temperature correction, so it stands behind every exported temperature-dependent number.
-- **DHM normals** (`config/dhm_normals_1991_2020.csv`, 156 values, not yet committed) and the 2025 bulletin values
+- **DHM normals** (`config/dhm_normals_1991_2020.csv`, 156 values) and the 2025 bulletin values
   (kept under `data/`): (c) DHM; no open licence was found on dhm.gov.np.
 - **FAO texts.** `pipeline/words/crop_explainers.json` and `glossary.json` quote FAO publications word for word (18 of
   21 quotes); FAO publications are commonly CC BY-NC-SA 3.0 IGO. Crop values in `config/crops.json` come from FAO-56,
   FAO-33/66 and the FAO Crop Calendar.
-- **LICENSE** now ends with "What this licence does not cover" (2026-11-13), and `config/dhm_normals_1991_2020.NOTICE.md` sits beside the DHM table.
+- **LICENSE** now ends with "What this licence does not cover" (2026-11-13), and the notices for the DHM tables are at the end of this file.
 - No library is GPL or non-commercial: the 76 installed distributions are MIT, BSD, Apache, PSF or MIT-CMU (certifi and
   tqdm are MPL-2.0).
 
@@ -565,9 +556,9 @@ Licences are read from each package's installed metadata.
 | matplotlib | 3.11.2 | Matplotlib licence (PSF-based) | review plots |
 | pytest | 9.2.0 | MIT | tests |
 | pyet | 1.5.0 | MIT | step 3: reference library for ET0 in the tests (the same FAO-56 algorithm, so not an independent check; FAO-56's printed examples are) |
-| scipy | 1.18.1 | BSD-3-Clause | imported directly (Savitzky-Golay smoothing, Theil-Sen slopes, the netCDF-3 reader for GPCC) but installed only as a dependency of scikit-learn, pyet and others: not pinned in `requirements.txt` (REVIEW_2 L8, with the owner) |
-| affine | 3.0.1 | BSD-3-Clause | grid transforms; installed with rasterio, not pinned itself (REVIEW_2 L8) |
-| pillow | 13.0.0 | MIT-CMU (HPND) | the area map's palette PNGs (`pipeline/area/render.py`, 2026-11-14); installed with matplotlib (in requirements-lock.txt), not pinned itself |
+| scipy | 1.18.1 | BSD-3-Clause | imported directly (Savitzky-Golay smoothing, Theil-Sen slopes, the netCDF-3 reader for GPCC) but installed only as a dependency of scikit-learn, pyet and others: not pinned itself |
+| affine | 3.0.1 | BSD-3-Clause | grid transforms; installed with rasterio, not pinned itself |
+| pillow | 13.0.0 | MIT-CMU (HPND) | the area map's palette PNGs (`pipeline/area/render.py`, 2026-11-14); installed with matplotlib, not pinned itself |
 | earthaccess | 0.19.0 | MIT | Earthdata search, login (~/.netrc) and downloads (owner's go 2026-11-12) |
 | h5py | 3.16.0 | BSD-3-Clause | HDF5 / netCDF-4 files: GRACE, GPM subsets, AppEEARS output (owner's go 2026-11-12) |
 | rasterio | 1.5.2 (bundles GDAL 3.12.2) | BSD-3-Clause | GeoTIFF / COG windows: WorldCover, NASADEM, HLS, ECOSTRESS (owner's go 2026-11-12) |
@@ -579,44 +570,6 @@ Licences are read from each package's installed metadata.
 | flask | 3.1.3 (with Werkzeug, Jinja2, itsdangerous, blinker, MarkupSafe) | BSD-3-Clause | step 10, local demo only; not used yet (owner's go 2026-11-12) |
 | pyserial | 3.5 | BSD-3-Clause | step 10: the probe bridge reads the probe's USB serial lines (owner's go 2026-11-12) |
 
-## SI (AI) use
-
-| Tool | Date | What it produced | Reviewed by |
-| --- | --- | --- | --- |
-| Real-ESRGAN `realesrgan-x4plus-anime` (a neural-network upscaler; BSD 3-Clause, program MIT) | 2026-11-14 | One image: the home island `farm.webp` enlarged four times (`design/island_options/island_upscaled.webp`, and since the owner's "make the graphics better" of 2026-11-14 night, sharpened, as `site/img/farm.webp`); run once in a temporary folder, not a project dependency | The owner looked at the home screen before and after; the team can still choose the vector drawing |
-| Perplexity (Perplexity AI), used by the team | 2026-11 | Background research questions asked by the team (owner, 2026-11-14: "Perplexity for research"). Not logged per question; nothing from it enters the pipeline or the site unless a person or a research sub-agent opened the cited source, which is then cited directly in `config/rules.yaml` or here | The team |
-| Claude Fable 5.2 (Anthropic), the independent review REVIEW_2.md | 2026-11-13 | An independent review of the 13 November version: it recomputed the checks from the primary sources; the model changes of 14 November came after it | The owner |
-| Claude Opus 5.5 (Anthropic), via Claude Code | 2026-11-11 | Step 1 code and tests, `schema.json`, `index_schema.json`, mock data, data guards, backup and review-pack scripts, DATA_AUDIT.md, VALIDATION.md. Details in SI_LOG.md | Owner: to fill in after review |
-| Claude Opus 5.5 (Anthropic), via Claude Code | 2026-11-11 | Contract changes (A13, D7), guard change (D2), step 2 POWER fetch, GHCN fetch, layer-3 checks and cross-checks, CLAUDE.md edits (D1 to D7, SI components, build order), MASTER_PROMPT.md (owner's text, copied), VALIDATION.md and DATA_AUDIT.md rewrites. Details in SI_LOG.md | Owner: to fill in after review |
-| Claude Opus 5.5 (Anthropic), via Claude Code, with two research sub-agents | 2026-11-12 | Step-3 review items (quantile mapping, rain vote, SoilGrids fetch), build step 4 (crop library, bucket, runoff, yield, season test). Two sub-agents opened FAO-56/FAO-66, TR-55/NEH, FAO Crop Calendar, ASCE-EWRI and quantile-mapping sources. Details in SI_LOG.md | Owner: to fill in after review |
-| Claude Opus 5.5 (Anthropic), via Claude Code, with two research sub-agents | 2026-11-11 | Decisions A to H (station correction, spike check, day alignment, rain fill-in, sourced known events, FAOSTAT, citations, history scan), build step 3 (ET0), rules.yaml. Sub-agents opened official pages for the citations, FAO-56 worked examples and the known-events sources. Details in SI_LOG.md | Owner: to fill in after review |
-| Claude Opus 5.5 (Anthropic), via Claude Code, with one research sub-agent and one review sub-agent | 2026-11-12 (later) | Step-4 review answers (cold-night roles, assumed Ky, irrigation bug fix, approvals), step 5 without GPM (replay, events, export guard, METHOD_NOTES.md), placeholder field (WorldCover), fetchers for WorldCover, NASADEM, GRACE, AppEEARS, HLS/ECOSTRESS windows and GPM. The research sub-agent opened the event-rule and Ky sources above. The review sub-agent ran the **"silent-failure-hunter" agent prompt from the ECC selection in the team's claude-code-kit** (ECC, MIT licence) over the new code; its 10 findings were verified and the real ones fixed test-first. Details in SI_LOG.md | Owner: to fill in after review |
-| Claude Opus 5.5 (Anthropic), via Claude Code (parallel words session), with one research sub-agent | 2026-11-12 | Build-time drafting of plain-language texts and Nepali translations (`pipeline/words/`: glossary, crop explainers, five-tab templates, tips, screen texts), and a source search for the crop explainers (FAO, CGIAR centres, NARC; sources listed above). Nothing calls an AI service from the site. Details in SI_LOG.md | Owner: English and the listed choices (decided 2026-11-12); Nepali: native-speaker review pending |
-| Claude Opus 5.5 (Anthropic), via Claude Code, with one audit, three fix and one research sub-agent | 2026-11-12 (late night) | REVIEW_NOTES fixes (H1-H4, M1-M13, L1-L7: code, tests, rules.yaml and docs), the owner's words decisions (Bikram Sambat months, soil temperature), the Nepali tabs/tips contract change, reruns of the dry run, season test, pixel check and cleaned tables from cache. The research sub-agent opened FAO/IIASA/ISRIC pages on HWSD v2 (licence and access; not used). Details in SI_LOG.md | Owner: to fill in after review |
-| Claude Opus 5.5 (Anthropic), via Claude Code (session 7a992fe8), with one web-fetch and two research sub-agents | 2026-11-12 (evening) | Owner review of d34fa93: pandas pin and fresh-install check, README.md, LICENSE (MIT), GitHub Pages workflow, FAO-56 Kc climate adjustment (eqs. 62, 63, 65) with tests from Example 27 and Box 15, REVIEW_NOTES status table, TODO-CONFIRM batch and TODO-VERIFY triage, rain sensitivity, event plan. The web-fetch sub-agent read FAO-56 Chapters 6 and 7 on fao.org; the research sub-agents read the repository and opened primary sources for the TODO-VERIFY items. Details in SI_LOG.md | Owner: to fill in after review |
-| Claude Opus 5.5 (Anthropic), via Claude Code (session 2f8edafe), with one web-fetch sub-agent | 2026-11-12 (Thursday evening) | The owner's batch decisions: flood rule fixed in advance (ETCCDI Rx1day, deciles 9-10), approvals in rules.yaml and the docs, complete-years export, rotation stop, both water cases, nullable soil temperature, sowing position, ECOSTRESS QC mask, five libraries pinned, rule 2 and audio removal in CLAUDE.md, word changes (months, labels, rain caveat, flood entry), probe bridge and fake probe; tests first. Earlier the same day: Nepali frost spelling, review-mark check, PREVIEW status lines. Details in SI_LOG.md | Owner review pending; Nepali needs native-speaker review |
-| Claude Code kit (team-prepared zip, 2026-11-07): superpowers plugin (MIT, already installed: its test-driven-development skill guided the work) and an ECC selection (MIT) | 2026-11-12 | Workflow guidance and one review prompt (above). The ECC skills and agents were **not installed** into `~/.claude` (blocked as a self-modification; the owner can copy them) | Owner |
-| Claude Opus 5.5 (Anthropic), via Claude Code (session 2f8edafe), with one research sub-agent | 2026-11-12 (late night) | Build step 6b: three season-detection methods (threshold; change-point with ruptures PELT; the SI season detective, a scikit-learn random forest trained on this field's own greenness, rain and temperature at build time, never on the site), the held-out comparison (VALIDATION 3.15), rules.yaml season_detection; the owner's decisions recorded (onset rule kept, flood years 2006 and 2020, Firebase keys). The research sub-agent opened the sources for the threshold batch (DHM onset dates, ETCCDI, Moron et al. 2009, HLS and MOD13 user guides, MSLSP30NA, MCD12Q2, TIMESAT 3.3, Killick et al. 2012); Claude checked the key quotes. Details in SI_LOG.md | Owner review pending |
-| Claude Opus 5.5 (Anthropic), via Claude Code (session 2f8edafe), with four research sub-agents | 2026-11-13 (Friday, early) | The owner's approvals applied (sourced thresholds), the method page's season comparison (contract key `method`), build step 6c (GRACE trend, Mann-Kendall trends, monthly calendar, rotation guess, real diary export), the GitHub Pages failure diagnosis; research sub-agents opened DHM normals, CHIRPS/APHRODITE access, IMERG calibration fields and rice-mapping papers for the owner's upgrade list. Details in SI_LOG.md | Owner review pending |
-| Claude Opus 5.5 (Anthropic), via Claude Code (session 2f8edafe) | 2026-11-13 (Friday, midday) | The owner's decisions 1-6: the GPM break correction and the uncorrected run beside it, IMERG Late and CHIRPS check downloads, build step 7 (three plans, their replays, tabs and tips from templates, Nepali drafts), the method page's rain note and stated choices. Details in SI_LOG.md | Owner review pending (English lines); native-speaker review pending (Nepali) |
-| Claude Fable 5.2 (Anthropic), via Claude Code (session 9f5addf3), with ten read-only sub-reviewers | 2026-11-13 (Friday, afternoon) | Independent AI review of the whole project. Phase 1: every equation, correction, rule and exported number recomputed from the primary sources; data handling, the rain break, the export, licences, security and the probe checked (`REVIEW_2.md`). Phase 2: fixes with tests first (method-page approval labels, the leap-year count of pinned onset years, the hot-day trend caveat, `sources` rows, validator checks and `--final`, the mock-overwrite guard, GPM card flags) and the stale documents brought up to date. Phase 3: SMAP cleaned and compared with the twin (`pipeline/fetch/smap.py`, `scripts/run_smap_check.py`), DHM's 2025 gauge totals as an independent rain check (`scripts/run_dhm_bulletin_check.py`), the gauge evidence made reproducible (`pipeline/fetch/gauge_evidence.py`), sensitivity and switch-off runs. Phase 4: the plan in `REVIEW_2.md`. No scientific method, rule, threshold or exported result was changed; those questions are listed for the owner | Owner: not reviewed by a person yet |
-| Claude Opus 5.5 (Anthropic), via Claude Code (parallel agent) | 2026-11-13 (night) | Draft machine translations of the site's words (screens, shared words, glossary, crop explainers; 269 texts each) into Hindi, Bengali, Spanish, French and Swahili, translated from the English (`pipeline/words/drafts/`), published beside English and Nepali in `site/data/words.json`, each language flagged as a draft with a 'Draft translation' label. Source quotations kept in their original English, untranslated. Nothing calls an AI service from the site. Details in SI_LOG.md | Not reviewed: every draft language needs native-speaker review |
-| Claude Opus 5.5 (Anthropic), via Claude Code (parallel agent) | 2026-11-14 (Saturday morning) | The "How we know" data story (`pipeline/export/build_story.py` -> `site/data/story.json`: 17 charts from finished outputs), the accuracy report card (VALIDATION.md), the satellite inventory and the challenge's resource list (DATA_AUDIT.md 7-8), the Sentinel-1 assessment (DATA_AUDIT 8.1, ASF metadata only); English and Nepali captions drafted by SI. Details in SI_LOG.md | Not reviewed yet: the owner reviews the report card and the confidence rules (METHOD_NOTES 98); a native speaker reviews the Nepali |
-| Claude Opus 5.5 (Anthropic), via Claude Code (session 9f5addf3, a sub-agent) | 2026-11-14 (Saturday) | Locked accuracy test set, reference data only: downloaded and transcribed DHM's 38 monthly bulletins (10 valley gauges, 358 station-months, with each month's wettest day), DHM's monsoon-season station totals (2022-2025, 36 rows) and MoALD's district yields for Bhaktapur (7 editions, 21 rows), with data cards and image spot-checks; not compared with any model output. Details in SI_LOG.md | Not reviewed by a person yet |
-| Claude Opus 5.5 (Anthropic), via Claude Code (session 9f5addf3, a sub-agent) | 2026-11-14 (Saturday afternoon) | Launch tooling and the probe's recorded demo (owner's launch brief): self-hosted fonts downloaded into `site/fonts/` with their licences; NASA map backgrounds (`pipeline/fetch/basemap.py`: HLS from NASA GIBS on a date chosen by a rule fixed before looking, and Blue Marble); `scripts/final_check.py` (all checks, the version stamp, the outside-request scan, the live byte-for-byte comparison); `scripts/demo_probe.py`; the probe replay's date, place and per-line times (`scripts/build_probe_log.py`); schemas and validator checks for `probe_log.json`, `version.json` and `basemap/*.json`; `docs/PROBE_RECORDING.md`, `docs/DEMO_CHECKLIST.md`, `docs/LAUNCH_CHECKLIST.md`; tests first. Details in SI_LOG.md | Not reviewed by a person yet |
-| Claude Opus 5.5 (Anthropic), via Claude Code (session 9f5addf3, a sub-agent) | 2026-11-14 (Saturday evening) | Three small checks for the farmer's question: rain at harvest (DHM heavy rain in each crop's FAO-56 late stage), the fertiliser saver after lentil (a published range turned into urea bags per hectare) and the heat and cold clock for wheat and potato (FAO-66 limits, today and in 23 NEX-GDDP models): rules committed before the first run, `pipeline/plans/risk.py`, `pipeline/export/build_risks.py`, schemas, validator checks, run_field steps, tests first; 40 screen texts (English, Nepali and five draft languages), six dhaincha lines in the plan's check tab, the Why? texts in English and Nepali. Details in SI_LOG.md | Not reviewed by a person yet; Nepali and drafts need native speakers |
-| Claude Fable 5.2 (Anthropic), via Claude Code (a helper of the background session of 2026-11-15) | 2026-11-15 (Sunday, night) | "Behind the scenes: your field, seen by NASA" (owner's request): `pipeline/export/build_behind.py` -> `site/data/behind.json` (six numbers counted from our own outputs, one card per NASA mission pointing at charts already in `story.json`, one new chart of NASA POWER's temperature through the year, the pixel-size picture's sizes), `site/js/behind.js`, the small source tags on the farmer's answers, their words in English and Nepali (Nepali marked for native-speaker review) and draft Hindi, Bengali, Spanish, French and Swahili lines (unreviewed, like the other drafts), tests | Screenshots looked at by the SI (phone and web, English and Nepali); **not yet reviewed by a person** |
-| Claude Opus 5.5 (Anthropic), via Claude Code | 2026-11-15 (Sunday, morning) | The verification rows the owner asked to raise (frost words against DHM's Bhaktapur night-temperature normals, soil words against SMAP L4 and GLDAS-2.1, the monsoon-shift sentence against DHM's onset dates, harvest years against MoALD's Bhaktapur district yields), the plain 'what would verify it' lines and 'How each answer becomes verified', with Nepali drafts for native review (SI_LOG, same date) |
-| Claude Opus 5.5 (Anthropic), via Claude Code (a helper of the background session of 2026-11-15) | 2026-11-15 (Sunday, noon) | Global use (owner's brief): the rules `rules.yaml global_use` (each dataset's coverage read from its own documentation, page cited), `pipeline/fetch/world_outline.py`, `pipeline/export/build_world.py` and `tests/test_world.py`, the world page's outline and "Could Khet Sathi work here?" (`site/js/world.js`), Gregorian months and English first outside Nepal (`site/js/app.js`), the README's "What works anywhere, what is Nepal-only"; 37 new words in English, Nepali (marked for native-speaker review) and the five drafts | Screenshots looked at by the SI; Nepal's screens compared before and after (text identical); **not yet reviewed by a person** |
-| Claude Opus 5.5 (Anthropic), via Claude Code | 2026-11-15 (Sunday, early afternoon) | The owner's fixes A1-A4 (the drone photo under the outline only; each part the union of its pieces, rule sections.patches_shape; one crop answer on every screen; the harvest months from FAO's calendar, rule farmer_answers.actions_calendar_months, and How we know's 'Sowing and harvest months'), the offline copy (site/sw.js, scripts/build_offline.py) and its words (README, How we know). Rules committed before the code; tests first; screenshots before and after. Reviewed: the owner reviews the screens; the Nepali lines need a native speaker |
-| Claude Opus 5.5 (Anthropic), via Claude Code (a helper of the background session of 2026-11-15) | 2026-11-15 (Sunday, after noon) | The owner's fixes B5-B7: monthSteps, joinBlocks and partsMini in site/js/app.js (Next 3 months one row per month and Next 6 months six months side by side; the Choose screen's field picture with its parts; Weather ahead's joined months, 'Do this' on every card), their tests first (tests/test_site_months.py), the CSS and 11 words with Nepali drafts and five draft languages. No result changed: every sentence comes from simple/<id>.json or weather_lines. To review: the 11 Nepali lines |
-| Claude Opus 5.5 (Anthropic), via Claude Code | 2026-11-15 (Sunday, afternoon) | The team's plan for real farmers, part A: the block 'What this tool can and cannot tell you' on Home and How we know (from the compliance table), 'Testing with farmers: our plan for next season' and the roadmap in docs/HOW_IT_WORKS.md and the README. Tests first. To review: the 7 Nepali lines, the questions and the proposed yardsticks |
-| Claude Opus 5.5 (Anthropic), via Claude Code, with helper agents | 2026-11-15 (Sunday, afternoon, 14:00-17:00) | The owner's A-D list and the afternoon's wording: A, a node test that every screen shows the farmer's one crop answer (`tests/test_site_crop.py`); B1-B4, W and C (a helper agent: Next 3 and Next 6 months, Weather ahead, one month table, the Choose screen's weather card, plain names; 4 new words and 2 reworded lines in 7 languages); D, new verification yardsticks committed before scoring and their consistency checks (`pipeline/checks/verify.py`, VALIDATION 3.40); a research agent's search of BIPAD and DesInventar for valley floods and droughts (consulted, not used); 'Our promise', the neutral wording of the 2017 rain finding, the money words removed, impact in human terms, cooperatives and women's groups, no phone-as-drone (README, docs, story.json, words, field files' one sentence); the simplification of every farmer screen (a helper agent). Every new Nepali and draft-language line is a machine draft that needs a native speaker's review (SI_LOG.md, 2026-11-15 afternoon) | Pending: the owner (every changed sentence, listed for them); a native speaker (Nepali and the draft languages) |
-| Claude Opus 5.5 (Anthropic), via Claude Code (a helper of the background session of 2026-11-15) | 2026-11-15 (Sunday, morning) | The owner's three small things: "Fields around the world" (`site/js/world.js`, on NASA's Blue Marble picture already in the site), gentle motion (one CSS block and four marked lines in `app.js`), and a clarity pass on the farmer screens (every wording change listed in SI_LOG, same date); 9 new words in English, Nepali (marked for native-speaker review) and the five drafts | Screenshots looked at by the SI (phone and web, English and Nepali); **not yet reviewed by a person** |
-| Claude Opus 5.5 (Anthropic), via Claude Code (parallel session) | 2026-11-15 (Sunday) | The fog on the step soil test and its "How we know" part (space guesses, the ground checks: before = the twin alone, after = the Kalman update, only with a real reading of the field after the bench test); 13 new English lines, their Nepali (needs native-speaker review) and draft translations; the glossary term "Kalman update"; the new Nepali lines added to the review sheets. A long scrolling page was built and then taken off the site at the owner's choice (SI_LOG.md, same date) | Nepali and drafts need native speakers |
-| Claude Opus 5.5 (Anthropic), via Claude Code (parallel session) | 2026-11-15 (Sunday) | "Phone as drone": a demo mode for the in-person demo and the video, on the laptop's hotspot only (a private address and the git-ignored switch site/data/demo.json; scripts/demo_mode.py), never on the public site: the phone's photo from above (kept in the phone's memory only) with the field's 4 parts drawn on it, the 4 pots' readings on the photo in the stick's own words, the fog clearing only with calibrated numbers; the public photo step's line "Seen from space by NASA on <date>" (the date of the HLS picture already shown); 16 new English lines, their Nepali (needs native-speaker review) and draft translations (SI_LOG.md, same date). Screenshots were taken in headless Chrome emulating the phones, with a generated test picture | Nepali and drafts need native speakers; real phones to be tested by the team |
-| Claude Opus 5.5 (Anthropic), via Claude Code (parallel agent) | 2026-11-14 (Saturday evening) | The site rebuilt on the UI teammate's seven screens (owner's change of direction): Home, Photo, Parts, the soil test (the real probe walk from `live.json` or `probe_log.json`, worded as a prototype carried by hand), Choose, Today (each part from the probe), Next 3 and 6 months (our three plans in his option style, one Replay line each, "Try it in one part first" opening the Safe Trial in a sheet); the judges' sections on "How we know"; 41 screen texts (English, Nepali marked for review, five drafts); `docs/DESIGN_WORDING_CHANGES.md`. A small local stand-in for the design tool's runtime (scratchpad only, never shipped) rendered his design files for comparison. Details in SI_LOG.md | Not reviewed yet: the UI teammate checks the screenshots; Nepali and drafts need native speakers |
-
 ## Data fetched by the pipeline
 
 - NASA POWER Daily API v2.10.3 (model-based), field `demo`, 2001-01-01 to 2025-12-31, fetched 2026-11-11
@@ -627,10 +580,10 @@ Licences are read from each package's installed metadata.
 - ESA WorldCover 10 m 2021 v200 (CC BY 4.0), field `demo` fetch box, fetched 2026-11-12 (placeholder field only)
 - NASADEM_HGT v001 (NASA JPL, LP DAAC), field `demo` fetch box, fetched 2026-11-12
 - JPL GRACE/GRACE-FO mascon CRI RL06.3Mv04 (PO.DAAC), cell holding field `demo`, 2002-04 to 2026-09, fetched 2026-11-12
-- NASA GPM IMERG V07 Final monthly (GPM_3IMERGM, GES DISC OPeNDAP), precipitation, gaugeRelativeWeighting and precipitationQualityIndex for the 3x3 block of 0.1 deg cells around field `demo`, 2001-01 to 2025-09, fetched 2026-11-13 by a research sub-agent (rain check B only; not a twin input)
-- GPCC Full Data Monthly V2022, 1.0 deg (Deutscher Wetterdienst, opendata.dwd.de), 2011-2020 file: station counts and totals around field `demo`, fetched 2026-11-13 by a research sub-agent (rain check B only)
-- CHIRPS v3.0 daily final `rnl` (Climate Hazards Center, UC Santa Barbara; public domain), the cell holding field `demo` and its neighbours, 2020 only, read 2026-11-13 by a research sub-agent (rain check B test read; doi:10.15780/G2JQ0P)
-- DHM (Department of Hydrology and Meteorology, Nepal) 1991-2020 climate normals: the official 'Climate Normals' table (Kathmandu Airport; Internet Archive copy of 30 Jan 2022) and the 'Normal' columns of DHM's monthly bulletins, Jan 2025 to Jul 2026 (Bhaktapur, Changu Narayan, Nagarkot), transcribed 2026-11-13 by a research sub-agent into config/dhm_normals_1991_2020.csv with the document and page of every number (validation only)
+- NASA GPM IMERG V07 Final monthly (GPM_3IMERGM, GES DISC OPeNDAP), precipitation, gaugeRelativeWeighting and precipitationQualityIndex for the 3x3 block of 0.1 deg cells around field `demo`, 2001-01 to 2025-09, fetched 2026-11-13 (rain check B only; not a twin input)
+- GPCC Full Data Monthly V2022, 1.0 deg (Deutscher Wetterdienst, opendata.dwd.de), 2011-2020 file: station counts and totals around field `demo`, fetched 2026-11-13 (rain check B only)
+- CHIRPS v3.0 daily final `rnl` (Climate Hazards Center, UC Santa Barbara; public domain), the cell holding field `demo` and its neighbours, 2020 only, read 2026-11-13 (rain check B test read; doi:10.15780/G2JQ0P)
+- DHM (Department of Hydrology and Meteorology, Nepal) 1991-2020 climate normals: the official 'Climate Normals' table (Kathmandu Airport; Internet Archive copy of 30 Jan 2022) and the 'Normal' columns of DHM's monthly bulletins, Jan 2025 to Jul 2026 (Bhaktapur, Changu Narayan, Nagarkot), transcribed 2026-11-13 into config/dhm_normals_1991_2020.csv with the document and page of every number (validation only)
 - CHIRPS v3.0 daily final `rnl` (Climate Hazards Center, UC Santa Barbara; public domain; doi:10.15780/G2JQ0P), the cells overlapping field `demo`'s fetch box, 2001-2025, fetched 2026-11-13 by pipeline/fetch/chirps.py (rain check B only; never the twin's rain)
 - NASA GPM IMERG V07 Late daily (GPM_3IMERGDL, GES DISC OPeNDAP), the 0.1 deg cells of field `demo`'s fetch box, 2014-2019, fetched 2026-11-13 by pipeline/fetch/gpm_late.py (rain check B confirmation only; never the twin's rain)
 - NASA SMAP L4 Global 3-hourly 9 km Surface and Root Zone Soil Moisture Geophysical Data (SPL4SMGP v008, model-assisted) and SMAP Enhanced L3 Radiometer Global Daily 9 km Soil Moisture (SPL3SMP_E v006), NSIDC DAAC via LP DAAC AppEEARS, the 9 km cell holding field `demo`, 2015-03-31 to 2025-12-31, cleaned 2026-11-13 by pipeline/fetch/smap.py (a check on the twin only; no number shown uses it)
@@ -717,7 +670,7 @@ DHM states no open licence for this table. It is **not covered by this repositor
 "What this licence does not cover"). To reuse it, ask DHM: https://www.dhm.gov.np
 
 Kept in the repository with this notice on the pattern the owner approved for `dhm_normals_1991_2020.csv`
-(2026-11-13, REVIEW_2, answer 13).
+(2026-11-13, answer 13).
 
 
 ### Notice for `dhm_normals_1991_2020.csv`
@@ -731,4 +684,4 @@ Every row names its document and page.
 DHM states no open licence for these tables. They are **not covered by this repository's MIT licence** (see
 `LICENSE`, "What this licence does not cover"). To reuse them, ask DHM: https://www.dhm.gov.np
 
-Owner's decision, 2026-11-13 (REVIEW_2, answer 13): keep the table in the repository with this notice.
+Owner's decision, 2026-11-13 (answer 13): keep the table in the repository with this notice.

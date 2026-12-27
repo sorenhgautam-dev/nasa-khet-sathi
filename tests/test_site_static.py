@@ -1,6 +1,5 @@
-"""The site is hosted on GitHub Pages from this repository as plain files (owner, 2026-11-14 night; .github/workflows/
-pages.yml publishes site/): no build step, no server functions, no environment variables, and every path relative, so it
-works in the site's /data-test-game/ folder.
+"""The site is hosted on Vercel as plain files (its root directory is site/): no build step, no server functions, no
+environment variables, and every path relative, so it works at the address's root and in any folder.
 scripts/check_site.py is the guard; these tests build throwaway site folders in tmp_path."""
 from pathlib import Path
 
