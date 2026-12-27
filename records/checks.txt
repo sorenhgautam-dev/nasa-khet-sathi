@@ -1,7 +1,7 @@
 # VALIDATION: our checks and their results
 
 "VALIDATION 3.9b" in the code, the settings and the data files means row 3.9b of this file. "Method note 9", "data audit 1.8",
-"source check 5", "review notes", "review 2", "project notes", "project rule 4" and "golden rule 12" are the team's own
+"source check 5", "review notes", "review 2", "project notes", "project rule 4" and "golden rule 12" are the project's
 working notes and rules, which are not in this repository.
 
 Updated 2026-11-13 (afternoon): a second pass over the whole project ("review 2") recomputed the checks with its own code,
