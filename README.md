@@ -181,8 +181,9 @@ It was used for a placeholder field in Madagascar (`config/fields/ambohidratrimo
   be opened, and the government replaced the old one-size rice rate in 2022.
 - **A learned correction** (`scripts/run_memory.py`) did not beat the plain model on Kharipati for years it had not seen,
   so it is not used.
-- **Later:** a whole valley prepared in advance, a printable page for agriculture advisers, the 2040 outlook rebuilt
-  after the rain correction, and a hosted service for new fields.
+- **Later:** a whole valley prepared in advance, a printable page for agriculture advisers, a check of each season's
+  advice against what really happened, the 2040 outlook rebuilt after the rain correction, a hosted service for new
+  fields, and reaching farmers through cooperatives and women's groups, since many farms are run by women.
 
 ## Credits
 
