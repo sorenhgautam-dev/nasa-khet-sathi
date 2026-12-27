@@ -18,7 +18,6 @@ from pipeline.fetch.rules import load_rules  # noqa: E402
 from pipeline.twin import inputs  # noqa: E402
 from scripts.common import dhm_rain, write_json  # noqa: E402
 
-FIXED = ("published", "corrected", "dhm_scaled")
 TEST = ("2026-01-01", "2026-07-31")
 
 

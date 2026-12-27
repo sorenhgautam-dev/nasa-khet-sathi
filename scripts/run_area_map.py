@@ -355,7 +355,6 @@ def main(argv=None):
             raise ValueError(f"{path.name} is {path.stat().st_size} bytes: over the 100 KB limit")
     print(f"PNGs: {pngs}", flush=True)
 
-    box = field["fetch_box"]
     out = {"labels": {"what": "every WorldCover 2021 cropland pixel of the demo fetch box (30 m HLS grid), by the field diary's own methods",
                       "rules": "config/rules.yaml area_map (committed before the first run, cb85cc8)",
                       "placeholder": "a map of the area around a PLACEHOLDER demo field; no pixel is a known farmer's field",
