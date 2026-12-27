@@ -12,7 +12,7 @@ the cached files and writes the result:
   DEM's stated error;
 - status and wetness from the twin's state (data/clean/<field>/twin_state.json) when it exists, else grey and null;
 - what every section shares (the soil cell, the rain and weather cells, the one twin bucket) and draft 'unknown' lines.
-Nothing here goes into the field file: the integrator merges it (contract additions proposed in the output).
+Nothing here goes into the field file by itself (contract additions are proposed in the output).
 """
 import argparse
 import json

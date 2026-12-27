@@ -4,7 +4,7 @@ Since the owner's decision 1 (2026-11-13) it also reports the break correction (
 the corrected rain against the station and the normals), the IMERG Late check (2014-2019, pipeline/fetch/gpm_late.py)
 and CHIRPS v3 (pipeline/fetch/chirps.py) whenever their files exist.
 
-Any field (build step 11, REVIEW_2 H6): the station-free parts always run (Pettitt on yearly GPM totals and on the
+Any field (build step 11, review 2 H6): the station-free parts always run (Pettitt on yearly GPM totals and on the
 yearly GPM / POWER ratio, CHIRPS, and the break test of rules.yaml gpm_series.break_test on the IMERG gauge weight,
 written to data/checks/<field>/break_test.json). Normals run only when the field config names them (`rain_check:
 {normals: [...]}`; the demo's config predates the key, so the demo keeps Bhaktapur and the airport, DEMO_RAIN_CHECK),

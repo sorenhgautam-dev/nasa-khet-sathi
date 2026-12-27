@@ -18,15 +18,16 @@ def _fake_repo(tmp_path):
     (tmp_path / "data" / "checks" / "demo" / "layer3_power.json").write_text("{}")
     (tmp_path / "data" / "raw").mkdir(parents=True)
     (tmp_path / "data" / "raw" / "secret.nc").write_text("raw")
-    (tmp_path / "DATA_AUDIT.md").write_text("# audit")
+    (tmp_path / "records").mkdir()
+    (tmp_path / "records" / "checks.txt").write_text("# checks")
     return tmp_path
 
 
-def test_pack_copies_cards_checks_and_audit(tmp_path):
+def test_pack_copies_cards_and_checks(tmp_path):
     pack = rp.build(_fake_repo(tmp_path), run_tests=False)
     assert (pack / "cards" / "demo" / "power.json").is_file()
     assert (pack / "checks" / "demo" / "layer3_power.json").is_file()
-    assert (pack / "DATA_AUDIT.md").is_file()
+    assert (pack / "records" / "checks.txt").is_file()
 
 
 def test_pack_summarises_each_clean_table(tmp_path):

@@ -9,11 +9,11 @@ untracked but not ignored), and at every such file name, for secret-shaped text 
 credential files. Prose that merely mentions passwords or tokens is not a hit; values assigned to such names, and
 known token formats, are.
 
-Extended 2026-11-13 (REVIEW_2 H7; owner's answer 14) for what the online probe (build step 10b) brings: Google and
+Extended 2026-11-13 (review 2 H7; owner's answer 14) for what the online probe (build step 10b) brings: Google and
 Firebase API keys in any position, C `#define` secrets, Wi-Fi passwords, Firebase database addresses, JWTs, netrc
 lines for any host, and the firmware and Firebase credential file names.
 
-The website's Firebase web API key is public by Firebase's design (CLAUDE.md, build step 10b; owner, 2026-11-12). It
+The website's Firebase web API key is public by Firebase's design (project notes, build step 10b; owner, 2026-11-12). It
 is let through BY ITS SHA-256 ONLY: ALLOWED_SHA256 holds hashes, never a key. Any other key is a hit. To allow a
 value, run --hash-env and add the printed hash below; that is the owner's decision each time.
 """
@@ -23,7 +23,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-# SHA-256 of values that may appear in the public repository (owner, 2026-11-13, REVIEW_2 answer 14):
+# SHA-256 of values that may appear in the public repository (owner, 2026-11-13, review 2 answer 14):
 ALLOWED_SHA256 = {
     # the website's Firebase web API key (.env FIREBASE_API_KEY on 2026-11-13); the probe's own key is never listed
     "0948f81eb64d68029168639d3e3c3fc64613b21e345e0167965c12797e9d0873",
@@ -54,7 +54,7 @@ BAD_FILES = re.compile(r"(^|/)(\.env(\..*)?|\.netrc|_netrc|[^/]*\.pem|[^/]*\.key
                        r"firebase-adminsdk[^/]*\.json)$")
 MAX_FILE_BYTES = 5_000_000
 # A login template whose two values are both "<your ...>" placeholders (owner, 2026-11-14 evening: the false alarm in an
-# uncommitted draft of docs/DEPLOY_ANYWHERE.md). Only that exact shape is let through; any other value is still a hit.
+# uncommitted draft). Only that exact shape is let through; any other value is still a hit.
 _PLACEHOLDER = r"<your [a-z ]{1,30}>"
 _NETRC_TEMPLATE = re.compile(rf"(?i)\bmachine\s+\S+\s+login\s+{_PLACEHOLDER}\s+password\s+{_PLACEHOLDER}")
 

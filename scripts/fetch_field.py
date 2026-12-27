@@ -10,8 +10,8 @@ unless --force names it; every module caches its downloads, so a rerun after a f
 
 Box steps need only the config's fetch_box, so they run before the field's square is picked. Field steps (the
 point, cell or polygon) wait until the config has a polygon: the placeholder step writes the candidates
-(data/clean/<field>/placeholder_candidates.json) and a person (or Claude, recorded in METHOD_NOTES) copies the chosen
-square into the config. Steps that use a global file (GRACE, GPCC, FAOSTAT) reuse the copy already held for another
+(data/clean/<field>/placeholder_candidates.json) and the chosen square is then
+copied into the config. Steps that use a global file (GRACE, GPCC, FAOSTAT) reuse the copy already held for another
 field. A sample field (`sample_of: <field>` with the same fetch_box) shares that field's box downloads: its raw folders
 for the box datasets (SHARED) are links to the other field's, its box fetch steps are skipped, and the builds read them;
 POWER (a point) and the station table are its own. MODIS (MOD13Q1 through AppEEARS, a few MB) is fetched for the box

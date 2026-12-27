@@ -68,7 +68,7 @@ def _normals(station="Bhaktapur"):
 
 
 def checks(w, blocks, r):
-    """rules.yaml weather_ahead.checks (VALIDATION.md): checks only, nothing here changes the block."""
+    """rules.yaml weather_ahead.checks (records/checks.txt): checks only, nothing here changes the block."""
     words = r["weather_ahead"]["rain_word"]["words"]
     out = {}
     # rain words against DHM's Bhaktapur normals: blocks (half of each month and the next) and calendar months

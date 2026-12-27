@@ -1,4 +1,4 @@
-"""Field memory (CLAUDE.md "Field memory", build step 7b; rules.yaml field_memory; VALIDATION 4.6).
+"""Field memory (project notes, "Field memory", build step 7b; rules.yaml field_memory; VALIDATION 4.6).
 
     .venv/bin/python scripts/run_memory.py --field demo
 
@@ -77,7 +77,7 @@ def main(argv=None):
                       "keep_rule": F["keep_rule"],
                       "caveat": "Peak NDVI is a stand-in for harvest: it shows green cover, not grain or tubers. About two dozen "
                                 "seasons from one field is a weak test. The twin's placeholder winter crop sits about ten weeks "
-                                "before the satellite's winter season (REVIEW_2 H3), so its stress in the winter windows is "
+                                "before the satellite's winter season (review 2 H3), so its stress in the winter windows is "
                                 "mostly bare-soil evaporation."},
            "result": {k: v for k, v in res.items() if k != "predictions"},
            "seasons": [{**r, **{f"pred_{k}": res["predictions"][k][i] for k in res["predictions"]}}

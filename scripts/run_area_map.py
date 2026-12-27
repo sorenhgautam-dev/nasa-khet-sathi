@@ -93,7 +93,7 @@ def _in10(x):
 
 def site_json(field, A, out, site_dir):
     """site/data/area/<field>.json: bounds for L.imageOverlay, classes and colours, plain-word legend (English, at
-    most 8 words a line; Nepali drafted by SI, needs a native speaker's review), the numbers, the sources."""
+    most 8 words a line; the Nepali is a computer draft, needs a native speaker's review), the numbers, the sources."""
     K, box, n = A["classes"], field["fetch_box"], out["numbers"]
     br = K["bare_days_breaks"]
     bare_cls = [{"code": 0, "min_days": 0, "max_days": br[0], "en": f"Under {br[0]} days", "ne": f"{br[0]} दिनभन्दा कम"}]

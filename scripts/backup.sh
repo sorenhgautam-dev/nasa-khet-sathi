@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Copy the project to a dated folder OUTSIDE the repository (CLAUDE.md rule 3). No git involved.
+# Copy the project to a dated folder OUTSIDE the repository (project rule 3). No git involved.
 # Leaves out data/, secrets (.env*, .netrc, *.pem, *.key) and the virtualenv.
 #
 #   scripts/backup.sh                          -> ~/khet-sathi-backups/khet-sathi_YYYY-MM-DD_HHMMSS/

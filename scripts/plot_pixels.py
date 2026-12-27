@@ -1,4 +1,4 @@
-"""DATA_AUDIT section 2: the field outline over each gridded dataset's pixels, with the pixel count.
+"""Data audit, section 2: the field outline over each gridded dataset's pixels, with the pixel count.
 
     .venv/bin/python scripts/plot_pixels.py --field demo
 

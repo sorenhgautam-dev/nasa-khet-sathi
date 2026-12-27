@@ -15,11 +15,11 @@ What it does, in order:
 4. builds with scripts/run_field.py: every step for a field with a country profile; for a field on the global defaults
    the steps that need only global data (PROFILE_ONLY lists the ones that need a country's own gauges),
 5. copies a static site folder (--out) holding the app and only this field's data, with an index.json listing it:
-   host it free on GitHub Pages, Vercel or Netlify (docs/DEPLOY_ANYWHERE.md).
+   host it free on GitHub Pages, Vercel or Netlify (README.md).
 
 --short-record writes `record_years: [2016, 2025]` and shows the shorter downloads in --dry-run; the downloads take it
 (scripts/fetch_field.py), the build does not yet (it assumes 2001-2025), so the kit stops before downloading (NOT READY). It needs an Earthdata login in ~/.netrc and the GES DISC data agreement
-(docs/DEPLOY_ANYWHERE.md). Progress: each step prints its number, its expected minutes and the time it took.
+(README.md). Progress: each step prints its number, its expected minutes and the time it took.
 """
 import argparse
 import json
@@ -51,8 +51,8 @@ BUILD_MINUTES = {"weather": 1, "rain_check": 1, "diary": 2, "replay": 1, "plans"
 # run_field.py CORE steps not run on the global defaults, and why (each needs something only Nepal's profile has today)
 PROFILE_ONLY = {"plans_dhm": "rain scaled to DHM's normals (Nepal's gauges)",
                 "plans_untuned": "the gauge-tuned rain's other edge (Nepal's gauges)",
-                "rainrisk": "DHM's rain classes and Nepal time in its words (another agent's file: could read the profile)",
-                "fertiliser": "Nepal's urea prices and the lentil plan (another agent's file: could read the profile)",
+                "rainrisk": "DHM's rain classes and Nepal time in its words (could read the profile)",
+                "fertiliser": "Nepal's urea prices and the lentil plan (could read the profile)",
                 "heatclock": "the 2040 climate runs (NEX-GDDP), a step not run on the global defaults",
                 "replay_window": "the twin's state today (run_twin_now, a Nepal step) and the DHM-scaled rain version",
                 "simple": "the 25-Year Replay's file (replay_window)"}
@@ -252,13 +252,13 @@ def main(argv=None):
     steps = build_steps(field, profile["_id"])
     total = print_plan(field, profile, steps, short)
     out = Path(a.out) if a.out else REPO.parent / f"site_{fid}"
-    print(f"\nSite folder: {out}  (expected total ~{total} min; hosting: docs/DEPLOY_ANYWHERE.md)")
+    print(f"\nSite folder: {out}  (expected total ~{total} min; hosting: README.md)")
     if a.dry_run:
         return 0
     if short:
         print("NOT READY: the shorter record. The downloads take record_years (scripts/fetch_field.py), but the build still "
               "assumes 2001-2025 (the rain check's 2001-2016 reference, the diary's MODIS years, the trends' base years). "
-              "Dropped under the owner's stop rule (docs/NEXT_STEPS.md 8). Set record_years: [2001, 2025] to build.")
+              "Dropped under the owner's stop rule. Set record_years: [2001, 2025] to build.")
         return 2
     todo = [k for k in ("current_rotation",) if not field.get(k)]
     if profile["crop_calendar"]["windows"] == "fao_api" and not (field.get("fao_crop_calendar") or {}).get("aez"):
@@ -277,7 +277,7 @@ def main(argv=None):
     copied = copy_site(field, out)
     print(f"\n== 3/3 site folder: {out} ({len(copied)} data files: {copied}); {(time.time() - t0) / 60:.1f} min in all")
     print("Host it free: drag the folder onto Netlify Drop, or push it to a GitHub Pages or Vercel project "
-          "(docs/DEPLOY_ANYWHERE.md). Open index.html through a web server, not as a file.")
+          "(README.md). Open index.html through a web server, not as a file.")
     return 0
 
 

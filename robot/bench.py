@@ -1,4 +1,4 @@
-"""The bench test, which is the proof (owner's probe brief, 2026-11-14, fix 3; robot/CUPS_PROTOCOL.md).
+"""The bench test, which is the proof (owner's probe brief, 2026-11-14, fix 3).
 
     .venv/bin/python -m robot.bench --port /dev/cu.usbserial-0001 --cup c1      # 3 push-ins, Enter between
     .venv/bin/python -m robot.bench --port /dev/cu.usbserial-0001 --cup ice     # the ice-water cup (temperature)

@@ -1,4 +1,4 @@
-"""The live probe demo as one command (owner's launch brief, 2026-11-14; docs/DEMO_CHECKLIST.md).
+"""The live probe demo as one command (owner's launch brief, 2026-11-14).
 
     .venv/bin/python scripts/demo_probe.py                                   # the real probe (finds its USB port)
     .venv/bin/python scripts/demo_probe.py --port /dev/cu.usbserial-0001     # the real probe on this port (Windows: COM3)

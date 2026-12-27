@@ -1,4 +1,4 @@
-"""The twin's 2025 rain against DHM's own monthly gauge totals (VALIDATION 3.9c; REVIEW_2 Phase 3, 2026-11-13).
+"""The twin's 2025 rain against DHM's own monthly gauge totals (VALIDATION 3.9c; review 2 Phase 3, 2026-11-13).
 
     .venv/bin/python scripts/run_dhm_bulletin_check.py --field demo
 
@@ -83,7 +83,7 @@ def main(argv=None):
         resolution="three station points: Bhaktapur (about 2.3 km from the field), Changu Narayan, Kathmandu Airport",
         raw_attrs="a hand-transcribed table: no file attributes", range_warnings={"rain_mm": 0},
         notes="Transcribed 2026-11-13 from six bulletins (2025-04, -08, -09, -10, -11, -12) saved beside the table; every value re-read "
-              "in the bulletin text by the reviewing session (REVIEW_2). Checks only (VALIDATION 3.9c).")
+              "in the bulletin text (review 2). Checks only (VALIDATION 3.9c).")
     g.write_card(card, REPO / "data" / "cards" / field["id"])
     for label in ("imerg_final_months", "imerg_late_months"):
         r3, r1 = out["against_three_gauges"][label], out["against_bhaktapur_alone"][label]

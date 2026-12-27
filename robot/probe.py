@@ -13,7 +13,7 @@ The tokens, their order and the units must match; only the spacing around the ba
 """
 import re
 
-TEMP_RANGE_C = (-30.0, 50.0)          # CLAUDE.md golden rule 12b
+TEMP_RANGE_C = (-30.0, 50.0)          # golden rule 12b
 MOISTURE_RANGE_PCT = (0.0, 100.0)     # the probe's own calibrated scale (owner, 2026-11-12)
 
 _NUM = r"-?\d+(?:\.\d+)?"

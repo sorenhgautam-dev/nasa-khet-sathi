@@ -16,11 +16,11 @@ probe settles (rules.yaml probe.live.state_writes). A 'done' part gives:
 - water_pct, give_or_take_pct, band: only with config/probe_calibration.yaml from the team's real bench test
   (robot/bench.py, scripts/run_probe_bench.py); band from the field's own soil and the crop now (robot/calibrate.py).
   Without it the site shows only 'drier / wetter than the other parts' (relative).
-- sure, fused_wetness: the Kalman update of the twin (CLAUDE.md "Probe fusion") from the twin's prior
+- sure, fused_wetness: the Kalman update of the twin (project notes, "Probe fusion") from the twin's prior
   (data/clean/<field>/twin_state.json), only with the bench's R; null before the bench test.
 Every raw line, good or bad, goes to data/probe/<field>/readings_<date>.jsonl with the session, the part and the
 source, and each part's result too. A pulled USB cable gives a plain message, marks live.json stale and the bridge
-tries the port again every 2 s (the part restarts); silence for 10 s marks it stale too (REVIEW_2 L7). Only a real
+tries the port again every 2 s (the part restarts); silence for 10 s marks it stale too (review 2 L7). Only a real
 serial port may write under site/data/ or log into data/probe/<field>/. The baud rate is the sketch's 115200.
 """
 import argparse
@@ -47,7 +47,7 @@ TEMP_NOTE = ("temp is what the probe's DS18B20 reads where the sensor sits. From
              "one DS18B20 on GPIO4 over OneWire (DallasTemperature, getTempCByIndex(0)), printed in C to a tenth, and "
              "'Check wiring' when no sensor answers (DEVICE_DISCONNECTED_C). Its comment 'Connect to S on the temperature "
              "sensor' points to a three-pin module; the sketch cannot say whether the sensor is in the soil or in the air, "
-             "so this is soil temperature only once the owner confirms the sensor is in the soil (REVIEW_2 answer 19).")
+             "so this is soil temperature only once the owner confirms the sensor is in the soil (review 2 answer 19).")
 
 
 class PortClosed(Exception):
@@ -59,7 +59,7 @@ class EndOfInput(Exception):
 
 
 def _now():
-    """Local time with its UTC offset, e.g. 2026-11-14T10:32:00+05:45 (owner's answer 19 to REVIEW_2, 2026-11-13)."""
+    """Local time with its UTC offset, e.g. 2026-11-14T10:32:00+05:45 (owner's answer 19 to review 2, 2026-11-13)."""
     return datetime.now().astimezone().isoformat(timespec="seconds")
 
 
@@ -294,7 +294,7 @@ def evaluate_part(res, ctx, day):
 
 
 def live_doc(section, state, t, ctx, res=None, ev=None, parts=None, index=None, total=None):
-    """live.json for one moment of the walk (fields listed in robot/bridge.py's report to the integrator)."""
+    """live.json for one moment of the walk."""
     prior = (ev or {}).get("before") or (twin_prior(ctx.twin, t[:10]) if ctx.twin else None)
     doc = {"section": section, "time": t, "state": state, "steady": None, "off_scale": None, "wetness": None,
            "spread_pct": None, "n": None, "temp": None, "temp_steady": None, "water_pct": None, "give_or_take_pct": None,

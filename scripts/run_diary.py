@@ -70,7 +70,7 @@ def run_onset(field, rules, out_dir):
     out = {"labels": {"field": field["name"], "rain": "GPM IMERG V07 (Final to 2025-09-30, Late after), 0.1 deg cell holding the field, UTC days; "
                       + ("as published (uncorrected run)" if RAIN["version"] == "uncorrected" else
                          "Final days from 2017 scaled back to GPM's own 2001-2016 level (owner's decision 1, 2026-11-13)"),
-                      "rule": "rules.yaml monsoon_onset (CLAUDE.md 'Field diary'; Claude's readings owner-approved 2026-11-13)",
+                      "rule": "rules.yaml monsoon_onset (project notes, 'Field diary'; project readings owner-approved 2026-11-13)",
                       "climatology_check": rules["monsoon_onset"]["climatology_check"]["value"] if isinstance(rules["monsoon_onset"]["climatology_check"], dict) else rules["monsoon_onset"]["climatology_check"],
                       "gpm_break_caveat": rules["gpm_series"]["trend_caveat"],
                       "trend": "not computed in step 6a (trends are step 6c, and carry the caveat above)"},
@@ -160,7 +160,7 @@ def run_greenness(field, rules, out_dir, data):
     out = {"labels": {"field": field["name"], "series": f"MODIS MOD13Q1 v061 (pixel holding the field centre, reliability "
                       f"{rules['greenness']['modis_reliability_ok']}) before {first_hls.date()}, HLS v2.0 L30+S30 ({n_px} field pixels, "
                       f">= {rules['greenness']['min_clear_fraction']:.0%} clear) from then",
-                      "bare_rule": f"interpolated NDVI below {rules['bare_days']['ndvi_max']} (CLAUDE.md, not yet tuned); uncertain when clear "
+                      "bare_rule": f"interpolated NDVI below {rules['bare_days']['ndvi_max']} (project notes, not yet tuned); uncertain when clear "
                                    f"observations are more than {rules['bare_days']['uncertain_gap_days']} days apart"},
            "observations": {"hls_images": int(len(hls)), "hls_clear": int(len(hls_ok)), "modis": mod_px},
            "summary": {"mean_bare_days_modis_years": mean_bare(range(2001, first_hls.year)),
@@ -347,7 +347,7 @@ def run_seasons(field, rules, out_dir, data):
     path = out_dir / "diary_seasons.json"
     path.write_text(json.dumps(out, indent=1, default=str) + "\n")
     # label = the chosen method's; label_threshold and label_detective feed the 'less sure' signal (rules.yaml
-    # season_detection.cover_sure: the SI detective against the rule method, owner's priorities, 2026-11-13)
+    # season_detection.cover_sure: the season detective against the rule method, owner's priorities, 2026-11-13)
     det_cols = final_model is not None         # no detective: no label_detective column, so no 'less sure' months
     days = pd.concat([pd.DataFrame({"date": modis["dates"], "ndvi_smooth": modis["smooth"], "label": modis[best]["labels"],
                                     "label_threshold": modis["threshold"]["labels"],
@@ -424,7 +424,7 @@ def run_diary_6c(field, rules, out_dir, data, base_dir=None):
                      "change_over_record": chg[0], "change_low": chg[1], "change_high": chg[2],
                      "values": {str(y): v for y, v in sorted(vals.items())},
                      "caveat": caveat if k != "hot_days" else T["hot_day_caveat"]}
-    # REVIEW_2 H8 and the owner's answer 11 (2026-11-13): NASA POWER's 2001-2003 are faulty here (rain, daytime
+    # Review 2 H8 and the owner's answer 11 (2026-11-13): NASA POWER's 2001-2003 are faulty here (rain, daytime
     # temperature, humidity), so every trend is reported for the whole record AND without those years (2004-2025)
     faulty = rules["power_rain"]["never_fill_years"]
     for k, vals in series.items():
@@ -461,7 +461,7 @@ def run_diary_6c(field, rules, out_dir, data, base_dir=None):
              "heat": mo.tercile_words(tmax_m.reindex(range(1, 13)).to_numpy(), ("none", "some", "high"))}
     months = [{"m": MONTH_NAMES[i], "rain": words["rain"][i], "soil": words["soil"][i], "heat": words["heat"][i],
                "frost": frost_cal[i + 1], "cover": cover[i + 1]} for i in range(12)]
-    if {"label_threshold", "label_detective"} <= set(lab.columns):       # the SI detective as a 'less sure' signal
+    if {"label_threshold", "label_detective"} <= set(lab.columns):       # the season detective as a 'less sure' signal
         idx = pd.DatetimeIndex(lab["date"])
         sure = mo.cover_sure_by_month(pd.Series(lab["label_threshold"].to_numpy(), index=idx),
                                       pd.Series(lab["label_detective"].to_numpy(), index=idx))

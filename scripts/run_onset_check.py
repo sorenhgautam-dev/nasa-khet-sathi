@@ -3,11 +3,11 @@ committed before its first run; pipeline/diary/onset_accumulation.py). Writes da
 
     .venv/bin/python scripts/run_onset_check.py --field demo
 
-Both variants (climatological = Noska & Misra 2016 exactly; own_year = Claude's level-proof variant) on both rain
+Both variants (climatological = Noska & Misra 2016 exactly; own_year = our level-proof variant) on both rain
 versions (the twin's corrected rain_mm and GPM as published, rain_uncorrected_mm), 2001-2025, UTC days. The kept
 rule's dates (scripts/run_diary.py -> diary_onset.json) are copied beside them. The trust test decides whether the
 variant that feeds shift_days (own_year on the corrected rain, fixed in advance) may be exported; it never chooses a
-variant. This script exports nothing to site/: it proposes the contract fields for the integrator.
+variant. This script exports nothing to site/: it proposes the contract fields.
 """
 import argparse
 import json
@@ -119,7 +119,7 @@ def run(field, rules, data=REPO / "data"):
             "rain": {"corrected": "GPM IMERG V07 (Final to 2025-09-30, Late after), 0.1 deg cell, UTC days; scaled from 2017 to GPM's own 2001-2016 level (gpm_series.correction)",
                      "uncorrected": "the same GPM IMERG V07 rain as published (rain_uncorrected_mm)"},
             "variants": {"climatological": "Dbar = the record's mean daily rain (Noska & Misra 2016 eq. 2, exactly)",
-                         "own_year": "Dbar = the year's own mean daily rain (Claude's variant, immune to a change of rain level)"},
+                         "own_year": "Dbar = the year's own mean daily rain (our variant, immune to a change of rain level)"},
             "feeds_shift_days": A["feeds_shift_days"],
             "day_numbers": "calendar day of a non-leap year (15 June = 166 in every year), so leap years add no false shift",
             "gpm_break_caveat": rules["gpm_series"]["trend_caveat"],

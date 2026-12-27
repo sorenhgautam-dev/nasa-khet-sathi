@@ -48,7 +48,7 @@ def main(argv=None):
     else:
         logs = [Path(p) for p in a.log] if a.log else sorted(BENCH_DIR.glob("readings_*.jsonl"))
         if not logs or not Path(a.cups).exists():
-            print("WAITING FOR THE BENCH TEST: no bench log or no cups.csv (robot/CUPS_PROTOCOL.md); nothing written")
+            print("WAITING FOR THE BENCH TEST: no bench log or no cups.csv; nothing written")
             return 2
         records = [json.loads(l) for p in logs for l in p.read_text(encoding="utf-8").splitlines() if l.strip()]
         cups = pd.read_csv(a.cups, dtype={"cup_id": str}, keep_default_na=False).to_dict("records")

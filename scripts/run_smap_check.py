@@ -1,4 +1,4 @@
-"""SMAP against the twin's soil wetness (CLAUDE.md build step 12; VALIDATION 4.2b; REVIEW_2 Phase 3).
+"""SMAP against the twin's soil wetness (project notes, build step 12; VALIDATION 4.2b; review 2 Phase 3).
 
     .venv/bin/python scripts/run_smap_check.py --field demo
 

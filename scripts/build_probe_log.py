@@ -1,4 +1,4 @@
-"""Build site/data/probe_log.json from the bridge's recorded REAL walks (CLAUDE.md "How judges will see it" 4; owner's probe
+"""Build site/data/probe_log.json from the bridge's recorded REAL walks (project notes, "How judges will see it" 4; owner's probe
 brief, 2026-11-14, fix 5).
 
     .venv/bin/python scripts/build_probe_log.py --field demo          # data/probe/demo/readings_*.jsonl
@@ -16,7 +16,7 @@ link to the bench result (config/probe_calibration.yaml -> data/checks/probe/ben
 serial port are used (rules.yaml probe.live.replay_sources): a session from the fake probe, stdin or a pseudo-terminal is
 skipped and named, and a log with no real session is refused, so no made-up number reaches the site. Validated against
 pipeline/export/probe_log_schema.json; nothing is written if it fails. --test garden or --test indoor marks a test of the
-probe away from the field (rules.yaml probe.live.garden_test; docs/PROBE_RECORDING.md 4b): kind 'garden_test' or
+probe away from the field (rules.yaml probe.live.garden_test): kind 'garden_test' or
 'indoor_test', labelled so, with no twin before or after.
 """
 import argparse

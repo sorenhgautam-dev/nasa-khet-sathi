@@ -47,7 +47,7 @@ def run(weather, rotation, lib, soil, cn, rules, plan=None, seasons=None):
     """The field's rotation (the farmer's plan) in both water cases with every switch of pipeline/plans/twin_options.py.
     plan: calendar dates (None = the rotation's calendar); seasons: the satellite's (item 4a; None = none attached)."""
     out = {}
-    # one weather event per year for the field, from its rain alone (owner's answer 9 to REVIEW_2, 2026-11-13)
+    # one weather event per year for the field, from its rain alone (owner's answer 9 to review 2, 2026-11-13)
     fe = ev.field_year_events(pd.Series(weather["rain_mm"].to_numpy(float), index=pd.DatetimeIndex(weather["date"])),
                               rules["events"])
     for case, irrigated in (("rain-fed", False), ("irrigated", True)):
@@ -101,11 +101,11 @@ def main(argv=None):
                               + (" (water source unknown: the site shows both side by side, 'if you can't water' and "
                                  "'if you can water'; owner 2026-11-12)" if water == "unknown" else "")),
               "et0": "FAO-56 Penman-Monteith from the twin's weather table (station-corrected temperatures)",
-              "frost": "not a replay event (owner 2026-11-12, REVIEW_NOTES M1): shown only as a risk band in the "
+              "frost": "not a replay event (owner 2026-11-12, review notes M1): shown only as a risk band in the "
                        "monthly calendar, never per year or as a count",
               "paddy": "rain-fed rice gets no outside water (plain bucket, rice's Zr and p); irrigated rice is ponded and "
                        "its pond water is irrigation: irrigation_mm includes it, pond_supply_mm is that part "
-                       "(REVIEW_NOTES H1, 2026-11-12)",
+                       "(review notes H1, 2026-11-12)",
               "soil": "SoilGrids 2.0, the nearest cell with values (distance in data/cards/<field>/soilgrids.json)",
               "kc": ("FAO-56 Table 12 Kc mid and Kc end adjusted per season for the season's own wind and minimum "
                      "humidity (eqs. 62 and 65; rules.yaml kc_climate)" if rules["kc_climate"]["apply"]

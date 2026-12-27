@@ -1,6 +1,6 @@
 """Score every output the site shows against its yardstick (rules.yaml verification), on the locked test data only.
 
-Writes data/checks/<field>/scorecard.json; --markdown prints the compliance table for VALIDATION.md. Run it only after
+Writes data/checks/<field>/scorecard.json; --markdown prints the compliance table for records/checks.txt. Run it only after
 the yardsticks are committed (owner, 2026-11-14: yardsticks first, before any scoring)."""
 import argparse
 import csv
@@ -100,7 +100,7 @@ ONSET_PDF = ROOT / "data/raw/dhm_onset/monsoon_onset_and_withdrawal_dates_englis
 
 
 def second_read_onset(fid):
-    """Read DHM's onset table (Table 1, p. 3; config/dhm_onset_dates.NOTICE.md) a second way, with pdftotext and a
+    """Read DHM's onset table (Table 1, p. 3) a second way, with pdftotext and a
     regular expression, and compare every date with config/dhm_onset_dates.csv."""
     import re
     import subprocess
@@ -218,7 +218,7 @@ def consistency(fid, field, outs):
     return out
 
 
-FARMER = ROOT / "data/field_visit"           # the farmer's locked answers (notes/FARMER_SCORING.md)
+FARMER = ROOT / "data/field_visit"           # the farmer's locked answers
 
 
 def _locked_csv(fid, name, columns):
@@ -237,7 +237,7 @@ def _locked_csv(fid, name, columns):
                          else f"{path} changed after it was locked (config/locked_test.yaml): locked test data never change")
     rows = list(csv.DictReader(open(path)))
     if rows and (missing := [c for c in columns if c not in rows[0]]):
-        raise SystemExit(f"{path}: missing columns {missing} (notes/FARMER_SCORING.md)")
+        raise SystemExit(f"{path}: missing columns {missing}")
     return rows
 
 

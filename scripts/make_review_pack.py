@@ -17,8 +17,7 @@ import pandas as pd
 REPO = Path(__file__).resolve().parents[1]
 
 EXPECTED = {  # item in the pack -> where it comes from
-    "DATA_AUDIT.md": "DATA_AUDIT.md",
-    "VALIDATION.md": "records/checks.txt",
+    "records/checks.txt": "records/checks.txt",
     "config/crops.json": "config/crops.json",
     "config/rules.yaml": "config/rules.yaml",
 }

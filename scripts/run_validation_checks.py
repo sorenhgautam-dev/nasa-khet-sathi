@@ -228,7 +228,7 @@ def main(argv=None):
                           "in the field (37% of it is field); esi_touching = the field-area-weighted mean of the 4 touching pixels. "
                           "Season = the twin's own crop season of the current rotation.",
              "hls": "Peak NDVI is green cover, not harvest. The placeholder potato (30 Oct - 21 Feb) sits about ten weeks before the "
-                    "satellite's winter season (about 7 Jan - 18 May; METHOD_NOTES 40).",
+                    "satellite's winter season (about 7 Jan - 18 May; method note 40).",
              "faostat": "National yields (Nepal, FAOSTAT QCL) against one 60 m placeholder field: first differences. Potato read from the "
                         "same bulk file (item 116) for this check only.",
              "gldas": "GLDAS-2.1 Noah monthly, the 0.25-degree cell holding the field, model-based (forced with GPCP v1.3 rain). Monthly "

@@ -114,7 +114,7 @@ def plan_export(specs, w, lib, soil, cn, rules, labels):
         if len(d):
             by_month = d.groupby(pd.DatetimeIndex(d["date"]).month).size()
             thirsty[c] = {"month": int(by_month.idxmax()), "dry_days_per_year": round(float(by_month.max()) / n_years, 1)}
-    # one weather event per year for the field, the same on every plan (owner's answer 9 to REVIEW_2, 2026-11-13)
+    # one weather event per year for the field, the same on every plan (owner's answer 9 to review 2, 2026-11-13)
     fe = ev.field_year_events(pd.Series(w["rain_mm"].to_numpy(float), index=pd.DatetimeIndex(w["date"])), rules["events"])
     return {"labels": {**labels, "rotation": crops, "plan": ge.plan_id(specs)},
             "years": rf["years"], "irrigated_years": ir["years"], "events": fe["events"],
@@ -122,7 +122,7 @@ def plan_export(specs, w, lib, soil, cn, rules, labels):
 
 
 def gain_range(specs_plan, specs_current, w, lib, soil, cn, rules):
-    """Owner's answer 4 to REVIEW_2 (2026-11-13; rules.yaml plans.gain_range): the plan's mean harvest minus the current
+    """Owner's answer 4 to review 2 (2026-11-13; rules.yaml plans.gain_range): the plan's mean harvest minus the current
     plan's, with each of their crops at the smaller and at the larger root depth of its FAO-56 Table 22 range (every
     combination, a crop having the same depth in both plans). Returns {low, high, runs}."""
     import copy
@@ -222,7 +222,7 @@ def main(argv=None):
                          "replay": plan_export(r["specs"], w, lib, soil, cn, rules, lab)}
         if role != "current":
             exports[role]["gain_range"] = gain_range(r["specs"], by_id[shown["current"]]["specs"], w, lib, soil, cn, rules)
-    # owner's answer 6 to REVIEW_2 (2026-11-13; rules.yaml plans.current_options): the current plan once for each
+    # owner's answer 6 to review 2 (2026-11-13; rules.yaml plans.current_options): the current plan once for each
     # rotation the farmer may confirm, each compared with the suggested plans (which stay as chosen)
     current_options = []
     rot_options = [list(r) for r in (field.get("current_rotation_options") or [])]
