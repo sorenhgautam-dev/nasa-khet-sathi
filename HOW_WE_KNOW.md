@@ -2,7 +2,7 @@
 
 This is the app's **"How we know"** page as a file, for judges and for anyone who wants to check our work. It is built
 from the same files the website reads (`site/data/`), so its numbers match the site. In the app: open
-**LIVE_ADDRESS_PENDING**, tap **"For judges: how we know"** at the bottom of Home, and
+https://nasa-khet-sathi-site.vercel.app, tap **"For judges: how we know"** at the bottom of Home, and
 start with **"Our numbers, explained"**.
 
 The field shown is **Kharipati**, a real farm in Bhaktapur, Nepal. Its crops, dates and water source are
@@ -107,19 +107,21 @@ The field file must match [`pipeline/export/schema.json`](pipeline/export/schema
 ## Languages
 
 - **नेपाली** (Nepali): a local reader still needs to check it.
-- **English** (English): written by our team.
-- **हिन्दी** (Hindi): computer draft (AI); a local reader still needs to check it.
-- **বাংলা** (Bengali): computer draft (AI); a local reader still needs to check it.
-- **Español** (Spanish): computer draft (AI); a local reader still needs to check it.
-- **Français** (French): computer draft (AI); a local reader still needs to check it.
-- **Kiswahili** (Swahili): computer draft (AI); a local reader still needs to check it.
+- **English** (English): the source text.
+- **हिन्दी** (Hindi): computer draft; a local reader still needs to check it.
+- **বাংলা** (Bengali): computer draft; a local reader still needs to check it.
+- **Español** (Spanish): computer draft; a local reader still needs to check it.
+- **Français** (French): computer draft; a local reader still needs to check it.
+- **Kiswahili** (Swahili): computer draft; a local reader still needs to check it.
 
 In the app, the globe button in the top bar opens this list.
 
-## Where AI was used
+## How the computer helped
 
-AI drafted texts and translations and helped write code, at build time only. The public site never calls an AI
-service. Every use, and what a person reviewed, is in [records/ai_log.txt](records/ai_log.txt) and [records/credits.txt](records/credits.txt).
+- A computer drafted many words here.
+- Nepali words still need a careful check.
+- Other languages are draft translations.
+- A computer also helped find the seasons.
 
 ## Not done yet
 
